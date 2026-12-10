@@ -7,9 +7,9 @@ import { TechTicker } from "./components/TechTicker";
 import { WritingSection } from "./components/WritingSection";
 import { FeaturedProjectsSection } from "./components/FeaturedProjectsSection";
 import { HomeGamesSection } from "./components/HomeGamesSection";
+import { HomeCtaSection } from "./components/HomeCtaSection";
 import type { Post } from "@/types/post";
 import { compareProjects } from "@/features/projects/project-sort";
-import { getSocialLinks } from "@/config/social.config";
 import { getHomeData } from "./home-data";
 import { HeroSpaceBackdrop } from "./components/HeroSpaceBackdrop";
 import { getTranslator } from "@/i18n/server";
@@ -30,8 +30,7 @@ async function HomeDataSections() {
         post.slug.trim().length > 0,
     )
     .sort((a, b) => postTimestamp(b) - postTimestamp(a));
-  const leadPost = publishedPosts.find((post) => post.featured) ?? publishedPosts[0] ?? null;
-  const latestPosts = publishedPosts.filter((post) => post.id !== leadPost?.id).slice(0, 3);
+  const latestPosts = publishedPosts.slice(0, 4);
 
   const publishedProjects = projects
     .filter(
@@ -43,17 +42,16 @@ async function HomeDataSections() {
     .sort(compareProjects);
   const featuredProjects = publishedProjects
     .filter((project) => project.featured)
-    .slice(0, 4);
+    .slice(0, 3);
 
   return <>
-    <WritingSection lead={leadPost} posts={latestPosts} />
-    <FeaturedProjectsSection projects={featuredProjects.length > 0 ? featuredProjects : publishedProjects.slice(0, 1)} />
+    <FeaturedProjectsSection projects={featuredProjects.length > 0 ? featuredProjects : publishedProjects.slice(0, 3)} />
+    <WritingSection posts={latestPosts} />
   </>;
 }
 
 export async function HomePageView() {
   const { t } = await getTranslator();
-  const socialLinks = getSocialLinks();
   return <>
     <section
       data-home-hero
@@ -62,14 +60,15 @@ export async function HomePageView() {
       <HeroSpaceBackdrop />
       <div aria-hidden="true" className="brand-gradient-soft pointer-events-none absolute -right-32 -top-40 hidden size-96 rounded-full blur-3xl sm:block" />
       <div className="hero-space-content relative mx-auto grid max-w-page gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-8 lg:py-20">
-        <HeroSection socialLinks={socialLinks} />
+        <HeroSection />
         <HeroProfileCard codeLabel={t("home.codeProfileLabel")} />
       </div>
     </section>
     <TechTicker label={t("home.techStackLabel")} />
-    <div className="mx-auto max-w-page space-y-12 px-4 py-10 sm:px-6 lg:space-y-14 lg:px-8 lg:py-12">
+    <div className="mx-auto max-w-page space-y-14 px-4 py-12 sm:px-6 lg:space-y-20 lg:px-8 lg:py-16">
       <Suspense fallback={<HomeContentSkeleton label={t("common.loadingContent")} />}><HomeDataSections /></Suspense>
       <HomeGamesSection />
+      <HomeCtaSection />
     </div>
   </>;
 }
