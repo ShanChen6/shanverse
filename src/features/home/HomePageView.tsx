@@ -8,6 +8,9 @@ import { WritingSection } from "./components/WritingSection";
 import { FeaturedProjectsSection } from "./components/FeaturedProjectsSection";
 import { HomeGamesSection } from "./components/HomeGamesSection";
 import { HomeCtaSection } from "./components/HomeCtaSection";
+import { HomeSearchPanel } from "./components/HomeSearchPanel";
+import { createSearchDocuments } from "@/features/search/create-search-documents";
+import { GAMES } from "@/features/games/games.config";
 import type { Post } from "@/types/post";
 import { compareProjects } from "@/features/projects/project-sort";
 import { getHomeData } from "./home-data";
@@ -20,7 +23,7 @@ function postTimestamp(post: Post) {
 }
 
 async function HomeDataSections() {
-  const { posts, projects } = await getHomeData();
+  const [{ posts, projects }, { t }] = await Promise.all([getHomeData(), getTranslator()]);
 
   const publishedPosts = posts
     .filter(
@@ -44,7 +47,13 @@ async function HomeDataSections() {
     .filter((project) => project.featured)
     .slice(0, 3);
 
+  const searchDocuments = [
+    ...createSearchDocuments({ posts: publishedPosts, projects: publishedProjects }),
+    ...GAMES.map((game) => ({ id: `game-${game.slug}`, type: "game" as const, title: t(game.titleKey), description: t(game.descriptionKey), href: game.href, tags: [] })),
+  ];
+
   return <>
+    <HomeSearchPanel documents={searchDocuments} />
     <FeaturedProjectsSection projects={featuredProjects.length > 0 ? featuredProjects : publishedProjects.slice(0, 3)} />
     <WritingSection posts={latestPosts} />
   </>;

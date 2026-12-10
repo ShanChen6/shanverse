@@ -56,7 +56,7 @@ export function BlogSearchPanel({ query, categories, documents, totalPosts }: Pr
         emptyLabel={t("search.noSuggestions")}
         loadingLabel={t("search.loading")}
         clearLabel={t("search.clear")}
-        typeLabels={{ post: t("search.typePost"), project: t("search.typeProject"), category: t("search.typeCategory"), tag: t("search.typeTag") }}
+        typeLabels={{ post: t("search.typePost"), project: t("search.typeProject"), category: t("search.typeCategory"), tag: t("search.typeTag"), game: t("search.typeGame") }}
       />
 
       <div>

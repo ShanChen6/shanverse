@@ -114,7 +114,7 @@ export function SearchDialog() {
               emptyLabel={t("home.searchEmpty")}
               loadingLabel={t("search.loading")}
               clearLabel={t("search.clear")}
-              typeLabels={{ post: t("search.typePost"), project: t("search.typeProject"), category: t("search.typeCategory"), tag: t("search.typeTag") }}
+              typeLabels={{ post: t("search.typePost"), project: t("search.typeProject"), category: t("search.typeCategory"), tag: t("search.typeTag"), game: t("search.typeGame") }}
             />
           </div>
 
