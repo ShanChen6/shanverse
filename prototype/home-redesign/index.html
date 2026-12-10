@@ -346,7 +346,7 @@ body.orig-logo .lg .full{display:block}
   <button class="nav" id="next" aria-label="Next variant">→</button>
   <button id="gt" aria-pressed="true">Gradient: on</button>
   <button id="lt" class="opt" aria-pressed="true">Logo: split</button>
-  <button id="st" class="opt">Stats: inline</button>
+  <button id="st" class="opt">Stats: in code</button>
 </div>
 <script>
 {
@@ -463,7 +463,7 @@ let starRAF=0;const sky=()=>{cancelAnimationFrame(starRAF);const c=document.crea
    if(sh){sh.v+=1;const L=90,px=sh.x-sh.v*9,py=sh.y+sh.v*4.5;const g=x.createLinearGradient(px,py,px+L,py-L/2);g.addColorStop(0,"rgba(242,200,121,.95)");g.addColorStop(1,"rgba(220,230,255,0)");x.globalAlpha=Math.max(0,1-sh.v/60);x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(px,py);x.lineTo(px+L,py-L/2);x.stroke();if(sh.v>60){sh=null;t0=now;next=4500+Math.random()*4500}}}
   x.globalAlpha=1;if(!still)starRAF=requestAnimationFrame(draw)};
  size();new ResizeObserver(size).observe(c);starRAF=requestAnimationFrame(draw)};
-let statsMode="inline";const SM=["inline","code","now","boxes"],SML={inline:"Stats: inline",code:"Stats: in code",now:"Stats: now card",boxes:"Stats: boxes (old)"};
+let statsMode="code";const SM=["code","inline","now","boxes"],SML={inline:"Stats: inline",code:"Stats: in code",now:"Stats: now card",boxes:"Stats: boxes (old)"};
 const tick=()=>{const d=new Date(),t=d.toLocaleTimeString("en-US",{timeZone:"Asia/Ho_Chi_Minh",hour:"numeric",minute:"2-digit"});document.querySelectorAll(".lt").forEach(e=>e.textContent=t)};setInterval(tick,30000);
 const V={a:{r:A,note:"A · Case study: clear pitch, projects as alternating case-study rows, blog as a compact list. Draft copy."},
  b:{r:B,note:"B · Bento: everything important in the first screen as tiles of different sizes. Draft copy."},
