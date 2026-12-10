@@ -59,7 +59,7 @@ export function PostCard({ post, variant = "default" }: PostCardProps) {
       <div className={cn("flex min-w-0 flex-1 flex-col gap-3 p-5", lead && "sm:p-6")}>
         <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-xs text-foreground-secondary">
           <span className="inline-flex min-w-0 items-center gap-1.5">
-            <Image src="/logo/logo_shanverse.png" alt="" width={20} height={20} className="size-5 shrink-0 rounded-full" />
+            <Image src="/logo/logo_shanverse.png" alt="" width={20} height={20} className="size-5 shrink-0 rounded-full object-contain" />
             <span className="truncate font-medium text-foreground">{post.authorName?.trim() || "Shanverse"}</span>
           </span>
           {date ? <span className="inline-flex items-center gap-1.5"><CalendarDays aria-hidden="true" className="size-3.5" /><time dateTime={dateValue ?? undefined}>{date}</time></span> : null}

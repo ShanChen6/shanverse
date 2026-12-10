@@ -38,7 +38,7 @@ export function FallbackCover({ kind, title, label, meta, className, compact = f
       style={{ background }}
     >
       <Glyph strokeWidth={1.3} className="absolute -bottom-[14%] -right-[4%] -z-10 h-auto w-[58%] max-w-72 text-white opacity-[0.12]" />
-      <Image src="/logo/logo_shanverse.png" alt="" width={22} height={22} className="absolute right-4 top-4 size-[22px] opacity-90" />
+      <Image src="/logo/logo_shanverse.png" alt="" width={22} height={22} className="absolute right-4 top-4 size-[22px] object-contain opacity-90" />
       {label ? (
         <span className="max-w-[calc(100%-2.5rem)] self-start truncate rounded-full border border-white/20 bg-black/30 px-2.5 py-1 text-xs font-semibold text-white">
           {label}

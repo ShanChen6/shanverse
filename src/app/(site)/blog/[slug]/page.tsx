@@ -201,7 +201,7 @@ export default async function BlogDetailPage({ params }: Props) {
               </h1>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-border py-4 text-sm text-foreground-secondary">
                 <span className="inline-flex items-center gap-2">
-                  <Image src="/logo/logo_shanverse.png" alt="" width={24} height={24} className="size-6 rounded-full" />
+                  <Image src="/logo/logo_shanverse.png" alt="" width={24} height={24} className="size-6 rounded-full object-contain" />
                   <span className="font-medium text-foreground">{post.authorName ?? "Shanverse"}</span>
                 </span>
                 <span className="inline-flex items-center gap-2">
@@ -316,7 +316,7 @@ export default async function BlogDetailPage({ params }: Props) {
               aria-labelledby="author-heading"
               className="flex flex-col gap-4 rounded-card border border-border bg-surface-elevated p-6 shadow-card sm:flex-row sm:items-center"
             >
-              <Image src="/logo/logo_shanverse.png" alt="" width={64} height={64} className="size-16 shrink-0 rounded-full border border-border bg-background p-1.5" />
+              <Image src="/logo/logo_shanverse.png" alt="" width={64} height={64} className="size-16 shrink-0 rounded-full border border-border bg-background object-contain p-1.5" />
               <div>
                 <p className="text-gradient-eyebrow w-max text-xs font-semibold uppercase tracking-[0.08em]">
                   {t("blog.writtenBy")}

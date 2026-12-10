@@ -88,7 +88,7 @@ export default async function CoLauPage() {
                 href={PLAY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-play px-6 text-base font-semibold text-[#1A1206] transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-play focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-play px-6 text-base font-semibold text-play-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-play focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 {t("games.play")} <ExternalLink aria-hidden="true" className="size-4" />
               </a>

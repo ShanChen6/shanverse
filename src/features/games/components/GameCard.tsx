@@ -95,7 +95,7 @@ export async function GameCard({ game, variant = "default", priority }: { game: 
             <GameControls game={game} />
           </div>
           {lead ? (
-            <span aria-hidden="true" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-play px-4 text-sm font-semibold text-[#1A1206] transition-opacity group-hover:opacity-90">
+            <span aria-hidden="true" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-play px-4 text-sm font-semibold text-play-foreground transition-opacity group-hover:opacity-90">
               {t("games.play")} <PlayIcon className="size-4" />
             </span>
           ) : (

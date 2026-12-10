@@ -23,6 +23,8 @@
   --accent-work: #8A6420;
   --accent-write: #1D5F9E;
   --accent-play: #A4521E;
+  /* Text on a solid play-accent button. */
+  --accent-play-foreground: #FFFFFF;
 
   /* Brand and semantic colors */
   --primary: var(--color-brand-navy);
@@ -97,6 +99,7 @@
   --accent-work: #D9AF62;
   --accent-write: #8FB0F5;
   --accent-play: #F0A46B;
+  --accent-play-foreground: #1A1206;
 
   /* Deep Ink: a desaturated near-black navy, used across the whole site. */
   --background: #0B1020;
@@ -194,4 +197,5 @@
   --color-work: var(--accent-work);
   --color-write: var(--accent-write);
   --color-play: var(--accent-play);
+  --color-play-foreground: var(--accent-play-foreground);
 }
