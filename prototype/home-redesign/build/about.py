@@ -19,7 +19,7 @@ EXP=[("2025 – 2026","Junior Frontend Developer","C-Labs Technology JSC","Full-
 ("2023 – now","Side projects","Personal and with friends","Side project","Personal and collaborative products I build end to end, from UI to API and deployment.",["Next.js","TypeScript","Notion API"],["Shanverse","Shanflow","Shanity","Scrap"])]
 DEMO=[]
 def tli(yr,role,org,kind,desc,tech,projs,demo=False):
-    pj=f'<div class="kp"><span>Key projects</span>{"".join(f"<a href=project.html>{esc(x)}{AR}</a>" for x in projs)}</div>' if projs else ""
+    pj=f'<div class="kp"><span>Key projects</span>{"".join(f"<a href=project.html>{esc(x)}{AR}</a>" for x in projs[:3])}{f'<a class="all" href="projects.html">+{len(projs)-3} more</a>' if len(projs)>3 else ""}</div>' if projs else ""
     return f'<li{" data-demo" if demo else ""}><span class="yr">{esc(yr)}</span><div class="tb"><h3>{esc(role)}</h3><p class="org">{esc(org)}<span class="kd">{esc(kind)}</span></p><p>{esc(desc)}</p>{pj}<div class="tt">{"".join(f"<span>{esc(t)}</span>" for t in tech)}</div></div></li>'
 def head(k,h,s,cls="play",more=""): return f'<div class="head"><div><span class="tag {cls}">{k}</span><h2 style="margin-top:6px">{h}</h2><p class="sub">{s}</p></div>{more}</div>'
 body=f'''<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
@@ -60,7 +60,7 @@ css=G_blog["css"]+'''
 .tl .yr{font:600 13px/1.4 "Geist Mono",monospace;color:#D9AF62;padding-top:4px;text-align:right}
 .tl .tb{padding:16px 20px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.tl h3{font-size:17px}
 .tl .org{display:flex;gap:10px;align-items:center;color:var(--fg2);font-size:14px;margin-top:2px}.tl .kd{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
-.tl p{font-size:14.5px;color:var(--fg2);line-height:1.6;margin-top:8px}.tl .kp{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:14px}.tl .kp span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.tl .kp a{display:inline-flex;align-items:center;gap:4px;color:#D9AF62;font-weight:600}.tl .kp svg{width:14px;height:14px}
+.tl p{font-size:14.5px;color:var(--fg2);line-height:1.6;margin-top:8px}.tl .kp{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:14px}.tl .kp span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.tl .kp a{display:inline-flex;align-items:center;gap:4px;color:#D9AF62;font-weight:600}.tl .kp a.all{color:var(--fg2);font-weight:500;border:1px solid var(--line);border-radius:99px;padding:2px 10px}.tl .kp svg{width:14px;height:14px}
 .tl .tt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tl .tt span{font-size:12.5px;padding:3px 9px;border-radius:6px;background:var(--elev);border:1px solid var(--line);color:var(--fg2)}
 .tl li.cut{display:none}.tl-more{margin:0 0 0 148px;font:inherit;font-size:14px;font-weight:600;color:#D9AF62;background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer}
 .edu{display:flex;gap:20px;align-items:center;margin-top:28px;padding:16px 20px;border:1px dashed var(--line);border-radius:10px}.edu{align-items:flex-start}.edu ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.edu li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.edu span:not(.tag){color:var(--fg2)}.edu em{font-style:normal;font:13px "Geist Mono",monospace;color:var(--muted)}
