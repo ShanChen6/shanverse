@@ -69,7 +69,7 @@ def page(title,active,body,extra_css="",extra_js="",search_meta=""):
 {body}
 {footer}
 {totop}
-<nav class="pnav" aria-label="Prototype pages"><a href="index.html#a">Home</a><a href="blog.html"{' class="on"' if title.startswith("Blog") else ''}>Blog</a><a href="post.html"{' class="on"' if title.startswith("Post") else ''}>Post</a><a href="tag.html"{' class="on"' if title.startswith("Tag") else ''}>Tag</a></nav>
+<nav class="pnav" aria-label="Prototype pages"><a href="index.html#a">Home</a><a href="blog.html"{' class="on"' if title.startswith("Blog") else ''}>Blog</a><a href="post.html"{' class="on"' if title.startswith("Post") else ''}>Post</a><a href="tag.html"{' class="on"' if title.startswith("Tag") else ''}>Tag</a><a href="blocks.html"{' class="on"' if title.startswith("Blocks") else ''}>Blocks</a></nav>
 <script>{{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
 {hjs}
