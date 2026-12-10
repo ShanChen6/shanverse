@@ -1,60 +1,64 @@
 import * as React from "react";
-import { Suspense } from "react";
+import { Send } from "lucide-react";
+
+import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { Skeleton } from "@/components/ui/skeleton";
+import { SectionHeader } from "@/components/layout/SectionHeader";
 import { ROUTES } from "@/constants/routes";
+import { getProjectData } from "@/features/projects/project-data";
 import { getTranslator } from "@/i18n/server";
-import { getAboutStats } from "./about-data";
-import { AboutStatsSection } from "./components/AboutStatsSection";
-import { JourneySection } from "./components/JourneySection";
-import { SkillsSection } from "./components/SkillsSection";
+import { AboutHero } from "./components/AboutHero";
+import { ExperienceSection } from "./components/ExperienceSection";
 import { TianwuStorySection } from "./components/TianwuStorySection";
-import { ValuesSection } from "./components/ValuesSection";
+import { ToolkitSection } from "./components/ToolkitSection";
+import { productPrinciples } from "./data/about.data";
+import { buildToolkit } from "./toolkit";
 
-async function AboutStatsData() {
-  const stats = await getAboutStats();
-  return <AboutStatsSection stats={stats} />;
-}
-
-function AboutStatsSkeleton({ label }: { label: string }) {
-  return (
-    <div role="status" aria-busy="true">
-      <span className="sr-only">{label}</span>
-      <div aria-hidden="true" className="grid grid-cols-3 gap-3">
-        {Array.from({ length: 3 }, (_, index) => <div key={index} className="space-y-2"><Skeleton className="h-7 w-12" /><Skeleton className="h-3 w-20 max-w-full" /></div>)}
-      </div>
-    </div>
-  );
-}
-
+/** About, recruiter first: hero, experience, toolkit, how I work, story and Tianwu, then a contact band. */
 export async function AboutPageView() {
   const { t } = await getTranslator();
+  const { projects } = await getProjectData().catch(() => ({ projects: [] }));
+
   return (
     <PageContainer rhythm="loose">
       <Breadcrumb items={[{ label: t("common.home"), href: ROUTES.HOME }, { label: t("about.breadcrumb") }]} />
-      {/* Intro and story on the left; numbers and tools in a sidebar on the right. */}
-      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_28rem]">
-        <div className="space-y-6">
-          <PageHeader titleId="about-title" title={t("about.heroTitle")} description={t("about.heroDescription")} />
-          <section aria-labelledby="story-heading" className="max-w-3xl space-y-4 2xl:max-w-4xl">
-            <h2 id="story-heading" className="text-xl font-bold tracking-tight sm:text-2xl">{t("about.storyTitle")}</h2>
-            <div className="space-y-4 leading-8 text-foreground-secondary">
-              <p>{t("about.story.first")}</p>
-              <p>{t("about.story.second")}</p>
-              <p>{t("about.story.third")}</p>
-            </div>
-          </section>
-        </div>
-        <aside className="space-y-8 rounded-card border border-border bg-surface shadow-card p-5 lg:sticky lg:top-24">
-          <Suspense fallback={<AboutStatsSkeleton label={t("about.statsLoading")} />}><AboutStatsData /></Suspense>
-          <SkillsSection />
-        </aside>
-      </div>
-      <JourneySection />
-      <ValuesSection />
+      <AboutHero />
+      <ExperienceSection projects={projects} />
+      <ToolkitSection toolkit={buildToolkit(projects.map((project) => project.techStack))} />
+
+      <section aria-labelledby="approach-heading" className="space-y-6">
+        <SectionHeader titleId="approach-heading" eyebrow={t("about.approachEyebrow")} title={t("about.approachTitle")} description={t("about.approachDescription")} tone="work" />
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {productPrinciples.map((key, index) => (
+            <li key={key} className="space-y-2 rounded-card border border-border bg-surface p-5">
+              <span aria-hidden="true" className="font-mono text-sm font-semibold tabular-nums text-work">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="font-semibold">{t(`about.principles.${key}.title`)}</h3>
+              <p className="text-sm leading-6 text-foreground-secondary">{t(`about.principles.${key}.description`)}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <TianwuStorySection />
+
+      <section aria-labelledby="about-cta" className="relative overflow-hidden rounded-panel border border-border bg-surface p-6 sm:p-8">
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-deep" />
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="space-y-2">
+            <h2 id="about-cta" className="text-2xl font-bold tracking-tight">{t("about.ctaTitle")}</h2>
+            <p className="max-w-xl text-foreground-secondary">{t("about.ctaDescription")}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href={ROUTES.CONTACT} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-active px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <Send aria-hidden="true" className="size-4" /> {t("about.sendMessage")}
+            </Link>
+            <Link href={ROUTES.PROJECTS} className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface-elevated px-5 text-sm font-semibold transition-colors hover:border-work/60 hover:text-work focus-visible:ring-2 focus-visible:ring-primary">
+              {t("about.ctaProjects")}
+            </Link>
+          </div>
+        </div>
+      </section>
     </PageContainer>
   );
 }
