@@ -5,12 +5,13 @@ def L2(d): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 CI={"Mouse":L2('<path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/>'),
 "Keyboard":L2('<path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/>'),
 "Touch":L2('<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>')}
+EXT=L2('<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>')
 BOT=L2('<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>')
 GROUPS=[("strategy","Strategy & Board"),("puzzle","Puzzle & Logic"),("arcade","Arcade & Reflex"),("words","Words & Typing")]
 GN=dict(GROUPS)
 GM=[
  dict(s="bach-linh-ky",n="Bách Linh Kỳ",g=["strategy"],c=["Mouse","Touch"],ai=True,f=True,d="Vietnamese folklore chess: pick 5 of 50 spirits and heroes, keep them face down, and use the five elements to beat Tianwu's team."),
- dict(s="co-lau",n="Cờ Lau",g=["strategy","puzzle"],c=["Mouse","Keyboard","Touch"],ai=True,f=True,d="Turn-based match-3 in the age of the 12 Warlords: Đinh Bộ Lĩnh and friends use seven elements to beat Tianwu's team."),
+ dict(s="co-lau",n="Cờ Lau",ext="co-lau.vercel.app",g=["strategy","puzzle"],c=["Mouse","Keyboard","Touch"],ai=True,f=True,d="Turn-based match-3 in the age of the 12 Warlords: Đinh Bộ Lĩnh and friends use seven elements to beat Tianwu's team."),
  dict(s="go",n="Go with Tianwu",g=["strategy"],c=["Mouse","Touch"],ai=True,f=True,d="Play Go against Tianwu on a 9×9, 13×13 or 19×19 board, with full rules or a capture mode for beginners."),
  dict(s="nonogram",n="Nonogram",g=["puzzle"],c=["Mouse","Keyboard","Touch"],d="Fill cells by the numbers to reveal a pixel picture. A Tianwu and Shanverse picture set, plus an endless random mode."),
  dict(s="red-cliffs",n="Red Cliffs",g=["puzzle","strategy"],c=["Mouse","Touch"],d="Set off one blast and let it spread into a chain. Three themes: river lanterns, asteroids and the Red Cliffs fleet, with 10 shots."),
@@ -24,9 +25,12 @@ GM=[
  dict(s="typing",n="Typing Speed",g=["words"],c=["Keyboard"],d="Measure your typing speed (WPM) and accuracy on real prose or real code."),
 ]
 def ctl(g): return '<span class="ctl" role="img" aria-label="'+", ".join(g["c"])+'">'+"".join(CI[k] for k in g["c"])+'</span>'
+def href(g): return 'game-ext.html' if g.get('ext') else 'game.html'
+def own(g): return f'<span class="own">{EXT}Own site</span>' if g.get('ext') else ''
 def gimg(g): return f'<img class="shot" src="img/{g["s"]}.webp" alt="" loading="lazy">'
-def gcard(g,feat=False): return f'<a class="card pc gc" href="game.html" data-s="{g["s"]}" data-g="{" ".join(g["g"])}" data-feat="{1 if g.get("f") else 0}"><div class="pc-img">{gimg(g)}<span class="pill-c">{GN[g["g"][0]]}</span></div><div class="b"><h3>{esc(g["n"])}</h3><p>{esc(g["d"])}</p><div class="gm">{ctl(g)}<span class="play">Play{AR}</span></div></div></a>'
+def gcard(g,feat=False): return f'<a class="card pc gc" href="{href(g)}" data-s="{g["s"]}" data-g="{" ".join(g["g"])}" data-feat="{1 if g.get("f") else 0}"><div class="pc-img">{gimg(g)}<span class="pill-c">{GN[g["g"][0]]}</span>{own(g)}</div><div class="b"><h3>{esc(g["n"])}</h3><p>{esc(g["d"])}</p><div class="gm">{ctl(g)}{f'<span class="play">Play on its site{EXT}</span>' if g.get("ext") else f'<span class="play">Play{AR}</span>'}</div></div></a>'
 FCSS='''
+.own{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgb(11 16 32 / .78);backdrop-filter:blur(6px);color:#F0A46B;border:1px solid rgb(240 164 107 / .35)}.own svg{width:13px;height:13px}
 [hidden]{display:none!important}
 .gc .gm{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
 .ctl{display:inline-flex;gap:8px;color:var(--muted)}.ctl svg{width:16px;height:16px}
@@ -48,8 +52,8 @@ if __name__=="__main__":
     PLAY=L2('<polygon points="6 3 20 12 6 21 6 3"/>')
     def fl(g,big):
         extra=f'<p>{esc(g["d"])}</p>' if big else ''
-        btn=f'<span class="btn-play">{PLAY}Play now</span>' if big else f'<span class="play">Play{AR}</span>'
-        return f'<a class="card gl" href="game.html" data-s="{g["s"]}"><div class="pc-img">{gimg(g)}<span class="pill-c">{GN[g["g"][0]]}</span></div><div class="b"><h3>{esc(g["n"])}</h3>{extra}<div class="gm"><div class="l"><span class="ai">{BOT}Play against Tianwu AI</span>{ctl(g)}</div>{btn}</div></div></a>'
+        btn=f'<span class="btn-play">{PLAY}Play now</span>' if big else (f'<span class="play">Play on its site{EXT}</span>' if g.get("ext") else f'<span class="play">Play{AR}</span>')
+        return f'<a class="card gl" href="{href(g)}" data-s="{g["s"]}"><div class="pc-img">{gimg(g)}<span class="pill-c">{GN[g["g"][0]]}</span>{own(g)}</div><div class="b"><h3>{esc(g["n"])}</h3>{extra}<div class="gm"><div class="l"><span class="ai">{BOT}Play against Tianwu AI</span>{ctl(g)}</div>{btn}</div></div></a>'
     chips='<button type="button" aria-pressed="true" data-f="">All</button>'+''.join(f'<button type="button" aria-pressed="false" data-f="{k}">{esc(v)}</button>' for k,v in GROUPS)
     body=f'''<main class="wrap blog">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#a">Home</a><span>/</span><b>Games</b></nav>
