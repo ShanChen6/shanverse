@@ -32,14 +32,15 @@ def esc(s): return str(s).replace('&','&amp;').replace('<','&lt;').replace('>','
 def fb(k,t,s):
     return f'<div class="tc write"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{glyph["write"]}</svg><img class="ic" src="img/icon.png" alt=""><span class="k">{esc(k)}</span><span class="t">{esc(t)}</span><span class="s">{esc(s)}</span></div>'
 POSTS=[
- dict(id="agent-web",t="Cách thêm Agent Skills của Matt Pocock vào Claude.ai (Web & Desktop App)",d="Hướng dẫn chi tiết cách tải và đưa bộ kỹ năng lập trình chuyên nghiệp của Matt Pocock vào giao diện Claude.ai Web/Desktop thông qua Skills Settings và Project Knowledge.",c="Productivity & Tools",date="12 Oct 2026",m="3 min",tags=["AI Coding","AI Agents","Linux"],img=None,feat=True),
- dict(id="agent-cli",t="Hướng dẫn tích hợp bộ Agent Skills của Matt Pocock vào Claude Code CLI (Linux & Windows)",d="Hướng dẫn từng bước cài đặt và cấu hình bộ Agent Skills của Matt Pocock cho Claude Code CLI trên Linux và Windows. Tự động hóa quy trình TDD, refactor code và quản lý task dự án.",c="Productivity & Tools",date="12 Oct 2026",m="",tags=["Linux","AI Agents","AI Coding"],img=None,feat=True),
- dict(id="postgres",t="Hướng dẫn cài đặt PostgreSQL trên Ubuntu",d="Hướng dẫn cài đặt PostgreSQL trên Ubuntu chi tiết từ A-Z: cài đặt, tạo database và user, cấu hình remote access, UFW, backup, restore và xử lý lỗi thường gặp.",c="Backend & Database",date="26 Sep 2026",m="",tags=["PostgreSQL","Linux"],img="img/posts/postgres.webp",feat=False),
- dict(id="zero",t="Zero-Downtime Deployment cho Banking: Nâng cấp ứng dụng và Database an toàn",d="Hướng dẫn Zero-Downtime Deployment cho banking: Kubernetes rolling update, blue-green/canary, graceful shutdown, backward-compatible database migration.",c="DevOps & Cloud",date="03 Sep 2026",m="11 min",tags=["Deployment","PostgreSQL"],img="img/posts/zero-downtime.webp",feat=False),
- dict(id="queue",t="Xử lý bão giao dịch: Queue, Rate Limiting và Circuit Breaker cho hệ thống thanh toán",d="Hướng dẫn xử lý transaction storm trong flash sale và quyết toán lương với RabbitMQ/Kafka, rate limiting, backpressure, circuit breaker, load shedding, idempotency.",c="Backend & Database",date="03 Sep 2026",m="10 min",tags=["Message Queue","Rate Limiting"],img="img/posts/queue.webp",feat=False),
- dict(id="ha",t="High Availability và Multi-Region Active-Active: Failover Banking trong vài giây",d="Hướng dẫn kiến trúc High Availability Multi-Region Active-Active: RTO/RPO, global load balancing, health checks, failover, split-brain prevention, database replication và chaos testing.",c="DevOps & Cloud",date="03 Sep 2026",m="11 min",tags=["High Availability","Distributed Systems"],img="img/posts/ha.webp",feat=True),
- dict(id="ai-agent",t="Xây dựng AI Coding Agent cá nhân cho Cursor/VS Code: Review code, chạy test và tạo Pull Request",d="Tự xây AI Coding Agent cho Cursor và VS Code bằng TypeScript: kiến trúc agent loop, code review, sandbox chạy test, GitHub App và tạo draft Pull Request an toàn.",c="AI & Data",date="27 Aug 2026",m="11 min",tags=["AI Coding","AI Agents"],img=None,feat=False),
+ dict(id="agent-web",au="Shan Dev",t="Cách thêm Agent Skills của Matt Pocock vào Claude.ai (Web & Desktop App)",d="Hướng dẫn chi tiết cách tải và đưa bộ kỹ năng lập trình chuyên nghiệp của Matt Pocock vào giao diện Claude.ai Web/Desktop thông qua Skills Settings và Project Knowledge.",c="Productivity & Tools",date="12 Oct 2026",m="3 min",tags=["AI Coding","AI Agents","Linux"],img=None,feat=True),
+ dict(id="agent-cli",au="Shan Dev",t="Hướng dẫn tích hợp bộ Agent Skills của Matt Pocock vào Claude Code CLI (Linux & Windows)",d="Hướng dẫn từng bước cài đặt và cấu hình bộ Agent Skills của Matt Pocock cho Claude Code CLI trên Linux và Windows. Tự động hóa quy trình TDD, refactor code và quản lý task dự án.",c="Productivity & Tools",date="12 Oct 2026",m="",tags=["Linux","AI Agents","AI Coding"],img=None,feat=True),
+ dict(id="postgres",au="Shan Dev",t="Hướng dẫn cài đặt PostgreSQL trên Ubuntu",d="Hướng dẫn cài đặt PostgreSQL trên Ubuntu chi tiết từ A-Z: cài đặt, tạo database và user, cấu hình remote access, UFW, backup, restore và xử lý lỗi thường gặp.",c="Backend & Database",date="26 Sep 2026",m="",tags=["PostgreSQL","Linux"],img="img/posts/postgres.webp",feat=False),
+ dict(id="zero",au="Shanverse",t="Zero-Downtime Deployment cho Banking: Nâng cấp ứng dụng và Database an toàn",d="Hướng dẫn Zero-Downtime Deployment cho banking: Kubernetes rolling update, blue-green/canary, graceful shutdown, backward-compatible database migration.",c="DevOps & Cloud",date="03 Sep 2026",m="11 min",tags=["Deployment","PostgreSQL"],img="img/posts/zero-downtime.webp",feat=False),
+ dict(id="queue",au="Shanverse",t="Xử lý bão giao dịch: Queue, Rate Limiting và Circuit Breaker cho hệ thống thanh toán",d="Hướng dẫn xử lý transaction storm trong flash sale và quyết toán lương với RabbitMQ/Kafka, rate limiting, backpressure, circuit breaker, load shedding, idempotency.",c="Backend & Database",date="03 Sep 2026",m="10 min",tags=["Message Queue","Rate Limiting"],img="img/posts/queue.webp",feat=False),
+ dict(id="ha",au="Shanverse",t="High Availability và Multi-Region Active-Active: Failover Banking trong vài giây",d="Hướng dẫn kiến trúc High Availability Multi-Region Active-Active: RTO/RPO, global load balancing, health checks, failover, split-brain prevention, database replication và chaos testing.",c="DevOps & Cloud",date="03 Sep 2026",m="11 min",tags=["High Availability","Distributed Systems"],img="img/posts/ha.webp",feat=True),
+ dict(id="ai-agent",au="Shanverse",t="Xây dựng AI Coding Agent cá nhân cho Cursor/VS Code: Review code, chạy test và tạo Pull Request",d="Tự xây AI Coding Agent cho Cursor và VS Code bằng TypeScript: kiến trúc agent loop, code review, sandbox chạy test, GitHub App và tạo draft Pull Request an toàn.",c="AI & Data",date="27 Aug 2026",m="11 min",tags=["AI Coding","AI Agents"],img=None,feat=False),
 ]
+def au(p): return f'<span class="au"><img src="img/icon.png" alt="">{esc(p["au"])}</span>'
 def cover(p,cls="shot"):
     return f'<img class="{cls}" src="{p["img"]}" alt="">' if p["img"] else fb("Post · "+p["c"],p["t"],p["date"])
 def page(title,active,body,extra_css="",extra_js="",search_meta=""):
@@ -53,17 +54,19 @@ def page(title,active,body,extra_css="",extra_js="",search_meta=""):
 .pnav{{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:6px;border-radius:12px;background:#1a2338;border:1px solid #3a4a6e;box-shadow:0 10px 30px rgb(0 0 0 / .45)}}
 .pnav a{{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:8px;font:600 14px Geist,sans-serif;color:var(--fg2)}}
 .pnav a.on{{background:var(--work);color:#1a1405}}
+.hsb{{min-height:40px;padding:0 14px;border:0;border-inline-start:1px solid #3a4a6e;background:none;color:var(--fg2);font:600 14px Geist,sans-serif;cursor:pointer}}
 </style></head>
 <body class="grad">
 {nav(active)}
 {body}
 {footer}
 {totop}
-<nav class="pnav" aria-label="Prototype pages"><a href="index.html#a">Home</a><a href="blog.html"{' class="on"' if title.startswith("Blog") else ''}>Blog</a><a href="post.html"{' class="on"' if title.startswith("Post") else ''}>Post</a></nav>
+<nav class="pnav" aria-label="Prototype pages"><a href="index.html#a">Home</a><a href="blog.html"{' class="on"' if title.startswith("Blog") else ''}>Blog</a><a href="post.html"{' class="on"' if title.startswith("Post") else ''}>Post</a><button type="button" id="hs" class="hsb">Heading: label</button></nav>
 <script>{{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
 {hjs}
 document.addEventListener("click",e=>{{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const id=a.getAttribute("href").slice(1);const el=id&&document.getElementById(id);if(el)el.scrollIntoView({{behavior:"smooth"}})}});
 {extra_js}
+const hs=document.getElementById("hs");hs.onclick=()=>{{const on=document.body.classList.toggle("hs-rule");hs.textContent="Heading: "+(on?"divider":"label")}};
 }}</script>
 </body></html>'''

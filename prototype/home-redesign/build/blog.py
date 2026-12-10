@@ -5,7 +5,7 @@ tags=[("Docker",20),("Git",20),("Developer Tools",16),("Algorithms",14),("Paymen
 P_={p["id"]:p for p in POSTS}
 lead=P_["ha"]; side=[P_["agent-web"],P_["agent-cli"]]
 latest=[P_[k] for k in ["postgres","zero","queue","ai-agent","agent-cli","agent-web"]]
-def meta(p): return f'<span>{I["cal"]}{esc(p["date"])}</span>'+(f'<span>{I["clock"]}{esc(p["m"])} read</span>' if p["m"] else '')
+def meta(p): return au(p)+f'<span>{I["cal"]}{esc(p["date"])}</span>'+(f'<span>{I["clock"]}{esc(p["m"])} read</span>' if p["m"] else '')
 def card(p):
     return f'''<a class="card pc" href="post.html"><div class="pc-img">{cover(p)}<span class="pill-c">{esc(p["c"])}</span></div>
 <div class="b"><h3 lang="vi">{esc(p["t"])}</h3><p lang="vi">{esc(p["d"])}</p><div class="mt">{meta(p)}</div></div></a>'''
@@ -14,13 +14,10 @@ body=f'''<main class="wrap blog">
 <header class="ph"><span class="tag write">Writing</span><h1>Notes from building software.</h1><p class="fg2">Frontend, backend and system design, written up after I've tried them in a real project.</p>
 <div class="ph-meta"><span>119 articles</span><span class="dot"></span><span class="vi-note">Articles are written in Vietnamese</span></div></header>
 
-<section class="srch" id="srch" style="margin-top:28px"><div><p class="eb">Find your next read</p><h3 style="margin-top:4px">Search the garden</h3></div>
-<form class="srow" onsubmit="return false"><label class="sbox">{I["search"]}<input type="search" placeholder="Search articles, topics, or technologies…" aria-label="Search articles"><kbd>/</kbd></label><button class="btn gold">Search</button></form>
-<div><p class="lbl">Categories</p><div class="chips" id="cats">{"".join(f'<button type="button" aria-pressed="{"true" if i==0 else "false"}">{esc(n)}<i>{c}</i></button>' for i,(n,c) in enumerate(cats) if c>0)}</div></div>
-<div><p class="lbl">Popular tags</p><div class="tagrow">{"".join(f'<a href="#">#{esc(n)}<i>{c}</i></a>' for n,c in tags)}</div></div>
-</section>
+<section class="qs"><form class="srow" onsubmit="return false"><label class="sbox">{I["search"]}<input type="search" placeholder="Search articles, topics, or technologies…" aria-label="Search articles"><kbd>/</kbd></label></form>
+<div class="chips cats" id="cats" role="group" aria-label="Categories">{"".join(f'<button type="button" aria-pressed="{"true" if i==0 else "false"}">{esc(n)}</button>' for i,(n,c) in enumerate(cats) if c>0)}</div></section>
 
-<section class="sec"><div class="head"><div><h2>{I["spark"]}Featured</h2></div></div>
+<section class="sec"><div class="head"><div><h2>Featured</h2></div></div>
 <div class="feat"><a class="card lead" href="post.html"><div class="pc-img">{cover(lead)}<span class="pill-c">{esc(lead["c"])}</span></div>
 <div class="b"><div class="tagl">{"".join(f'<span class="chip">#{esc(t)}</span>' for t in lead["tags"])}</div><h3 lang="vi">{esc(lead["t"])}</h3><p lang="vi">{esc(lead["d"])}</p><div class="mt">{meta(lead)}<span class="rm">Read article {I["right"]}</span></div></div></a>
 <div class="side">{"".join(f'<a class="card pc mini" href="post.html"><div class="pc-img">{cover(p)}<span class="pill-c">{esc(p["c"])}</span></div><div class="b"><h3 lang="vi">{esc(p["t"])}</h3><div class="mt">{meta(p)}</div></div></a>' for p in side)}</div></div></section>
@@ -36,6 +33,9 @@ css='''
 .ph{padding-top:28px}.ph h1{margin:8px 0 10px}.ph p{font-size:18px;max-width:60ch}
 .ph-meta{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:var(--muted)}.ph-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--muted)}
 .lbl{font-size:13px;color:var(--muted);margin-bottom:8px}
+.qs{display:grid;gap:14px;margin-top:28px;padding:0}
+.qs .sbox{min-height:52px;background:var(--surface)}
+.cats{flex-wrap:nowrap !important;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}.cats button{flex:none}
 .tagrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .tagrow a{flex:none;display:inline-flex;gap:6px;align-items:center;min-height:32px;padding:0 10px;border-radius:6px;background:var(--elev);border:1px solid var(--line);font-size:13px;color:var(--fg2)}
 .tagrow a:hover{color:var(--fg);border-color:var(--sel)}.tagrow i{font-style:normal;color:var(--muted);font-size:12px}

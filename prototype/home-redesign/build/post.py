@@ -28,7 +28,7 @@ toc=[("s1","📥 PHẦN 1: Lấy dữ liệu Skill từ GitHub",0),("s2","⚙️
 tochtml="".join(f'<a href="#{i}" data-id="{i}" class="{"sub" if l else ""}">{esc(t)}</a>' for i,t,l in toc)
 mask=lambda n,l:f'<a class="sb" href="#" aria-label="Share on {l}"><span class="sm" style="--m:url(img/social/{n}.png)"></span></a>'
 rel=[P_["agent-cli"],P_["ai-agent"],P_["postgres"]]
-def rcard(q): return f'<a class="card pc" href="post.html"><div class="pc-img">{cover(q)}<span class="pill-c">{esc(q["c"])}</span></div><div class="b"><h3 lang="vi">{esc(q["t"])}</h3><div class="mt"><span>{I["cal"]}{esc(q["date"])}</span>{f"<span>{I["clock"]}{esc(q["m"])} read</span>" if q["m"] else ""}</div></div></a>'
+def rcard(q): return f'<a class="card pc" href="post.html"><div class="pc-img">{cover(q)}<span class="pill-c">{esc(q["c"])}</span></div><div class="b"><h3 lang="vi">{esc(q["t"])}</h3><div class="mt">{au(q)}<span>{I["cal"]}{esc(q["date"])}</span>{f"<span>{I["clock"]}{esc(q["m"])} read</span>" if q["m"] else ""}</div></div></a>'
 body=f'''<div class="prog" aria-hidden="true"><i id="bar"></i></div>
 <main class="wrap post">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#a">Home</a><span>/</span><a href="blog.html">Blog</a><span>/</span><b lang="vi">{esc(p["t"])}</b></nav>
