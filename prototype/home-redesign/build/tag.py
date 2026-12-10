@@ -8,7 +8,7 @@ def card(p):
 <div class="b">{tg(p)}<h3 lang="vi">{esc(p["t"])}</h3><p lang="vi">{esc(p["d"])}</p><div class="mt">{meta(p)}</div></div></a>'''
 alltags=sorted({t for p in POSTS for t in p["tags"]})
 body=f'''<main class="wrap blog">
-<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#a">Home</a><span>/</span><a href="blog.html">Blog</a><span>/</span><b id="crumbT">PostgreSQL</b></nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html#a">Home</a><span>/</span><a href="blog.html">Blog</a><span>/</span><a href="tags.html">Tags</a><span>/</span><b id="crumbT">PostgreSQL</b></nav>
 <header class="ph"><span class="tag write">Tag</span><h1 id="tt">PostgreSQL</h1><p class="fg2" id="ts">Every article tagged PostgreSQL.</p>
 <div class="ph-meta meta-i"><span>{I["doc"]}<b id="tn" style="font-weight:400">2 articles</b></span><span class="vi-note">{I["lang"]}Written in Vietnamese</span><a href="blog.html" class="tag write">All articles{AR}</a></div></header>
 <section class="sec"><div class="head"><div><span class="tag write">Related</span><h2 style="margin-top:6px">Other tags</h2><p class="sub">Topics that often appear next to this one.</p></div></div>

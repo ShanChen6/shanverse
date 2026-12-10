@@ -16,7 +16,7 @@ body=f'''<main class="wrap blog">
 
 <section class="qs"><div class="srch"><div><p class="eb">Find your next read</p><h3 style="margin-top:4px">Search articles</h3></div>
 <form class="srow" id="sform"><label class="sbox">{I["search"]}<input id="sq" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" placeholder="Try “PostgreSQL”, “Next.js” or “Docker”" aria-label="Search articles"><kbd>/</kbd></label><button class="btn gold" type="submit">Search</button><div class="sugg" id="sugg" role="listbox"></div></form>
-<div class="chips" id="cats" role="group" aria-label="Categories">{"".join(f'<button type="button" aria-pressed="{"true" if i==0 else "false"}">{esc(n)}<i>{c}</i></button>' for i,(n,c) in enumerate(cats) if c>0)}</div></div></section>
+<div class="chips" id="cats" role="group" aria-label="Categories">{"".join(f'<button type="button" aria-pressed="{"true" if i==0 else "false"}">{esc(n)}<i>{c}</i></button>' for i,(n,c) in enumerate(cats) if c>0)}</div><a class="tag write alltags" href="tags.html">All tags{AR}</a></div></section>
 
 <section class="sec" id="featsec"><div class="head"><div><span class="tag write">Start here</span><h2 style="margin-top:6px">Featured</h2><p class="sub">Longer guides worth reading first.</p></div></div>
 <div class="feat"><a class="card lead" href="post.html"><div class="pc-img">{cover(lead)}<span class="pill-c">{esc(lead["c"])}</span></div>
@@ -32,6 +32,8 @@ body=f'''<main class="wrap blog">
 <nav class="pager" id="pager" aria-label="Pagination"><a class="pg off" aria-disabled="true">{I["left"]}Prev</a><a class="pg on" aria-current="page">1</a><a class="pg" href="#">2</a><a class="pg" href="#">3</a><span class="muted">…</span><a class="pg" href="#">20</a><a class="pg" href="#">Next{I["right"]}</a></nav>
 </section></main>'''
 css='''
+.alltags{justify-self:start;font-size:14px}
+
 [hidden]{display:none!important}
 .qs .srow{position:relative}
 .empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:56px 20px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}
