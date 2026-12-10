@@ -49,7 +49,7 @@ section{padding:clamp(40px,6vw,80px) 0}
 .ib svg{width:18px;height:18px}
 .ib img{width:22px;height:22px;border-radius:50%}
 .lang{position:relative}
-.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:240px;background:var(--elev);border:1px solid var(--line);border-radius:8px;padding:6px;box-shadow:0 12px 30px rgb(0 0 0 / .4);display:none}
+.lang-menu{position:absolute;z-index:10;right:0;top:calc(100% + 18px);min-width:240px;background:var(--elev);border:1px solid var(--line);border-radius:8px;padding:6px;box-shadow:0 12px 30px rgb(0 0 0 / .4);display:none}
 .lang.open .lang-menu{display:block}
 .lang-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;background:none;color:var(--fg);font:14px Geist,sans-serif;border-radius:6px;cursor:pointer;text-align:start;white-space:nowrap}
 .lang-menu button:hover:not([disabled]){background:var(--hover)}
@@ -74,12 +74,17 @@ a.card:hover{border-color:var(--sel);background:#141c30}
 .head p{margin-top:8px}
 .more{font-size:14px;font-weight:600;white-space:nowrap}
 /* text card: fallback when there is no real image */
-.tc{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:22px;height:100%;min-height:180px;
-  background:color-mix(in srgb,var(--a) 13%,var(--surface));border-bottom:1px solid var(--line)}
-.tc .k{font-size:13px;font-weight:600;color:var(--a)}
-.tc .t{font-size:clamp(20px,2vw,26px);font-weight:600;line-height:1.15;letter-spacing:-.01em;color:var(--fg);text-wrap:balance}
-.tc .s{font:13px "Geist Mono",monospace;color:var(--muted)}
-.tc.work{--a:var(--work)}.tc.write{--a:var(--write)}.tc.play{--a:var(--play)}
+/* fallback cover: shown when a post / project / game has no thumbnail */
+.tc{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:22px;height:100%;min-height:180px;background:var(--fbg)}
+.tc.write{--a:var(--write);--fbg:linear-gradient(135deg,#132348 0%,#1D3A7D 58%,#3A5FBF 100%)}
+.tc.work{--a:var(--gold);--fbg:linear-gradient(135deg,#14244F 0%,#1D3A7D 42%,#8E5A3E 80%,#C9974E 100%)}
+.tc.play{--a:var(--play);--fbg:linear-gradient(135deg,#1A1F3D 0%,#5A3A52 55%,#B96532 100%)}
+.tc .gl{position:absolute;right:-4%;bottom:-14%;width:58%;max-width:300px;height:auto;opacity:.12;z-index:-1;color:#fff}
+.tc .ic{position:absolute;right:16px;top:16px;height:22px;width:auto;opacity:.9}
+.tc .k{align-self:flex-start;font-size:12.5px;font-weight:600;color:#fff;background:rgb(0 0 0 / .28);border:1px solid rgb(255 255 255 / .2);padding:4px 10px;border-radius:99px;max-width:calc(100% - 40px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .t{font-size:clamp(20px,2vw,26px);font-weight:650;line-height:1.15;letter-spacing:-.01em;color:#fff;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 12px rgb(0 0 0 / .25)}
+.tc .s{font:13px "Geist Mono",monospace;color:rgb(255 255 255 / .75)}
+.fbdemo .tc{aspect-ratio:16/10;height:auto;min-height:0}
 .shot{aspect-ratio:16/10;object-fit:cover;width:100%}
 /* developer.ts compact */
 .code{background:#0d1426;border:1px solid var(--line);border-radius:var(--r);font:13px/1.7 "Geist Mono",monospace;color:var(--fg2);overflow:hidden}
@@ -187,8 +192,6 @@ a.card:hover{border-color:var(--sel);background:#141c30}
 .grad .btn.gold{background:linear-gradient(100deg,#2A4A9E 0%,#8E5446 62%,#B9803F 100%);border:0;color:#fff}
 .grad .btn.gold:hover{filter:brightness(1.12)}
 .grad .A-facts b,.grad .b-stat b{background:var(--g-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
-.grad .tc.work{background:linear-gradient(135deg,color-mix(in srgb,var(--navy) 70%,var(--surface)) 0%,var(--surface) 55%,color-mix(in srgb,var(--gold) 22%,var(--surface)) 100%)}
-.grad .tc.work .k{color:var(--gold)}
 .grad .A-hero{position:relative}
 .grad .A-hero .code,.grad .b-code,.grad aside .code{border-color:transparent;background:linear-gradient(#0d1426,#0d1426) padding-box,var(--g-deep) border-box;border:1px solid transparent}
 .grad .cta{background:var(--g-deep);border:0}
@@ -324,7 +327,8 @@ const code=(cls="")=>`<div class="code ${cls}"><div class="bar"><span>developer.
   stack: [<span class="s">"React"</span>, <span class="s">"Next.js"</span>, <span class="s">"TypeScript"</span>],
   available: <span class="b">true</span>,
 };</pre></div>`;
-const tc=(kind,k,t,s)=>`<div class="tc ${kind}"><span class="k">${esc(k)}</span><span class="t">${esc(t)}</span><span class="s">${esc(s)}</span></div>`;
+const glyph={write:'<path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/>',work:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><circle cx="5.5" cy="6.5" r=".6"/><circle cx="8" cy="6.5" r=".6"/>',play:'<circle cx="6" cy="6" r="2.4" fill="currentColor"/><circle cx="12" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><circle cx="6" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="18" cy="12" r="2.4"/><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="12" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4" fill="currentColor"/>'};
+const tc=(kind,k,t,s)=>`<div class="tc ${kind}"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyph[kind]}</svg><img class="ic" src="img/icon.png" alt=""><span class="k">${esc(k)}</span><span class="t">${esc(t)}</span><span class="s">${esc(s)}</span></div>`;
 const ticker=`<div class="ticker" aria-hidden="true"><div>${[...stack,...stack].map(s=>`<span>${esc(s)}</span>`).join("")}</div></div>`;
 const projVis=p=>p.img?`<img class="shot" src="${p.img}" alt="">`:tc("work",p.s,p.n,p.stack.join(" · "));
 const cta=`<section id="contact"><div class="wrap"><div class="cta"><div><h2>Have a role or a project in mind?</h2><p class="fg2" style="margin-top:10px">Full-time roles and freelance work are both welcome.</p></div><div class="ctas"><a class="btn gold" href="#">Contact me</a><a class="btn" href="#">GitHub</a><a class="btn" href="#">LinkedIn</a></div></div></div></section>`;
@@ -337,6 +341,10 @@ const scopes=[["All",docs.length],...["Productivity & Tools","Backend & Database
 const search=(pad="")=>`<section style="padding:${pad||"clamp(28px,4vw,48px) 0 0"}"><div class="${pad?"":"wrap"}"><div class="srch" id="srch"><div><p class="eb">Find your next read</p><h3 style="margin-top:4px">Search posts, projects and games</h3></div>
 <form class="srow" id="sform"><label class="sbox">${sicon}<input id="sq" type="search" autocomplete="off" placeholder="Try “PostgreSQL”, “Next.js” or “Go”" aria-label="Search"><kbd>/</kbd></label><button class="btn gold" type="submit">Search</button><div class="sugg" id="sugg" role="listbox"></div></form>
 <div class="chips" id="chips">${scopes.map(([c,n],i)=>`<button type="button" aria-pressed="${i?"false":"true"}" data-c="${esc(c)}">${esc(c)}<i>${n}</i></button>`).join("")}</div></div></div></section>`;
+const fbDemo=`<section class="fbdemo"><div class="wrap"><div class="head"><div><span class="tag" style="color:var(--muted)">Prototype only</span><h2 style="margin-top:6px">When there is no thumbnail</h2><p class="muted">Each content type gets its own fallback cover, so a missing image never shows the logo or an empty box.</p></div></div>
+<div class="games3"><a class="card" href="#">${tc("write","Post · "+posts[2].c,posts[2].t,posts[2].d)}<div class="b"><h3>${esc(posts[2].t)}</h3><p>Blog post without a cover image.</p></div></a>
+<a class="card" href="#">${tc("work","Project · "+projects[1].s,projects[1].n,projects[1].stack.join(" · "))}<div class="b"><h3>${esc(projects[1].n)}</h3><p>Project without a screenshot.</p></div></a>
+<a class="card" href="#">${tc("play","Game · Puzzle","A new game",  "No art yet")}<div class="b"><h3>A new game</h3><p>Sample: a game added before its thumbnail is ready.</p></div></a></div></div></section>`;
 const A=()=>`<div class="wrap"><div class="A-hero">
   <div><span class="pill">Open to full-time and freelance</span>
     <h1 style="margin-top:20px">I build <span class="hl">fast, careful web interfaces</span>, and the backend behind them.</h1>
@@ -349,7 +357,7 @@ ${projects.map(p=>`<div class="A-proj"><a class="vis" href="#">${projVis(p)}</a>
 </div></section>
 <section><div class="wrap A-write"><div><span class="tag write">Writing</span><h2 style="margin-top:6px">Notes from the work</h2><p class="muted" style="margin-top:10px">Guides on tooling, databases and system design. Mostly in Vietnamese for now.</p><a class="more tag write" style="display:inline-block;margin-top:18px" href="#">All posts →</a></div>
 <div>${posts.map(p=>`<a class="row" href="#"><span class="d">${esc(p.d)}</span><span><span class="tag write" style="font-weight:500;font-size:13px">${esc(p.c)}</span><span class="rt" style="display:block;margin-top:2px">${esc(p.t)}</span></span><span class="d">${esc(p.m)}</span></a>`).join("")}</div></div></section>
-${gamesSection}${cta}`;
+${gamesSection}${fbDemo}${cta}`;
 
 const B=()=>`<div class="wrap"><div class="B-grid">
   <div class="b-intro"><div><span class="pill">Available now</span><h1 style="margin-top:18px">Frontend-leaning full-stack developer. I ship web products that <span class="hl">feel quick</span>.</h1></div>
@@ -366,7 +374,7 @@ const B=()=>`<div class="wrap"><div class="B-grid">
 <section><div class="wrap"><div class="head"><div><span class="tag write">Writing</span><h2 style="margin-top:6px">From the blog</h2></div><a class="more tag write" href="#">All posts →</a></div>
 <div class="B-mag"><a class="card" href="#" style="display:flex;flex-direction:column">${tc("write",posts[0].c,posts[0].t,posts[0].d)}<div style="padding:16px 22px" class="fg2">Step-by-step setup through Skills Settings and Project Knowledge, with screenshots.</div></a>
 <div class="side">${posts.slice(1).map(p=>`<a class="card" href="#"><span class="sw">${esc(p.c.split(" ")[0])}</span><span><span class="muted" style="font-size:13px">${esc(p.d)}${p.m?" · "+esc(p.m):""}</span><span style="display:block;font-weight:600;line-height:1.3;margin-top:4px">${esc(p.t)}</span></span></a>`).join("")}</div></div></div></section>
-${gamesSection}${cta}`;
+${gamesSection}${fbDemo}${cta}`;
 
 const C=()=>`<div class="wrap C">
 <aside><span class="pill">Open to full-time and freelance</span><div><h1>Shan</h1><p class="role" style="margin-top:6px">Full-stack developer, frontend-leaning · Hà Nội</p></div>
@@ -382,7 +390,7 @@ const C=()=>`<div class="wrap C">
 <p class="C-year">September 2026</p>${posts.slice(2).map(p=>`<a class="row" href="#"><span class="d">${esc(p.d.slice(0,6))}</span><span class="rt">${esc(p.t)}</span><span class="d">${esc(p.m)}</span></a>`).join("")}</section>
 <section id="play"><div class="head"><div><span class="tag play">Games</span><h2 style="margin-top:6px">Side quests</h2></div><a class="more tag play" href="#">All 13 →</a></div>
 <div class="games3">${games.map(g=>`<a class="card" href="#"><img class="shot" src="${g.img}" alt=""><div class="b"><h3 style="font-size:17px">${esc(g.n)}</h3></div></a>`).join("")}</div></section>
-</main></div>${cta}`;
+</main></div>${fbDemo}${cta}`;
 
 const wireSearch=()=>{const q=document.getElementById("sq");if(!q)return;const sg=document.getElementById("sugg");let scope="All";
  const run=()=>{const v=q.value.trim().toLowerCase();const list=docs.filter(d=>(scope==="All"||d.c===scope)&&(!v||(d.t+" "+d.d).toLowerCase().includes(v)));
