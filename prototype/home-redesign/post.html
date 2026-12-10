@@ -334,6 +334,17 @@ a:hover>.ar,a:hover .ar{transform:translateX(3px)}
 .tg .tip span:hover{background:var(--hover);color:var(--fg)}
 
 
+.cb{margin:24px 0;border:1px solid var(--line);border-radius:8px;background:#0A0F1D;overflow:hidden;position:relative}
+.cb figcaption{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.cb .lg{font-weight:600;color:var(--fg2)}.cb .fn{font-family:"Geist Mono",monospace}
+.cb .cp{margin-left:auto;background:none;border:1px solid var(--line);border-radius:6px;color:var(--fg2);font:12.5px Geist,sans-serif;padding:3px 10px;cursor:pointer}.cb .cp:hover{color:var(--fg);border-color:#6A92FF}
+.prose .cb code{all:unset;display:block}.prose .cb pre{box-shadow:none;margin:0;border:0;border-radius:0;background:none;padding:14px 0;overflow-x:auto;font:13.5px/1.65 "Geist Mono",monospace;color:#D7DEEA;counter-reset:l}
+.cb .ln{display:block;padding:0 16px 0 52px;position:relative;white-space:pre}.cb .ln::before{counter-increment:l;content:counter(l);position:absolute;left:0;width:36px;text-align:right;color:#4D5B78}
+.cb.clip pre{max-height:460px;overflow-y:hidden}
+.cb.clip::after{content:"";position:absolute;left:0;right:0;bottom:44px;height:90px;background:linear-gradient(transparent,#0A0F1D);pointer-events:none}
+.cb .more-c{display:none;width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:#0E1426;color:var(--fg2);font:600 13.5px Geist,sans-serif;cursor:pointer}.cb .more-c:hover{color:var(--fg)}
+.cb.clip .more-c,.cb.open .more-c{display:block}
+
 .post{padding-bottom:48px}
 .crumb{display:flex;gap:8px;font-size:14px;color:var(--muted);padding-top:28px;white-space:nowrap;overflow:hidden}.crumb a,.crumb span{flex:none}.crumb b{min-width:0;color:var(--fg2);font-weight:500;overflow:hidden;text-overflow:ellipsis}.crumb a:hover{color:var(--fg)}
 .phd{max-width:860px;padding-top:28px}
@@ -446,6 +457,8 @@ a:hover>.ar,a:hover .ar{transform:translateX(3px)}
 <p>Khi bắt đầu một đoạn chat mới trong Project hoặc khi đã bật Skill:</p>
 <ul><li><b>Ví dụ 1 (Phản biện thiết kế):</b><blockquote>"Áp dụng quy trình <code>/grill-me</code>, hãy đặt câu hỏi để làm rõ yêu cầu cho tính năng xác thực người dùng mới này trước khi đưa ra giải pháp."</blockquote></li>
 <li><b>Ví dụ 2 (Viết code chuẩn TDD):</b><blockquote>"Hãy tuân theo quy tắc <code>/tdd</code> để viết các test case bằng Jest cho hàm tính giá cước mua hàng trước."</blockquote></li></ul>
+<figure class="cb" data-lines="37"><figcaption><span class="lg">TypeScript</span><span class="fn">tools/runner.ts</span><button type="button" class="cp">Copy</button></figcaption><pre><code><span class="ln">import &#123; spawn &#125; from &#x27;node:child_process&#x27;;</span><span class="ln"> </span><span class="ln">export async function runAllowed(</span><span class="ln">  cwd: string,</span><span class="ln">  command: string,</span><span class="ln">  args: string[],</span><span class="ln">  timeoutMs: number</span><span class="ln">): Promise&lt;&#123; code: number; stdout: string; stderr: string &#125;&gt; &#123;</span><span class="ln">  return await new Promise((resolve, reject) =&gt; &#123;</span><span class="ln">    const child = spawn(command, args, &#123;</span><span class="ln">      cwd,</span><span class="ln">      shell: false,</span><span class="ln">      env: &#123;</span><span class="ln">        PATH: process.env.PATH ?? &#x27;&#x27;,</span><span class="ln">        CI: &#x27;true&#x27;,</span><span class="ln">        NODE_ENV: &#x27;test&#x27;</span><span class="ln">      &#125;,</span><span class="ln">      stdio: [&#x27;ignore&#x27;, &#x27;pipe&#x27;, &#x27;pipe&#x27;]</span><span class="ln">    &#125;);</span><span class="ln"> </span><span class="ln">    let stdout = &#x27;&#x27;;</span><span class="ln">    let stderr = &#x27;&#x27;;</span><span class="ln">    const timer = setTimeout(() =&gt; child.kill(&#x27;SIGKILL&#x27;), timeoutMs);</span><span class="ln"> </span><span class="ln">    child.stdout.on(&#x27;data&#x27;, chunk =&gt; &#123;</span><span class="ln">      if (stdout.length &lt; 1_000_000) stdout += chunk.toString();</span><span class="ln">    &#125;);</span><span class="ln">    child.stderr.on(&#x27;data&#x27;, chunk =&gt; &#123;</span><span class="ln">      if (stderr.length &lt; 1_000_000) stderr += chunk.toString();</span><span class="ln">    &#125;);</span><span class="ln">    child.on(&#x27;error&#x27;, reject);</span><span class="ln">    child.on(&#x27;close&#x27;, code =&gt; &#123;</span><span class="ln">      clearTimeout(timer);</span><span class="ln">      resolve(&#123; code: code ?? -1, stdout, stderr &#125;);</span><span class="ln">    &#125;);</span><span class="ln">  &#125;);</span><span class="ln">&#125;</span></code></pre><button type="button" class="more-c">Show all 37 lines</button></figure>
+<p class="muted" style="font-size:13px">Prototype only: a long code block from another post, to show how blocks over 20 lines collapse.</p>
 <h2 id="s4">Kết luận</h2>
 <p>Nhờ vào tính linh hoạt của Claude Projects và Skills, bạn có thể biến <a class="al" href="#">Claude.ai</a> thành một người trợ lý kỹ thuật luôn tuân thủ đúng các nguyên tắc lập trình sạch và quy trình làm việc chuẩn hóa.</p>
 <footer class="af">
@@ -486,6 +499,8 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tag]");if(!t)return;e.preventDefault();e.stopPropagation();location.href="tag.html?t="+encodeURIComponent(t.dataset.tag)},true);
 document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest("[data-tag]");if(t&&e.key==="Enter"){e.preventDefault();location.href="tag.html?t="+encodeURIComponent(t.dataset.tag)}});
 document.addEventListener("click",e=>{const m=e.target.closest(".more-t");document.querySelectorAll(".more-t.open").forEach(x=>{if(x!==m)x.classList.remove("open")});if(!m||e.target.closest("[data-tag]"))return;e.preventDefault();e.stopPropagation();m.classList.toggle("open")},true);
+document.querySelectorAll(".cb").forEach(f=>{const n=+f.dataset.lines,b=f.querySelector(".more-c");if(n>20){f.classList.add("clip");b.onclick=()=>{const c=f.classList.toggle("clip");f.classList.toggle("open",!c);b.textContent=c?`Show all ${n} lines`:"Show less";if(c)f.scrollIntoView({block:"nearest"})}}
+f.querySelector(".cp").onclick=e=>{navigator.clipboard?.writeText(f.querySelector("code").innerText);e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy",1500)}});
 const art=document.getElementById("art"),bar=document.getElementById("bar"),links=[...document.querySelectorAll(".toc nav a")],heads=links.map(a=>document.getElementById(a.dataset.id));
 const onScroll=()=>{const r=art.getBoundingClientRect(),h=r.height-innerHeight*.6;bar.style.width=Math.min(100,Math.max(0,(-r.top+80)/h*100))+"%";let cur=heads[0];for(const h of heads)if(h.getBoundingClientRect().top<140)cur=h;links.forEach(a=>a.classList.toggle("on",a.dataset.id===cur.id))};
 addEventListener("scroll",onScroll,{passive:true});onScroll();
