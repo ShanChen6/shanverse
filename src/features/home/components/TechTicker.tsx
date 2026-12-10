@@ -18,7 +18,6 @@ function TickerItems({ duplicate = false }: { duplicate?: boolean }) {
           className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-foreground-secondary"
         >
           {logo ? (
-            // eslint-disable-next-line @next/next/no-img-element -- tiny static SVGs; next/image adds nothing here.
             <img src={logo} alt="" width={20} height={20} loading="lazy" className="size-5 object-contain" />
           ) : (
             <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
