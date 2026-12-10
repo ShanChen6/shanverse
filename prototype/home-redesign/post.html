@@ -196,7 +196,6 @@ a.card:hover{border-color:var(--sel);background:#141c30}
 .grad .cta .btn:hover{background:rgb(255 255 255 / .12)}
 .grad .cta .btn.gold{background:#0B1020;color:#fff}
 /* section heading styles: label (default, no line) or divider (hairline under the header row) */
-.hs-rule .head{border-bottom:1px solid var(--line);padding-bottom:16px}
 .au{display:inline-flex;align-items:center;gap:6px;color:var(--fg2)}.au img{width:20px;height:20px;border-radius:50%;object-fit:contain;background:var(--elev);border:1px solid var(--line);padding:2px}
 .grad .pill{border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 /* home search */
@@ -454,7 +453,7 @@ body.orig-logo .lg .full{display:block}
   <div class="ft-bot"><span>© 2026 Shanverse. All rights reserved.</span><span class="ft-lang"><img src="img/flag-en.svg" alt="">English</span><span>Built with Next.js and Notion</span></div>
 </div></footer>
 <a class="totop" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
-<nav class="pnav" aria-label="Prototype pages"><a href="index.html#a">Home</a><a href="blog.html">Blog</a><a href="post.html" class="on">Post</a><button type="button" id="hs" class="hsb">Heading: label</button></nav>
+<nav class="pnav" aria-label="Prototype pages"><a href="index.html#a">Home</a><a href="blog.html">Blog</a><a href="post.html" class="on">Post</a></nav>
 <script>{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
@@ -470,6 +469,6 @@ const onScroll=()=>{const r=art.getBoundingClientRect(),h=r.height-innerHeight*.
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 if(matchMedia("(max-width:1080px)").matches)document.getElementById("tocd").removeAttribute("open");
 document.getElementById("copy").onclick=async()=>{const s=document.getElementById("copied");try{await navigator.clipboard.writeText(location.href);s.textContent="Link copied"}catch(e){s.textContent="Copy not allowed here"}setTimeout(()=>s.textContent="",2000)};
-const hs=document.getElementById("hs");hs.onclick=()=>{const on=document.body.classList.toggle("hs-rule");hs.textContent="Heading: "+(on?"divider":"label")};
+
 }</script>
 </body></html>

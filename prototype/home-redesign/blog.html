@@ -196,7 +196,6 @@ a.card:hover{border-color:var(--sel);background:#141c30}
 .grad .cta .btn:hover{background:rgb(255 255 255 / .12)}
 .grad .cta .btn.gold{background:#0B1020;color:#fff}
 /* section heading styles: label (default, no line) or divider (hairline under the header row) */
-.hs-rule .head{border-bottom:1px solid var(--line);padding-bottom:16px}
 .au{display:inline-flex;align-items:center;gap:6px;color:var(--fg2)}.au img{width:20px;height:20px;border-radius:50%;object-fit:contain;background:var(--elev);border:1px solid var(--line);padding:2px}
 .grad .pill{border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 /* home search */
@@ -321,8 +320,6 @@ body.orig-logo .lg .full{display:block}
 .ph-meta{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:var(--muted)}.ph-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--muted)}
 .lbl{font-size:13px;color:var(--muted);margin-bottom:8px}
 .qs{display:grid;gap:14px;margin-top:28px;padding:0}
-.qs .sbox{min-height:52px;background:var(--surface)}
-.cats{flex-wrap:nowrap !important;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}.cats button{flex:none}
 .tagrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .tagrow a{flex:none;display:inline-flex;gap:6px;align-items:center;min-height:32px;padding:0 10px;border-radius:6px;background:var(--elev);border:1px solid var(--line);font-size:13px;color:var(--fg2)}
 .tagrow a:hover{color:var(--fg);border-color:var(--sel)}.tagrow i{font-style:normal;color:var(--muted);font-size:12px}
@@ -360,7 +357,7 @@ body.orig-logo .lg .full{display:block}
 .seg button{display:grid;place-items:center;width:40px;height:36px;background:none;border:0;color:var(--muted);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--sel);color:var(--fg)}.seg svg{width:16px;height:16px}
 .pager{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
-.pg{display:inline-flex;align-items:center;gap:6px;min-width:40px;height:40px;justify-content:center;padding:0 12px;border-radius:8px;border:1px solid var(--line);font-size:14px;color:var(--fg2)}
+.pg{display:inline-flex;align-items:center;gap:6px;min-width:40px;height:40px;justify-content:center;padding:0 14px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:var(--fg2)}
 .pg svg{width:15px;height:15px}.pg:hover{color:var(--fg);border-color:var(--sel)}
 .pg.on{border:0;color:#fff;background:linear-gradient(100deg,#2A4A9E,#8E5446 62%,#B9803F)}
 .pg.off{opacity:.45;pointer-events:none}
@@ -387,8 +384,9 @@ body.orig-logo .lg .full{display:block}
 <header class="ph"><span class="tag write">Writing</span><h1>Notes from building software.</h1><p class="fg2">Frontend, backend and system design, written up after I've tried them in a real project.</p>
 <div class="ph-meta"><span>119 articles</span><span class="dot"></span><span class="vi-note">Articles are written in Vietnamese</span></div></header>
 
-<section class="qs"><form class="srow" onsubmit="return false"><label class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search articles, topics, or technologies…" aria-label="Search articles"><kbd>/</kbd></label></form>
-<div class="chips cats" id="cats" role="group" aria-label="Categories"><button type="button" aria-pressed="true">All posts</button><button type="button" aria-pressed="false">Backend &amp; Database</button><button type="button" aria-pressed="false">DevOps &amp; Cloud</button><button type="button" aria-pressed="false">Software Engineering</button><button type="button" aria-pressed="false">Productivity &amp; Tools</button><button type="button" aria-pressed="false">Frontend</button><button type="button" aria-pressed="false">AI &amp; Data</button><button type="button" aria-pressed="false">Career &amp; Life</button></div></section>
+<section class="qs"><div class="srch"><div><p class="eb">Find your next read</p><h3 style="margin-top:4px">Search articles</h3></div>
+<form class="srow" onsubmit="return false"><label class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Try “PostgreSQL”, “Next.js” or “Docker”" aria-label="Search articles"><kbd>/</kbd></label><button class="btn gold" type="submit">Search</button></form>
+<div class="chips" id="cats" role="group" aria-label="Categories"><button type="button" aria-pressed="true">All posts<i>119</i></button><button type="button" aria-pressed="false">Backend &amp; Database<i>30</i></button><button type="button" aria-pressed="false">DevOps &amp; Cloud<i>26</i></button><button type="button" aria-pressed="false">Software Engineering<i>25</i></button><button type="button" aria-pressed="false">Productivity &amp; Tools<i>21</i></button><button type="button" aria-pressed="false">Frontend<i>9</i></button><button type="button" aria-pressed="false">AI &amp; Data<i>7</i></button><button type="button" aria-pressed="false">Career &amp; Life<i>1</i></button></div></div></section>
 
 <section class="sec"><div class="head"><div><h2>Featured</h2></div></div>
 <div class="feat"><a class="card lead" href="post.html"><div class="pc-img"><img class="shot" src="img/posts/ha.webp" alt=""><span class="pill-c">DevOps &amp; Cloud</span></div>
@@ -418,7 +416,7 @@ body.orig-logo .lg .full{display:block}
   <div class="ft-bot"><span>© 2026 Shanverse. All rights reserved.</span><span class="ft-lang"><img src="img/flag-en.svg" alt="">English</span><span>Built with Next.js and Notion</span></div>
 </div></footer>
 <a class="totop" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
-<nav class="pnav" aria-label="Prototype pages"><a href="index.html#a">Home</a><a href="blog.html" class="on">Blog</a><a href="post.html">Post</a><button type="button" id="hs" class="hsb">Heading: label</button></nav>
+<nav class="pnav" aria-label="Prototype pages"><a href="index.html#a">Home</a><a href="blog.html" class="on">Blog</a><a href="post.html">Post</a></nav>
 <script>{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
@@ -432,6 +430,6 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 const ps=document.getElementById("posts");document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{ps.dataset.view=b.dataset.v;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
 document.getElementById("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#cats button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
 addEventListener("keydown",e=>{const q=document.querySelector(".sbox input");if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus()}});
-const hs=document.getElementById("hs");hs.onclick=()=>{const on=document.body.classList.toggle("hs-rule");hs.textContent="Heading: "+(on?"divider":"label")};
+
 }</script>
 </body></html>

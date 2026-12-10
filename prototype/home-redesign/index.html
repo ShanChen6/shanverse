@@ -201,7 +201,6 @@ a.card:hover{border-color:var(--sel);background:#141c30}
 .grad .cta .btn:hover{background:rgb(255 255 255 / .12)}
 .grad .cta .btn.gold{background:#0B1020;color:#fff}
 /* section heading styles: label (default, no line) or divider (hairline under the header row) */
-.hs-rule .head{border-bottom:1px solid var(--line);padding-bottom:16px}
 .au{display:inline-flex;align-items:center;gap:6px;color:var(--fg2)}.au img{width:20px;height:20px;border-radius:50%;object-fit:contain;background:var(--elev);border:1px solid var(--line);padding:2px}
 .grad .pill{border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 /* home search */
@@ -352,7 +351,6 @@ body.orig-logo .lg .full{display:block}
   <button class="nav" id="next" aria-label="Next variant">→</button>
   <button id="gt" aria-pressed="true">Gradient: on</button>
   <button id="lt" class="opt" aria-pressed="true">Logo: split</button>
-  <button id="hs" class="opt">Heading: label</button>
   <button id="st" class="opt">Stats: in code</button>
 </div>
 <script>
@@ -494,7 +492,6 @@ document.addEventListener("click",e=>{if(!lang.contains(e.target)){lang.classLis
 addEventListener("keydown",e=>{if(e.key==="Escape"){lang.classList.remove("open");lb.setAttribute("aria-expanded",false)}});
 
 const lt=document.getElementById("lt");lt.onclick=()=>{const o=document.body.classList.toggle("orig-logo");lt.textContent="Logo: "+(o?"original":"split");lt.setAttribute("aria-pressed",!o)};
-const hsb=document.getElementById("hs");hsb.onclick=()=>{const on=document.body.classList.toggle("hs-rule");hsb.textContent="Heading: "+(on?"divider":"label")};
 const stb=document.getElementById("st");stb.onclick=()=>{statsMode=SM[(SM.indexOf(statsMode)+1)%SM.length];stb.textContent=SML[statsMode];const y=scrollY;show();scrollTo(0,y)};
 const gt=document.getElementById("gt");gt.onclick=()=>{const on=document.body.classList.toggle("grad");gt.textContent="Gradient: "+(on?"on":"off");gt.setAttribute("aria-pressed",on)};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest(".sw-bar"))return;e.preventDefault();const id=a.getAttribute("href").slice(1);const el=id&&document.getElementById(id);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
