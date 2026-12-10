@@ -330,7 +330,7 @@ body.orig-logo .lg .full{display:block}
     <div class="brand"><a class="lg" href="#top" aria-label="Shanverse home"><img class="ico" src="img/icon.png" alt=""><span class="wm">Shan<span>verse</span></span><img class="full" src="img/logo.png" alt=""></a><p>A space to learn, build and share what I know about software development.</p><span class="pill">Open to full-time and freelance</span></div>
     <div><h4>Explore</h4><ul><li><a href="#">Home</a></li><li><a href="#">Blog</a></li><li><a href="#">Projects</a></li><li><a href="#">Games</a></li><li><a href="#">About</a></li></ul></div>
     <div><h4>Writing</h4><ul><li><a href="#">Productivity &amp; Tools</a></li><li><a href="#">Backend &amp; Database</a></li><li><a href="#">DevOps &amp; Cloud</a></li><li><a href="#">RSS feed</a></li></ul></div>
-    <div><h4>Play</h4><ul><li><a href="#">Bách Linh Kỳ</a></li><li><a href="#">Cờ Lau</a></li><li><a href="#">Go with Tianwu</a></li><li><a href="#">All 13 games</a></li></ul></div>
+    <div><h4>Play</h4><ul><li><a href="#">Bách Linh Kỳ</a></li><li><a href="#">Cờ Lau</a></li><li><a href="#">Go with Tianwu</a></li><li><a href="#">All games</a></li></ul></div>
     <div class="conn"><h4>Connect</h4><p class="fg2" style="font-size:14px">Have a role, a project or just a question? <a href="#contact" class="tag work">Send me a message →</a></p>
       <div class="soc"><a href="#" aria-label="GitHub"><span class="sm" style="--m:url(img/social/github.png)"></span></a><a href="#" aria-label="LinkedIn"><span class="sm" style="--m:url(img/social/linkedin.png)"></span></a><a href="#" aria-label="Facebook"><span class="sm" style="--m:url(img/social/facebook.png)"></span></a><a href="#" aria-label="TikTok"><span class="sm" style="--m:url(img/social/tiktok.png)"></span></a><a href="#" aria-label="RSS feed"><span class="sm rss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></span></a></div></div>
   </div>
@@ -360,8 +360,8 @@ const projects=[
   did:["Inbox-first capture flow","Projects with priorities and deadlines","Progress tracking per project"],stack:["Next.js","React","TypeScript"]},
  {n:"Shanity",s:"In progress",one:"An eLearning platform with student, instructor and admin roles: courses, quizzes, payments, chat and live sessions.",
   did:["Separate experiences for students, instructors and admins","Courses and quizzes","Payments, chat and live sessions"],stack:["Next.js","React","TypeScript"]},
- {n:"Shanverse",s:"Live",img:"img/bach-linh-ky.webp",one:"This site: a tech blog, portfolio and a hub of 13 browser games, with Notion as the CMS.",
-  did:["Notion API as a headless CMS","13 browser games, from Go to match-3","Responsive from 375px to 1920px"],stack:["Next.js","Notion","Tailwind CSS"]}];
+ {n:"Shanverse",s:"Live",img:"img/bach-linh-ky.webp",one:"This site: a tech blog, portfolio and a hub of browser games, with Notion as the CMS.",
+  did:["Notion API as a headless CMS","Browser games, from Go to match-3","Responsive from 375px to 1920px"],stack:["Next.js","Notion","Tailwind CSS"]}];
 const games=[
  {n:"Bách Linh Kỳ",img:"img/bach-linh-ky.webp",p:"Folklore strategy: pick 5 of 50 spirits and heroes, use the five elements to beat Tianwu."},
  {n:"Cờ Lau",img:"img/co-lau.webp",p:"Turn-based match-3 in the age of the 12 Warlords."},
@@ -375,10 +375,7 @@ const code=(cls="",extra=false)=>`<div class="code ${cls}"><div class="bar"><spa
   location: <span class="s">"Hà Nội"</span>,
   stack: [<span class="s">"React"</span>, <span class="s">"Next.js"</span>, <span class="s">"TypeScript"</span>],
   available: <span class="b">true</span>,${extra?`
-  <span class="c">// track record</span>
-  experience: <span class="s">"3+ years"</span>,
-  products: [<span class="s">"Shanflow"</span>, <span class="s">"Shanity"</span>, <span class="s">"Shanverse"</span>],
-  browserGames: <span class="b">13</span>,`:""}
+  experience: <span class="s">"3+ years"</span>,`:""}
 };</pre></div>`;
 const glyph={write:'<path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/>',work:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><circle cx="5.5" cy="6.5" r=".6"/><circle cx="8" cy="6.5" r=".6"/>',play:'<circle cx="6" cy="6" r="2.4" fill="currentColor"/><circle cx="12" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><circle cx="6" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="18" cy="12" r="2.4"/><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="12" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4" fill="currentColor"/>'};
 const tc=(kind,k,t,s)=>`<div class="tc ${kind}"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyph[kind]}</svg><img class="ic" src="img/icon.png" alt=""><span class="k">${esc(k)}</span><span class="t">${esc(t)}</span><span class="s">${esc(s)}</span></div>`;
@@ -386,7 +383,7 @@ const dev={"HTML":"html5-plain","CSS":"css3-plain","JavaScript":"javascript-plai
 const ticker=`<div class="ticker" aria-label="Technologies I work with"><div>${[...stack2,...stack2].map(s=>`<span><i class="devicon-${dev[s]} colored" aria-hidden="true"></i>${esc(s)}</span>`).join("")}</div></div>`;
 const projVis=p=>p.img?`<img class="shot" src="${p.img}" alt="">`:tc("work",p.s,p.n,p.stack.join(" · "));
 const cta=`<section id="contact"><div class="wrap"><div class="cta"><div><h2>Have a role or a project in mind?</h2><p class="fg2" style="margin-top:10px">Full-time roles and freelance work are both welcome.</p></div><div class="ctas"><a class="btn gold" href="#">Contact me</a><a class="btn" href="#">GitHub</a><a class="btn" href="#">LinkedIn</a></div></div></div></section>`;
-const gamesSection=`<section><div class="wrap"><div class="head"><div><span class="tag play">Games</span><h2 style="margin-top:6px">Things I built for fun</h2><p class="muted">13 browser games, each one a small engineering problem.</p></div><a class="more tag play" href="#">All games →</a></div>
+const gamesSection=`<section><div class="wrap"><div class="head"><div><span class="tag play">Games</span><h2 style="margin-top:6px">Things I built for fun</h2><p class="muted">Browser games, each one a small engineering problem.</p></div><a class="more tag play" href="#">All games →</a></div>
 <div class="games3">${games.map(g=>`<a class="card" href="#"><img class="shot" src="${g.img}" alt=""><div class="b"><h3>${esc(g.n)}</h3><p>${esc(g.p)}</p></div></a>`).join("")}</div></div></section>`;
 
 const sicon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
@@ -442,7 +439,7 @@ const C=()=>`<div class="wrap C">
 <section id="writing"><div class="head"><div><span class="tag write">Writing</span><h2 style="margin-top:6px">Recent posts</h2></div><a class="more tag write" href="#">All →</a></div>
 <p class="C-year">October 2026</p>${posts.slice(0,2).map(p=>`<a class="row" href="#"><span class="d">${esc(p.d.slice(0,6))}</span><span class="rt">${esc(p.t)}</span><span class="d">${esc(p.m)}</span></a>`).join("")}
 <p class="C-year">September 2026</p>${posts.slice(2).map(p=>`<a class="row" href="#"><span class="d">${esc(p.d.slice(0,6))}</span><span class="rt">${esc(p.t)}</span><span class="d">${esc(p.m)}</span></a>`).join("")}</section>
-<section id="play"><div class="head"><div><span class="tag play">Games</span><h2 style="margin-top:6px">Side quests</h2></div><a class="more tag play" href="#">All 13 →</a></div>
+<section id="play"><div class="head"><div><span class="tag play">Games</span><h2 style="margin-top:6px">Side quests</h2></div><a class="more tag play" href="#">All games →</a></div>
 <div class="games3">${games.map(g=>`<a class="card" href="#"><img class="shot" src="${g.img}" alt=""><div class="b"><h3 style="font-size:17px">${esc(g.n)}</h3></div></a>`).join("")}</div></section>
 </main></div>${fbDemo}${cta}`;
 
