@@ -57,6 +57,9 @@ body=f'''<div class="prog" aria-hidden="true"><i id="bar"></i></div>
 <section class="sec cm"><h2>{I["msg"]}Comments</h2><div class="gis"><p class="muted">Comments are powered by GitHub Discussions (Giscus).</p><a class="btn" href="#">Sign in with GitHub to comment</a></div></section>
 </main>'''
 css='''
+.sec-rule .prose>h2~h2{border-top:1px solid var(--line);padding-top:36px;margin-top:48px}
+.secb{min-height:40px;padding:0 14px;border:0;border-inline-start:1px solid #3a4a6e;background:none;color:var(--fg2);font:600 14px Geist,sans-serif;cursor:pointer}
+
 .prose .refs{margin-top:8px}.prose .refs h2{font-size:18px;margin:0 0 10px;color:var(--fg)}
 .prose .refs ul{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .prose .refs li{margin:0}.prose .refs li+li{border-top:1px solid var(--line)}
@@ -149,7 +152,8 @@ css='''
 @media(max-width:1080px){.layout{grid-template-columns:1fr}.toc{order:-1}.toc details{position:static}.toc details:not([open]){padding:0}}
 @media(max-width:640px){.posts,.pn{grid-template-columns:1fr}.pn .nx{text-align:start}.pn .nx span{justify-content:flex-start}.cov{aspect-ratio:auto}.cov .tc{gap:10px}.cov .tc .s{display:none}.prose{font-size:16px}.author{grid-template-columns:1fr}}
 '''
-js='''document.querySelectorAll(".cb").forEach(f=>{const n=+f.dataset.lines,b=f.querySelector(".more-c");if(n>20){f.classList.add("clip");b.onclick=()=>{const c=f.classList.toggle("clip");f.classList.toggle("open",!c);b.textContent=c?`Show all ${n} lines`:"Show less";if(c)f.scrollIntoView({block:"nearest"})}}
+js='''{const nv=document.querySelector(".pnav");const sb=document.createElement("button");sb.type="button";sb.className="secb";sb.textContent="Sections: rule";document.body.classList.add("sec-rule");sb.onclick=()=>{const on=document.body.classList.toggle("sec-rule");sb.textContent="Sections: "+(on?"rule":"space")};nv.appendChild(sb)}
+document.querySelectorAll(".cb").forEach(f=>{const n=+f.dataset.lines,b=f.querySelector(".more-c");if(n>20){f.classList.add("clip");b.onclick=()=>{const c=f.classList.toggle("clip");f.classList.toggle("open",!c);b.textContent=c?`Show all ${n} lines`:"Show less";if(c)f.scrollIntoView({block:"nearest"})}}
 f.querySelector(".cp").onclick=e=>{navigator.clipboard?.writeText(f.querySelector("code").innerText);e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy",1500)}});
 const art=document.getElementById("art"),bar=document.getElementById("bar"),links=[...document.querySelectorAll(".toc nav a")],heads=links.map(a=>document.getElementById(a.dataset.id));
 const onScroll=()=>{const r=art.getBoundingClientRect(),h=r.height-innerHeight*.6;bar.style.width=Math.min(100,Math.max(0,(-r.top+80)/h*100))+"%";let cur=heads[0];for(const h of heads)if(h.getBoundingClientRect().top<140)cur=h;links.forEach(a=>a.classList.toggle("on",a.dataset.id===cur.id))};
