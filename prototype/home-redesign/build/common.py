@@ -9,7 +9,7 @@ hjs_start=idx.index("const sun=");hjs_end=idx.index("addEventListener(\"keydown\
 hjs=idx[hjs_start:hjs_end]+'addEventListener("keydown",e=>{if(e.key==="Escape"){lang.classList.remove("open");lb.setAttribute("aria-expanded",false)}});'
 def nav(active):
     h=header
-    h=re.sub(r'<nav>.*?</nav>',lambda m:'<nav>'+''.join(f'<a{" class=\"on\"" if n==active else ""} href="{u}">{n}</a>' for n,u in [("Home","index.html#a"),("Blog","blog.html"),("Projects","#"),("Games","#"),("About","#")])+'</nav>',h,flags=re.S)
+    h=re.sub(r'<nav>.*?</nav>',lambda m:'<nav>'+''.join(f'<a{" class=\"on\"" if n==active else ""} href="{u}">{n}</a>' for n,u in [("Home","index.html#a"),("Blog","blog.html"),("Projects","projects.html"),("Games","#"),("About","#")])+'</nav>',h,flags=re.S)
     return h
 L=lambda d,cls="":f'<svg {cls}viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
 I={
@@ -69,7 +69,7 @@ def page(title,active,body,extra_css="",extra_js="",search_meta=""):
 {body}
 {footer}
 {totop}
-<nav class="pnav" aria-label="Prototype pages"><a href="index.html#a">Home</a><a href="blog.html"{' class="on"' if title.startswith("Blog") else ''}>Blog</a><a href="post.html"{' class="on"' if title.startswith("Post") else ''}>Post</a><a href="tag.html"{' class="on"' if title.startswith("Tag") else ''}>Tag</a><a href="blocks.html"{' class="on"' if title.startswith("Blocks") else ''}>Blocks</a></nav>
+<nav class="pnav" aria-label="Prototype pages"><a href="index.html#a">Home</a><a href="blog.html"{' class="on"' if title.startswith("Blog") else ''}>Blog</a><a href="post.html"{' class="on"' if title.startswith("Post") else ''}>Post</a><a href="tag.html"{' class="on"' if title.startswith("Tag") else ''}>Tag</a><a href="projects.html"{' class="on"' if title.startswith("Projects") else ''}>Projects</a><a href="project.html"{' class="on"' if title.startswith("Project ·") else ''}>Project</a><a href="blocks.html"{' class="on"' if title.startswith("Blocks") else ''}>Blocks</a></nav>
 <script>{{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[c]));
 {hjs}
