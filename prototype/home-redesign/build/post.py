@@ -42,7 +42,7 @@ body=f'''<div class="prog" aria-hidden="true"><i id="bar"></i></div>
 </header>
 <div class="cov">{fb(p["c"],p["t"],p["date"])}</div>
 <div class="layout">
-<article class="prose" lang="vi" id="art">{article}
+<article class="prose" lang="vi" id="art"><aside class="sum" aria-label="Summary"><span class="sum-k">Summary</span><p>{esc(p["d"])}</p></aside>{article}
 <footer class="af">
 <div class="share"><span class="muted" style="font-size:14px">Share</span><button class="sb" type="button" id="copy" aria-label="Copy link">{I["link"]}</button>{mask("facebook","Facebook")}{mask("linkedin","LinkedIn")}{mask("x","X")}<span id="copied" class="muted" style="font-size:13px" role="status"></span></div>
 <a class="back" href="blog.html">{I["left"]}All articles</a></footer>
@@ -56,6 +56,11 @@ body=f'''<div class="prog" aria-hidden="true"><i id="bar"></i></div>
 <section class="sec cm"><h2>{I["msg"]}Comments</h2><div class="gis"><p class="muted">Comments are powered by GitHub Discussions (Giscus).</p><a class="btn" href="#">Sign in with GitHub to comment</a></div></section>
 </main>'''
 css='''
+.prose .sum{margin:0 0 28px;padding:18px 20px;border-radius:8px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden}
+.prose .sum::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#6A92FF,#F2B544)}
+.prose .sum-k{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--write);margin-bottom:6px}
+.prose .sum p{margin:0;color:var(--fg);font-size:17px;line-height:1.65}
+
 .cb{margin:24px 0;border:1px solid var(--line);border-radius:8px;background:#0A0F1D;overflow:hidden;position:relative}
 .cb figcaption{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 .cb .lg{font-weight:600;color:var(--fg2)}.cb .fn{font-family:"Geist Mono",monospace}
