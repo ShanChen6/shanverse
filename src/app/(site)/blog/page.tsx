@@ -2,11 +2,10 @@ import * as React from "react";
 import { Suspense } from "react";
 import { PageContainer, PageHeader } from "@/components/layout";
 import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
-import {
-  BookOpen,
-  Sparkles,
-  Tags,
-} from "lucide-react";
+import { BookOpen, FileText, Languages } from "lucide-react";
+import { permanentRedirect } from "next/navigation";
+import { SectionHeader } from "@/components/layout/SectionHeader";
+import { localizeHref } from "@/i18n/config";
 
 import { EmptyState } from "@/components/common/EmptyState";
 import { Tianwu, TianwuShip } from "@/components/mascot/Tianwu";
@@ -93,199 +92,108 @@ async function BlogDataSection({ query, t }: { query: ReturnType<typeof parseBlo
       blogHref(query, { category: category.slug, page: 1 }),
     tagHref: (tag) => blogHref(query, { tag: tag.slug, page: 1 }),
   });
-  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE));
-  const currentPage = Math.min(query.page, totalPages);
-  const pagePosts = filteredPosts.slice(
-    (currentPage - 1) * POSTS_PER_PAGE,
-    currentPage * POSTS_PER_PAGE,
-  );
   const hasFilters = Boolean(query.q || query.category || query.tag);
-  // Featured and latest share the same page of six: every result appears once.
-  const featuredPosts = hasFilters
-    ? []
-    : pagePosts.filter((post) => post.featured);
-  const latestPosts = hasFilters
-    ? pagePosts
-    : pagePosts.filter((post) => !post.featured);
+  // Featured = the 3 newest posts ticked Featured in Notion; never backfilled with other posts.
+  // Shown only on the unfiltered first page, and kept out of the latest grid so no post appears twice.
+  const featuredPosts = data.posts.filter((post) => post.featured).slice(0, 3);
+  const featuredIds = new Set(featuredPosts.map((post) => post.id));
+  const listPosts = hasFilters ? filteredPosts : filteredPosts.filter((post) => !featuredIds.has(post.id));
+  const totalPages = Math.max(1, Math.ceil(listPosts.length / POSTS_PER_PAGE));
+  const currentPage = Math.min(query.page, totalPages);
+  const pagePosts = listPosts.slice((currentPage - 1) * POSTS_PER_PAGE, currentPage * POSTS_PER_PAGE);
+  const showFeatured = !hasFilters && currentPage === 1 && featuredPosts.length > 0;
+  const [leadPost, ...sidePosts] = featuredPosts;
 
   return (
     <>
-        <BlogSearchPanel
-          query={query}
-          categories={categories}
-          documents={searchDocuments}
-          totalPosts={data.posts.length}
-        />
-        {data.hasError ? (
-          <section
-            role="status"
-            className="rounded-card border border-border bg-surface shadow-card px-6 py-16 text-center"
-          >
-            <BookOpen
-              aria-hidden="true"
-              className="mx-auto mb-4 size-9 text-primary"
-            />
-            <h2 className="text-2xl font-semibold">
-              The garden is taking a little break
-            </h2>
-            <p className="mx-auto mb-6 mt-3 max-w-lg text-foreground-secondary">
-              We couldn&apos;t load the articles right now. Please try again in a
-              moment.
-            </p>
-            <Link href={blogHref(query)} className={linkClass}>
-              {t("common.retry")}
-            </Link>
-          </section>
-        ) : (
-          <>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-5">
-              <p role="status" className="text-sm text-foreground-secondary">
-                {query.q ? (
-                  t(filteredPosts.length === 1 ? "blog.resultsForOne" : "blog.resultsForOther", { count: filteredPosts.length, query: query.q })
-                ) : (
-                  t(filteredPosts.length === 1 ? "blog.articleCountOne" : "blog.articleCountOther", { count: filteredPosts.length })
-                )}
-              </p>
-              {filteredPosts.length > 0 && (
-                <p className="text-xs text-muted">
-                  {query.q ? t("blog.bestMatch") : t("blog.newest")} · {t("blog.pageOf", { page: currentPage, total: totalPages })}
-                </p>
-              )}
-            </div>
+      <BlogSearchPanel query={query} categories={categories} documents={searchDocuments} totalPosts={data.posts.length} />
+      {data.hasError ? (
+        <section role="status" className="rounded-card border border-border bg-surface px-6 py-16 text-center shadow-card">
+          <BookOpen aria-hidden="true" className="mx-auto mb-4 size-9 text-write" />
+          <h2 className="text-2xl font-semibold">The garden is taking a little break</h2>
+          <p className="mx-auto mb-6 mt-3 max-w-lg text-foreground-secondary">We couldn&apos;t load the articles right now. Please try again in a moment.</p>
+          <Link href={blogHref(query)} className={linkClass}>{t("common.retry")}</Link>
+        </section>
+      ) : (
+        <>
+          {showFeatured ? (
+            <section aria-labelledby="featured-heading" className="space-y-6">
+              <SectionHeader titleId="featured-heading" eyebrow={t("blog.featuredEyebrow")} title={t("blog.featured")} description={t("blog.featuredDescription")} />
+              <div className={cn("grid gap-6", sidePosts.length && "lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]")}>
+                <PostCard post={leadPost} variant="lead" />
+                {sidePosts.length ? (
+                  <div className="grid gap-6">
+                    {sidePosts.map((post) => <PostCard key={post.id} post={post} variant="side" />)}
+                  </div>
+                ) : null}
+              </div>
+            </section>
+          ) : null}
 
-            {featuredPosts.length > 0 && (
-              <section aria-labelledby="featured-heading" className="space-y-5">
-                <div className="flex items-center gap-2">
-                  <Sparkles aria-hidden="true" className="size-5 text-primary" />
-                  <h2
-                    id="featured-heading"
-                    className="text-2xl font-semibold tracking-tight"
-                  >
-                    {t("blog.featured")}
-                  </h2>
-                </div>
-                <div className="space-y-6">
-                  {featuredPosts.map((post) => (
-                    <PostCard key={post.id} post={post} variant="featured" />
-                  ))}
-                </div>
-              </section>
+          <section aria-labelledby="latest-heading" className="space-y-6">
+            {hasFilters ? (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 id="latest-heading" role="status" className="text-xl font-bold tracking-tight">
+                  {query.q
+                    ? t(filteredPosts.length === 1 ? "blog.resultsForOne" : "blog.resultsForOther", { count: filteredPosts.length, query: query.q })
+                    : t(filteredPosts.length === 1 ? "blog.articleCountOne" : "blog.articleCountOther", { count: filteredPosts.length })}
+                </h2>
+                <Link href="/blog" className={linkClass}>{t("blog.clearFilters")}</Link>
+              </div>
+            ) : (
+              <SectionHeader titleId="latest-heading" eyebrow={t("blog.latestEyebrow")} title={t("blog.latest")} description={t("blog.latestDescription")} />
             )}
 
-            <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-10 2xl:grid-cols-[minmax(0,1fr)_18rem]">
-              <div className="min-w-0 space-y-8">
-                {filteredPosts.length === 0 ? (
-                  <EmptyState
-                    illustration={data.posts.length === 0 ? <TianwuShip className="h-auto w-full" /> : <Tianwu pose="determined" className="h-auto w-full" />}
-                    note={data.posts.length === 0 ? t("mascot.emptyComing") : t("mascot.emptySearching")}
-                    title={data.posts.length === 0 ? t("blog.emptyNoneTitle") : t("blog.noResults")}
-                    description={data.posts.length === 0
-                      ? t("blog.emptyNoneDescription")
-                      : query.q
-                        ? t("blog.emptyNoMatchQuery", { query: query.q })
-                        : t("blog.emptyNoMatchFilters")}
-                    action={hasFilters ? (
-                      <>
-                        {query.q ? <Link href={blogHref(query, { q: "", page: 1 })} className={linkClass}>{t("blog.clearSearch")}</Link> : null}
-                        {query.category || query.tag ? <Link href={blogHref(query, { category: "", tag: "", page: 1 })} className={linkClass}>{t("blog.clearFilters")}</Link> : null}
-                      </>
-                    ) : undefined}
-                  />
-                ) : latestPosts.length > 0 ? (
-                  <section aria-labelledby="latest-heading" className="space-y-5">
-                    <div className="flex items-center gap-2">
-                      <BookOpen aria-hidden="true" className="size-5 text-primary" />
-                      <h2
-                        id="latest-heading"
-                        className="text-2xl font-semibold tracking-tight"
-                      >
-                        {t("blog.latest")}
-                      </h2>
-                    </div>
-                    <div className="grid grid-fill-last-xl gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                      {latestPosts.map((post) => (
-                        <PostCard key={post.id} post={post} />
-                      ))}
-                    </div>
-                  </section>
-                ) : null}
-
-                {totalPages > 1 && (
-                  <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    hrefBuilder={(page) => blogHref(query, { page })}
-                    labels={paginationLabels(t)}
-                    className="justify-center border-t border-border pt-6"
-                  />
-                )}
+            {filteredPosts.length === 0 ? (
+              <EmptyState
+                illustration={data.posts.length === 0 ? <TianwuShip className="h-auto w-full" /> : <Tianwu pose="determined" className="h-auto w-full" />}
+                note={data.posts.length === 0 ? t("mascot.emptyComing") : t("mascot.emptySearching")}
+                title={data.posts.length === 0 ? t("blog.emptyNoneTitle") : t("blog.noResults")}
+                description={data.posts.length === 0 ? t("blog.emptyNoneDescription") : query.q ? t("blog.emptyNoMatchQuery", { query: query.q }) : t("blog.emptyNoMatchFilters")}
+                action={hasFilters ? (
+                  <>
+                    {query.q ? <Link href={blogHref(query, { q: "", page: 1 })} className={linkClass}>{t("blog.clearSearch")}</Link> : null}
+                    {query.category ? <Link href={blogHref(query, { category: "", page: 1 })} className={linkClass}>{t("blog.clearFilters")}</Link> : null}
+                  </>
+                ) : undefined}
+              />
+            ) : (
+              <div className="grid grid-fill-last gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {pagePosts.map((post) => <PostCard key={post.id} post={post} />)}
               </div>
+            )}
 
-              <aside
-                aria-labelledby="tags-heading"
-                className="order-first min-w-0 rounded-card border border-border bg-surface p-5 shadow-card lg:sticky lg:top-24 lg:order-none"
-              >
-                <h2
-                  id="tags-heading"
-                  className="flex items-center gap-2 text-lg font-semibold"
-                >
-                  <Tags aria-hidden="true" className="size-4 text-primary" />{" "}
-                  {t("blog.exploreTags")}
-                </h2>
-                <p className="mt-2 hidden text-sm leading-relaxed text-foreground-secondary lg:mb-5 lg:block">
-                  {t("blog.exploreTagsDescription")}
-                </p>
-                {tags.length > 0 ? (
-                  <nav
-                    aria-label={t("blog.filterByTag")}
-                    className="-m-1 mt-3 flex max-h-96 flex-wrap gap-2 overflow-y-auto p-1 lg:mt-0"
-                  >
-                    {tags.map((tag) => {
-                      const active =
-                        resolvedQuery.tag.toLowerCase() === tag.name.toLowerCase();
-                      return (
-                      <Link
-                        key={tag.slug}
-                        href={blogHref(query, {
-                          tag: active ? "" : tag.slug,
-                          page: 1,
-                        })}
-                        aria-current={active ? "true" : undefined}
-                        className={cn(
-                          "inline-flex min-h-9 max-w-full items-center gap-1 rounded-control border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-primary",
-                          active
-                            ? "border-primary/30 bg-primary/10 text-primary"
-                            : "border-border bg-background text-foreground-secondary hover:border-primary/40 hover:text-primary",
-                        )}
-                      >
-                        <span className="break-words [overflow-wrap:anywhere]">
-                          #{tag.name}
-                        </span>
-                        <span className="text-xs opacity-70">{tag.count}</span>
-                      </Link>
-                    )})}
-                  </nav>
-                ) : (
-                  <p className="text-sm text-muted">
-                    Topics will appear as the garden grows.
-                  </p>
-                )}
-              </aside>
-            </div>
-          </>
-        )}
+            {totalPages > 1 ? (
+              <Pagination currentPage={currentPage} totalPages={totalPages} hrefBuilder={(page) => blogHref(query, { page })} labels={paginationLabels(t)} className="justify-center border-t border-border pt-6" />
+            ) : null}
+          </section>
+        </>
+      )}
     </>
+  );
+}
+
+async function BlogMeta() {
+  const [{ t }, data] = await Promise.all([getTranslator(), getBlogData()]);
+  const count = data.posts.length;
+  return (
+    <ul className="-mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-foreground-secondary">
+      {count ? <li className="inline-flex items-center gap-1.5"><FileText aria-hidden="true" className="size-4 text-muted" />{t(count === 1 ? "blog.articleCountOne" : "blog.articleCountOther", { count })}</li> : null}
+      <li className="inline-flex items-center gap-1.5"><Languages aria-hidden="true" className="size-4 text-muted" />{t("blog.writtenInVietnamese")}</li>
+    </ul>
   );
 }
 
 export default async function BlogPage({ searchParams }: { searchParams: Promise<BlogSearchParams> }) {
   const query = parseBlogQuery(await searchParams);
   const { locale, t } = await getTranslator();
+  // Tags have their own pages now; keep old /blog?tag= links working.
+  if (query.tag) permanentRedirect(localizeHref(ROUTES.BLOG_TAG(query.tag), locale));
   return <PageContainer>
     <JsonLd data={{ "@context": "https://schema.org", "@type": "Blog", name: "Shanverse Blog", description: t("metadata.blogDescription"), url: buildAbsoluteUrl(`/${locale}/blog`), inLanguage: "vi-VN", author: { "@type": "Person", name: SEO_CONFIG.author }, publisher: { "@type": "Person", name: SEO_CONFIG.author } }} />
     <Breadcrumb items={[{ label: t("common.home"), href: ROUTES.HOME }, { label: t("common.blog") }]} />
-    <PageHeader title={t("blog.title")} description={t("blog.description")} />
-    {locale === "en" ? <p role="note" className="rounded-card border border-border bg-surface shadow-card px-4 py-3 text-sm text-foreground-secondary">{t("blog.vietnameseOnly")}</p> : null}
+    <PageHeader eyebrow={t("blog.pageEyebrow")} title={t("blog.title")} description={t("blog.description")} />
+    <Suspense fallback={null}><BlogMeta /></Suspense>
     <Suspense fallback={<BlogDataSkeleton label={t("common.loadingArticles")} />}><BlogDataSection query={query} t={t} /></Suspense>
   </PageContainer>;
 }
