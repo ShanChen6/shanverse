@@ -346,8 +346,9 @@ a.card:hover .shot,a.card:hover .tc,a.b-tile:hover .tc{transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv-on .rv{opacity:1;transform:none}}
 
 /* inner scrollbars: thin, hidden until the area scrolls, fade out ~0.8s after it stops */
-.sugg,.tbw,.cb pre,.chips,.cats,.tagrow,.toc nav{scrollbar-width:thin;scrollbar-color:transparent transparent}
-.sugg.is-scrolling,.tbw.is-scrolling,.cb pre.is-scrolling,.chips.is-scrolling,.cats.is-scrolling,.tagrow.is-scrolling,.toc nav.is-scrolling{scrollbar-color:#3A4A6E transparent}
+@property --sb{syntax:"<color>";inherits:true;initial-value:transparent}
+.sugg,.tbw,.cb pre,.chips,.cats,.tagrow,.toc nav{--sb:transparent;scrollbar-width:thin;scrollbar-color:var(--sb) transparent;transition:--sb .6s ease}
+.sugg.is-scrolling,.tbw.is-scrolling,.cb pre.is-scrolling,.chips.is-scrolling,.cats.is-scrolling,.tagrow.is-scrolling,.toc nav.is-scrolling{--sb:#3A4A6E;transition-duration:.15s}
 
 
 [hidden]{display:none!important}
@@ -473,7 +474,7 @@ document.getElementById("tt").textContent=T;document.getElementById("crumbT").te
 document.getElementById("ts").textContent="Every article tagged "+T+".";document.getElementById("tn").textContent=n+(n===1?" article":" articles");
 document.getElementById("empty").hidden=n>0;
 document.getElementById("rel").innerHTML=Object.entries(co).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<button type="button" data-tag="${esc(t)}">${esc(t)}<i>${c}</i></button>`).join("")||'<span class="muted">None yet.</span>';
-document.addEventListener("scroll",e=>{const t=e.target;if(!(t instanceof Element))return;t.classList.add("is-scrolling");clearTimeout(t._sbt);t._sbt=setTimeout(()=>t.classList.remove("is-scrolling"),800)},true);
+document.addEventListener("scroll",e=>{const t=e.target;if(!(t instanceof Element))return;t.classList.add("is-scrolling");clearTimeout(t._sbt);t._sbt=setTimeout(()=>t.classList.remove("is-scrolling"),1200)},true);
 (()=>{const t=document.getElementById("theme");if(t)t.addEventListener("click",()=>t.classList.toggle("spin"));
 let on=true;try{on=localStorage.getItem("proto-reveal")!=="off"}catch(e){}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});

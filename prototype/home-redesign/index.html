@@ -351,8 +351,9 @@ a.card:hover .shot,a.card:hover .tc,a.b-tile:hover .tc{transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv-on .rv{opacity:1;transform:none}}
 
 /* inner scrollbars: thin, hidden until the area scrolls, fade out ~0.8s after it stops */
-.sugg,.tbw,.cb pre,.chips,.cats,.tagrow,.toc nav{scrollbar-width:thin;scrollbar-color:transparent transparent}
-.sugg.is-scrolling,.tbw.is-scrolling,.cb pre.is-scrolling,.chips.is-scrolling,.cats.is-scrolling,.tagrow.is-scrolling,.toc nav.is-scrolling{scrollbar-color:#3A4A6E transparent}
+@property --sb{syntax:"<color>";inherits:true;initial-value:transparent}
+.sugg,.tbw,.cb pre,.chips,.cats,.tagrow,.toc nav{--sb:transparent;scrollbar-width:thin;scrollbar-color:var(--sb) transparent;transition:--sb .6s ease}
+.sugg.is-scrolling,.tbw.is-scrolling,.cb pre.is-scrolling,.chips.is-scrolling,.cats.is-scrolling,.tagrow.is-scrolling,.toc nav.is-scrolling{--sb:#3A4A6E;transition-duration:.15s}
 </style>
 </head>
 <body class="grad">
@@ -542,7 +543,7 @@ document.body.classList.toggle("rv-on",on);scan();new MutationObserver(scan).obs
 const bar=document.querySelector(".pnav,.sw-bar");if(bar){const b=document.createElement("button");b.type="button";b.className="mvb";const lab=()=>b.textContent="Reveal: "+(document.body.classList.contains("rv-on")?"on":"off");lab();
 b.onclick=()=>{const v=document.body.classList.toggle("rv-on");try{localStorage.setItem("proto-reveal",v?"on":"off")}catch(e){}lab();if(v){document.querySelectorAll(".rv").forEach(s=>{if(s.getBoundingClientRect().top>innerHeight){s.classList.remove("in");io.observe(s)}})}};bar.appendChild(b)}})();
 
-document.addEventListener("scroll",e=>{const t=e.target;if(!(t instanceof Element))return;t.classList.add("is-scrolling");clearTimeout(t._sbt);t._sbt=setTimeout(()=>t.classList.remove("is-scrolling"),800)},true);
+document.addEventListener("scroll",e=>{const t=e.target;if(!(t instanceof Element))return;t.classList.add("is-scrolling");clearTimeout(t._sbt);t._sbt=setTimeout(()=>t.classList.remove("is-scrolling"),1200)},true);
 </script>
 </body>
 </html>
