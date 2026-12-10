@@ -22,9 +22,9 @@ export function DesktopNavigation() {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative rounded-control px-2.5 py-2 text-sm font-medium text-foreground-secondary lg:px-3 transition-colors hover:bg-surface hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary",
-              active &&
-                "brand-active-indicator bg-surface text-foreground after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full",
+              "rounded-control px-2.5 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-primary lg:px-3",
+              // Active page: gradient on the text only. No underline, no pill.
+              active ? "text-gradient-eyebrow font-bold" : "text-foreground-secondary hover:text-foreground",
             )}
           >
             {t(item.labelKey)}
