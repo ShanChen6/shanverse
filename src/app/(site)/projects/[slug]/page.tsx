@@ -110,7 +110,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   ) : null;
 
   return (
-    <article className="mx-auto max-w-page space-y-10 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <article className="mx-auto max-w-page space-y-10 px-page py-6 sm:py-8">
         <JsonLd data={[{ "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: project.title, description: project.description, image: safeMetadataImage(project.coverImage ?? project.thumbnailImage), dateCreated: project.createdAt, dateModified: project.updatedAt, author: { "@type": "Person", name: SEO_CONFIG.author }, url: canonical, codeRepository: githubUrl ?? undefined, runtimePlatform: project.techStack.join(", "), keywords: [...project.techStack, ...project.tags].join(", ") }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: buildAbsoluteUrl(`/${locale}`) }, { "@type": "ListItem", position: 2, name: "Projects", item: buildAbsoluteUrl(`/${locale}/projects`) }, { "@type": "ListItem", position: 3, name: project.title, item: canonical }] }]} />
         <header className="mx-auto max-w-reading space-y-5">
           <Breadcrumb

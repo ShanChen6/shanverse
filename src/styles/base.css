@@ -271,14 +271,21 @@
   }
 }
 
-/* Site content width: 1440px, then wider on large monitors so the side margins stay small. */
+/* Site content width: one cap (1600px including the side padding) so the margins never
+   shrink as the window gets wider. Pair it with px-page. */
 @utility max-w-page {
-  max-width: 90rem;
-  @media (min-width: 1680px) {
-    max-width: 100rem;
+  max-width: 100rem;
+}
+
+/* Side padding of the site container: 16px on phones, 24px on tablets, then it grows with
+   the screen (4% of the width, 40px to 96px) so laptops don't feel cramped. */
+@utility px-page {
+  padding-inline: 1rem;
+  @media (min-width: 40rem) {
+    padding-inline: 1.5rem;
   }
-  @media (min-width: 1880px) {
-    max-width: 110rem;
+  @media (min-width: 64rem) {
+    padding-inline: clamp(2.5rem, 4vw, 6rem);
   }
 }
 

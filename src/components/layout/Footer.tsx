@@ -52,7 +52,7 @@ export function Footer() {
   return (
     <footer className="relative bg-surface">
       <span aria-hidden="true" className="bg-gradient-deep absolute inset-x-0 top-0 h-px opacity-70" />
-      <div className="mx-auto max-w-page px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-page px-page py-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.5fr]">
           <div className="space-y-4">
             <BrandLogo large />

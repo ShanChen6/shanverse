@@ -134,7 +134,7 @@ export default async function BlogDetailPage({ params }: Props) {
 
   return (
     <BlogViewProvider slug={post.slug}>
-      <div className="mx-auto max-w-page space-y-8 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <div className="mx-auto max-w-page space-y-8 px-page py-6 sm:py-8">
         <ReadingProgress key={`reading-progress-${post.slug}`} />
         <article lang="vi" className="space-y-10">
           <JsonLd

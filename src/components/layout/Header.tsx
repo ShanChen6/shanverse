@@ -21,7 +21,7 @@ export function Header() {
       <header className="sticky top-0 z-40 hidden bg-background/90 backdrop-blur-md [view-transition-name:site-header] md:block">
         {/* Brand gradient hairline instead of a plain border. */}
         <span aria-hidden="true" className="bg-gradient-deep absolute inset-x-0 bottom-0 h-px opacity-70" />
-        <div className="mx-auto flex h-16 max-w-page items-center justify-between gap-4 px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-page items-center justify-between gap-4 px-page">
           <BrandLogo priority />
           <DesktopNavigation />
           <div className="flex items-center gap-1"><SearchDialog /><Suspense fallback={null}><LanguageSwitcher /></Suspense><ThemeToggle /></div>
