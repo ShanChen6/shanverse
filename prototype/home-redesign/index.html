@@ -160,9 +160,31 @@ a.card:hover{border-color:var(--sel);background:#141c30}
   .B-mag .side a{grid-template-columns:72px minmax(0,1fr)}
   .A-facts b{font-size:18px}
 }
+/* brand gradient (logo navy -> copper -> gold), toggled by body.grad */
+:root{--navy:#1D3A7D;--copper:#B96532;--gold:#D9AF62;
+  --g-deep:linear-gradient(120deg,#1D3A7D 0%,#2D4C9F 38%,#9C5A43 72%,#D9AF62 100%);
+  --g-soft:linear-gradient(95deg,#9DB8F7 0%,#E3BE76 100%)}
+.grad .top{border-bottom:0}
+.grad .top::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--g-deep)}
+.grad .hl{background:var(--g-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad .btn.gold{background:linear-gradient(100deg,#2A4A9E 0%,#8E5446 62%,#B9803F 100%);border:0;color:#fff}
+.grad .btn.gold:hover{filter:brightness(1.12)}
+.grad .A-facts b,.grad .b-stat b{background:var(--g-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad .tc.work{background:linear-gradient(135deg,color-mix(in srgb,var(--navy) 70%,var(--surface)) 0%,var(--surface) 55%,color-mix(in srgb,var(--gold) 22%,var(--surface)) 100%)}
+.grad .tc.work .k{color:var(--gold)}
+.grad .A-hero{position:relative}
+.grad .A-hero .code,.grad .b-code,.grad aside .code{border-color:transparent;background:linear-gradient(#0d1426,#0d1426) padding-box,var(--g-deep) border-box;border:1px solid transparent}
+.grad .cta{background:var(--g-deep);border:0}
+.grad .cta .fg2{color:#E7E3DA}
+.grad .cta .btn{border-color:rgb(255 255 255 / .45);color:#fff}
+.grad .cta .btn:hover{background:rgb(255 255 255 / .12)}
+.grad .cta .btn.gold{background:#0B1020;color:#fff}
+.grad .head h2::after{content:"";display:block;width:56px;height:3px;border-radius:2px;margin-top:12px;background:var(--g-deep)}
+.grad .pill{border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 /* switcher */
 .sw-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:6px;border-radius:12px;background:#1a2338;border:1px solid #3a4a6e;box-shadow:0 10px 30px rgb(0 0 0 / .45);max-width:calc(100vw - 24px)}
 .sw-bar button{font:600 14px Geist,sans-serif;color:var(--fg2);background:none;border:0;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.sw-bar #gt{border-inline-start:1px solid #3a4a6e;border-radius:0 8px 8px 0}
 .sw-bar button.on{background:var(--work);color:#1a1405}
 .sw-bar button:focus-visible{outline:2px solid var(--write);outline-offset:2px}
 .sw-bar .nav{font-size:18px;padding:0 12px}
@@ -170,7 +192,7 @@ a.card:hover{border-color:var(--sel);background:#141c30}
 @media(max-width:520px){.sw-bar .lbl{display:none}}
 </style>
 </head>
-<body>
+<body class="grad">
 <header class="top"><div class="wrap">
   <img src="img/logo.png" alt="Shanverse">
   <nav><a class="on" href="#">Home</a><a href="#">Blog</a><a href="#">Projects</a><a href="#">Games</a><a href="#">About</a></nav>
@@ -187,6 +209,7 @@ a.card:hover{border-color:var(--sel);background:#141c30}
   <button data-v="b">B<span class="lbl"> · Bento</span></button>
   <button data-v="c">C<span class="lbl"> · Sidebar</span></button>
   <button class="nav" id="next" aria-label="Next variant">→</button>
+  <button id="gt" aria-pressed="true">Gradient: on</button>
 </div>
 <script>
 {
@@ -225,7 +248,7 @@ const gamesSection=`<section><div class="wrap"><div class="head"><div><span clas
 
 const A=()=>`<div class="wrap"><div class="A-hero">
   <div><span class="pill">Open to full-time and freelance</span>
-    <h1 style="margin-top:20px">I build fast, careful web interfaces, and the backend behind them.</h1>
+    <h1 style="margin-top:20px">I build <span class="hl">fast, careful web interfaces</span>, and the backend behind them.</h1>
     <p class="lede">I'm Shan, a full-stack developer leaning frontend, based in Hà Nội. 3+ years with React, Next.js and TypeScript. I also write about what I learn and build browser games on the side.</p>
     <div class="ctas"><a class="btn gold" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div></div>
   <div>${code()}<div class="A-facts"><div><b>3+ yrs</b><span>building for the web</span></div><div><b>3</b><span>products in progress</span></div><div><b>13</b><span>browser games</span></div></div></div>
@@ -238,7 +261,7 @@ ${projects.map(p=>`<div class="A-proj"><a class="vis" href="#">${projVis(p)}</a>
 ${gamesSection}${cta}`;
 
 const B=()=>`<div class="wrap"><div class="B-grid">
-  <div class="b-intro"><div><span class="pill">Available now</span><h1 style="margin-top:18px">Frontend-leaning full-stack developer. I ship web products that feel quick.</h1></div>
+  <div class="b-intro"><div><span class="pill">Available now</span><h1 style="margin-top:18px">Frontend-leaning full-stack developer. I ship web products that <span class="hl">feel quick</span>.</h1></div>
     <div><p class="fg2" style="max-width:52ch;margin-bottom:22px">I'm Shan, based in Hà Nội. React, Next.js and TypeScript for 3+ years; I write guides and build browser games when I'm not shipping.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn gold" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div></div></div>
   ${code("b-code")}
   <div class="b-avail"><span class="muted" style="font-size:13px">Looking for</span><b>Full-time or freelance</b></div>
@@ -260,7 +283,7 @@ const C=()=>`<div class="wrap C">
   <nav><a href="#work">Work<i style="background:var(--work)"></i></a><a href="#writing">Writing<i style="background:var(--write)"></i></a><a href="#play">Games<i style="background:var(--play)"></i></a></nav>
   ${code()}</aside>
 <main>
-<section><p class="intro">I turn product ideas into <em>fast, accessible interfaces</em> with React and Next.js, and build the API and database behind them when the team needs it.</p></section>
+<section><p class="intro">I turn product ideas into <em class="hl">fast, accessible interfaces</em> with React and Next.js, and build the API and database behind them when the team needs it.</p></section>
 <section id="work" style="padding-top:8px"><div class="head"><div><span class="tag work">Work</span><h2 style="margin-top:6px">Projects</h2></div><a class="more tag work" href="#">All →</a></div>
 <div class="C-proj">${projects.map(p=>`<a class="card" href="#">${projVis(p)}<div class="b"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3 style="font-size:22px">${esc(p.n)}</h3><span class="chip">${esc(p.s)}</span></div><p class="fg2">${esc(p.one)}</p><div class="meta">${p.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div></div></a>`).join("")}</div></section>
 <section id="writing"><div class="head"><div><span class="tag write">Writing</span><h2 style="margin-top:6px">Recent posts</h2></div><a class="more tag write" href="#">All →</a></div>
@@ -281,6 +304,7 @@ document.querySelectorAll(".sw-bar [data-v]").forEach(b=>b.onclick=()=>location.
 document.getElementById("prev").onclick=()=>go(-1);document.getElementById("next").onclick=()=>go(1);
 addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)});
 addEventListener("hashchange",show);
+const gt=document.getElementById("gt");gt.onclick=()=>{const on=document.body.classList.toggle("grad");gt.textContent="Gradient: "+(on?"on":"off");gt.setAttribute("aria-pressed",on)};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest(".sw-bar"))return;e.preventDefault();const id=a.getAttribute("href").slice(1);const el=id&&document.getElementById(id);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 show();
 }
