@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Check, ChevronRight } from "lucide-react";
 
 import { MermaidDiagram, NotionCallout, NotionImage } from "@/components/common/notion";
 import { notionMessages, type NotionLocale } from "../notion-messages";
@@ -68,11 +69,11 @@ export function NotionBlock({ block, headingIds, renderChildren, articleTitle, l
     case "numbered_list_item":
       return <li className="pl-1">{text}{children}</li>;
     case "to_do":
-      return <div className="flex items-start gap-3"><input type="checkbox" checked={block.checked ?? false} readOnly aria-label={notionMessages[locale].taskStatus} className="mt-1 size-4 accent-primary" /><div className={block.checked ? "text-muted line-through" : undefined}>{text}{children}</div></div>;
+      return <div className="flex items-start gap-3"><span role="img" aria-label={`${notionMessages[locale].taskStatus}: ${block.checked ? "✓" : "○"}`} className={block.checked ? "bg-gradient-active mt-1.5 flex size-4 shrink-0 items-center justify-center rounded text-white" : "mt-1.5 size-4 shrink-0 rounded border border-border"}>{block.checked ? <Check aria-hidden="true" className="size-3" strokeWidth={3} /> : null}</span><div className={block.checked ? "text-muted line-through" : undefined}>{text}{children}</div></div>;
     case "quote":
-      return <blockquote className="border-l-4 border-primary/40 bg-primary/5 px-5 py-3 italic text-foreground-secondary">{text}{children}</blockquote>;
+      return <blockquote className="relative overflow-hidden rounded-r-card bg-surface py-3 pl-6 pr-5 italic text-foreground-secondary"><span aria-hidden="true" className="bg-gradient-deep absolute inset-y-0 left-0 w-1" />{text}{children}</blockquote>;
     case "callout":
-      return <NotionCallout color={block.color} icon={block.icon ?? null} warningLabel={notionMessages[locale].warning} noteLabel={notionMessages[locale].note}><NotionRichText items={block.richText} />{children}</NotionCallout>;
+      return <NotionCallout color={block.color} labels={notionMessages[locale]}><NotionRichText items={block.richText} />{children}</NotionCallout>;
     case "code": {
       const code = block.code ?? block.richText.map((item) => item.plainText).join("");
       const caption = block.caption?.map((item) => item.plainText).join("") || undefined;
@@ -96,7 +97,7 @@ export function NotionBlock({ block, headingIds, renderChildren, articleTitle, l
     case "table_row":
       return null;
     case "toggle":
-      return <details className="rounded-card border border-border bg-surface px-4 py-3"><summary className="cursor-pointer font-medium">{text}</summary>{children}</details>;
+      return <details className="group/toggle rounded-card border border-border bg-surface px-4 py-3"><summary className="flex cursor-pointer list-none items-center gap-2 font-medium [&::-webkit-details-marker]:hidden"><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted transition-transform duration-200 group-open/toggle:rotate-90" />{text}</summary>{children}</details>;
     default:
       return children;
   }
