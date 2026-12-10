@@ -82,4 +82,9 @@ export type NotionContentBlock = {
 	url?: string;
 	source?: "file" | "external";
 	icon?: NotionIcon | null;
+	/** table_row only: one rich-text list per cell. */
+	cells?: NotionRichText[][];
+	/** table only. */
+	hasColumnHeader?: boolean;
+	hasRowHeader?: boolean;
 };

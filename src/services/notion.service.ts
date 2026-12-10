@@ -12,6 +12,7 @@ import { getNotionEnv } from "@/lib/env";
 import { notionMediaUrl, type NotionMediaTarget, type NotionPageImageSlot } from "@/lib/notion-media";
 import type { NotionAuthor, NotionCategory, NotionContentBlock, NotionIcon, NotionRichText, NotionTag, NotionWordRow } from "@/types/notion";
 import type { Post } from "@/types/post";
+import { normalizeContent } from "@/features/notion/normalize-content";
 import { parseHighlights } from "@/features/projects/project-highlights";
 import type { Project } from "@/types/project";
 
@@ -41,7 +42,11 @@ const mapRichText = (items: RichTextItemResponse[] | undefined): NotionRichText[
 
 const blocksToText = (blocks: NotionContentBlock[]): string =>
 	blocks
-		.flatMap((block) => [block.richText.map((item) => item.plainText).join(""), blocksToText(block.children)])
+		.flatMap((block) => [
+			block.richText.map((item) => item.plainText).join(""),
+			(block.cells ?? []).map((cell) => cell.map((item) => item.plainText).join("")).join(" "),
+			blocksToText(block.children),
+		])
 		.filter(Boolean)
 		.join("\n\n");
 
@@ -299,6 +304,12 @@ export class NotionService {
 					...(url ? { url } : {}),
 					...(source ? { source } : {}),
 					...(icon ? { icon: blockIcon(icon) } : {}),
+					...(block.type === "table_row" && Array.isArray(data.cells)
+						? { cells: (data.cells as RichTextItemResponse[][]).map((cell) => mapRichText(cell)) }
+						: {}),
+					...(block.type === "table"
+						? { hasColumnHeader: data.has_column_header === true, hasRowHeader: data.has_row_header === true }
+						: {}),
 				} satisfies NotionContentBlock;
 			}));
 		} catch (error) {
@@ -325,11 +336,12 @@ export class NotionService {
 		const readingTimeMinutes = normalizeReadingTime(
 			propertyNumber(firstProperty(properties, notionPropertyNames.readingTime)),
 		);
-		const contentBlocks = includeContent ? await this.getContent(page.id) : undefined;
+		const title = propertyText(firstProperty(properties, notionPropertyNames.title));
+		const contentBlocks = includeContent ? normalizeContent(await this.getContent(page.id), title) : undefined;
 		const content = contentBlocks ? blocksToText(contentBlocks) : propertyText(firstProperty(properties, notionPropertyNames.content));
 		return {
 			id: page.id,
-			title: propertyText(firstProperty(properties, notionPropertyNames.title)),
+			title,
 			slug: propertyText(firstProperty(properties, notionPropertyNames.slug)),
 			excerpt: description || propertyText(firstProperty(properties, notionPropertyNames.excerpt)),
 			content,
@@ -483,10 +495,11 @@ export class NotionService {
 
 	private async mapProject(page: NotionPage, includeContent = false): Promise<Project> {
 		const { properties } = page;
-		const contentBlocks = includeContent ? await this.getContent(page.id) : undefined;
+		const title = propertyText(firstProperty(properties, notionPropertyNames.title));
+		const contentBlocks = includeContent ? normalizeContent(await this.getContent(page.id), title) : undefined;
 		return {
 			id: page.id,
-			title: propertyText(firstProperty(properties, notionPropertyNames.title)),
+			title,
 			slug: propertyText(firstProperty(properties, notionPropertyNames.slug)),
 			description: propertyText(firstProperty(properties, notionPropertyNames.description)),
 			summary: propertyText(firstProperty(properties, notionPropertyNames.projectSummary)) || null,
