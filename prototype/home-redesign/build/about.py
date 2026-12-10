@@ -20,7 +20,7 @@ EXP=[("2025 – 2026","Junior Frontend Developer","C-Labs Technology JSC","Full-
 DEMO=[]
 def tli(yr,role,org,kind,desc,tech,projs,demo=False):
     pj=f'<div class="kp"><span>Key projects</span>{"".join(f"<a href=project.html>{esc(x)}{AR}</a>" for x in projs[:3])}{f'<a class="all" href="projects.html">+{len(projs)-3} more</a>' if len(projs)>3 else ""}</div>' if projs else ""
-    return f'<li{" data-demo" if demo else ""}><span class="yr">{esc(yr)}</span><div class="tb"><h3>{esc(role)}</h3><p class="org">{esc(org)}<span class="kd">{esc(kind)}</span></p><p>{esc(desc)}</p>{pj}<div class="tt">{"".join(f"<span>{esc(t)}</span>" for t in tech)}</div></div></li>'
+    return f'<li{" data-demo" if demo else ""}><span class="yr">{esc(yr)}</span><div class="tb"><h3>{esc(role)}</h3><p class="org">{esc(org)}<span class="kd">{esc(kind)}</span></p><p>{esc(desc)}</p>{pj}</div></li>'
 def head(k,h,s,cls="play",more=""): return f'<div class="head"><div><span class="tag {cls}">{k}</span><h2 style="margin-top:6px">{h}</h2><p class="sub">{s}</p></div>{more}</div>'
 body=f'''<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
 <main class="wrap about">
