@@ -329,3 +329,40 @@
     }
   }
 }
+
+/* Redesign 2026-12 gradients (tokens in theme.css). */
+@utility text-gradient {
+  background-image: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-eyebrow {
+  background-image: var(--gradient-eyebrow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Selected chips, current page, primary buttons. */
+@utility bg-gradient-active {
+  background-image: var(--gradient-active);
+}
+
+/* Large brand surfaces: header line, CTA band, card borders. */
+@utility bg-gradient-deep {
+  background-image: var(--gradient-deep);
+}
+
+/* Motion stays small and purposeful, and stops entirely for people who ask for less. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -15,6 +15,15 @@
   --brand-gradient-soft: linear-gradient(120deg, rgb(29 58 125 / 0.12) 0%, rgb(120 111 112 / 0.08) 52%, rgb(217 175 98 / 0.14) 100%);
   --brand-gradient-border: linear-gradient(120deg, rgb(29 58 125 / 0.7) 0%, rgb(120 111 112 / 0.5) 50%, rgb(217 175 98 / 0.75) 100%);
 
+  /* Redesign 2026-12 (light values are provisional until light mode is designed): one brand gradient (logo navy into gold) and one accent per content type. */
+  --gradient-deep: linear-gradient(120deg, #1D3A7D 0%, #2D4C9F 38%, #9C5A43 72%, #D9AF62 100%);
+  --gradient-active: linear-gradient(100deg, #2A4A9E 0%, #8E5446 62%, #B9803F 100%);
+  --gradient-text: linear-gradient(95deg, #2D4C9F 0%, #9C5A43 100%);
+  --gradient-eyebrow: linear-gradient(90deg, #2D4C9F 0%, #9C5A43 100%);
+  --accent-work: #8A6420;
+  --accent-write: #1D5F9E;
+  --accent-play: #A4521E;
+
   /* Brand and semantic colors */
   --primary: var(--color-brand-navy);
   --primary-foreground: #FFFFFF;
@@ -79,6 +88,15 @@
   --accent: #D8844F;
   --accent-foreground: var(--color-brand-deep);
   --accent-hover: #E49A69;
+
+  /* Redesign 2026-12: one brand gradient (logo navy into gold) and one accent per content type. */
+  --gradient-deep: linear-gradient(120deg, #1D3A7D 0%, #2D4C9F 38%, #9C5A43 72%, #D9AF62 100%);
+  --gradient-active: linear-gradient(100deg, #2A4A9E 0%, #8E5446 62%, #B9803F 100%);
+  --gradient-text: linear-gradient(95deg, #9DB8F7 0%, #E3BE76 100%);
+  --gradient-eyebrow: linear-gradient(90deg, #6A92FF 0%, #F2B544 100%);
+  --accent-work: #D9AF62;
+  --accent-write: #8FB0F5;
+  --accent-play: #F0A46B;
 
   /* Deep Ink: a desaturated near-black navy, used across the whole site. */
   --background: #0B1020;
@@ -172,4 +190,8 @@
   --color-destructive-foreground: var(--danger-foreground);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
+
+  --color-work: var(--accent-work);
+  --color-write: var(--accent-write);
+  --color-play: var(--accent-play);
 }
