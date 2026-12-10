@@ -41,9 +41,7 @@ section{padding:clamp(40px,6vw,80px) 0}
 .top nav a{position:relative}
 .top nav a:hover{color:var(--fg)}
 .top nav a.on{color:var(--gold);font-weight:600}
-.grad .top nav a.on{background:var(--g-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
-.top nav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-2px;height:2px;border-radius:2px;background:var(--gold)}
-.grad .top nav a.on::after{background:var(--g-deep)}
+.grad .top nav a.on{font-weight:700;background:linear-gradient(90deg,#6A92FF 0%,#F2B544 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .acts{display:flex;align-items:center;gap:6px}
 .ib{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--fg2);cursor:pointer;padding:0}
 .ib:hover{background:var(--hover);color:var(--fg)}
