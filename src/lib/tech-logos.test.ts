@@ -12,6 +12,6 @@ test("spellings of one technology fold into one display name", () => {
 
 test("logos resolve by any spelling, and unknown or logo-less names get none", () => {
 	assert.equal(techLogo("reactjs"), "/tech/react.svg");
-	assert.equal(techLogo("Git"), null);
+	assert.equal(techLogo("Git"), "/tech/git.svg");
 	assert.equal(techLogo("Unknown"), null);
 });

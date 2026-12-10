@@ -38,9 +38,9 @@ const TECH: TechEntry[] = [
 	{ name: "Docker", logo: "docker" },
 	{ name: "GitHub", logo: "github" },
 	{ name: "Expo", logo: "expo" },
-	{ name: "Git" },
-	{ name: "Notion API", aliases: ["notion"] },
-	{ name: "Vercel" },
+	{ name: "Git", logo: "git" },
+	{ name: "Notion API", logo: "notion", aliases: ["notion"] },
+	{ name: "Vercel", logo: "vercel" },
 ];
 
 const key = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
