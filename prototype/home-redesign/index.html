@@ -364,7 +364,7 @@ a.card:hover .shot,a.card:hover .tc,a.b-tile:hover .tc{transform:scale(1.03)}
 <body class="grad">
 <header class="top" id="top"><div class="wrap">
   <a class="lg" href="#top" aria-label="Shanverse home"><img class="ico" src="img/icon.png" alt=""><span class="wm">Shan<span>verse</span></span><img class="full" src="img/logo.png" alt=""></a>
-  <nav><a class="on" href="#">Home</a><a href="blog.html">Blog</a><a href="#">Projects</a><a href="#">Games</a><a href="#">About</a></nav>
+  <nav><a class="on" href="#">Home</a><a href="blog.html">Blog</a><a href="#">Projects</a><a href="#">Games</a><a href="about.html">About</a></nav>
   <div class="acts">
     <button class="ib" id="theme" aria-label="Switch to light mode" title="Light / dark mode (placeholder)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
     <div class="lang" id="lang"><button class="ib" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Language: English"><img src="img/flag-en.svg" alt=""></button>
@@ -375,7 +375,7 @@ a.card:hover .shot,a.card:hover .tc,a.b-tile:hover .tc{transform:scale(1.03)}
 <footer class="ft"><div class="wrap">
   <div class="ft-grid">
     <div class="brand"><a class="lg" href="#top" aria-label="Shanverse home"><img class="ico" src="img/icon.png" alt=""><span class="wm">Shan<span>verse</span></span><img class="full" src="img/logo.png" alt=""></a><p>A space to learn, build and share what I know about software development.</p><span class="pill">Open to full-time and freelance</span></div>
-    <div><h4>Explore</h4><ul><li><a href="#">Home</a></li><li><a href="#">Blog</a></li><li><a href="#">Projects</a></li><li><a href="#">Games</a></li><li><a href="#">About</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="#">Home</a></li><li><a href="#">Blog</a></li><li><a href="#">Projects</a></li><li><a href="#">Games</a></li><li><a href="about.html">About</a></li></ul></div>
     <div><h4>Writing</h4><ul><li><a href="#">Productivity &amp; Tools</a></li><li><a href="#">Backend &amp; Database</a></li><li><a href="#">DevOps &amp; Cloud</a></li><li><a href="#">RSS feed</a></li></ul></div>
     <div><h4>Play</h4><ul><li><a href="#">Bách Linh Kỳ</a></li><li><a href="#">Cờ Lau</a></li><li><a href="#">Go with Tianwu</a></li><li><a href="#">All games</a></li></ul></div>
     <div class="conn"><h4>Connect</h4><p class="fg2" style="font-size:14px">Have a role, a project or just a question? <a href="#contact" class="tag work">Send me a message<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
@@ -554,7 +554,7 @@ document.addEventListener("scroll",e=>{const t=e.target;if(!(t instanceof Elemen
 document.addEventListener("click",e=>{const a=e.target.closest('a[href="#"]');if(!a||a.closest(".sw-bar,.lang,.srch,.qs")||a.getAttribute("aria-label"))return;
 const t=a.textContent.trim(),cl=a.classList;let u="";
 const game=x=>/Cờ Lau/.test(x)?"game-ext.html":"game.html";
-if(a.closest("footer")){u={Home:"index.html#a",Blog:"blog.html",Projects:"projects.html",Games:"games.html","All games":"games.html","RSS feed":""}[t];if(u===undefined)u=/Bách|Cờ|Go with/.test(t)?game(t):/&|Tools|Database|Cloud/.test(t)?"blog.html":""}
+if(a.closest("footer")){u={Home:"index.html#a",Blog:"blog.html",Projects:"projects.html",Games:"games.html",About:"about.html","All games":"games.html","RSS feed":""}[t];if(u===undefined)u=/Bách|Cờ|Go with/.test(t)?game(t):/&|Tools|Database|Cloud/.test(t)?"blog.html":""}
 else{const sec=a.closest("section")||document;const k=a.closest(".A-proj")?"work":(sec.querySelector(".tag.work,.tag.write,.tag.play")||{classList:[]}).classList;const kind=["work","write","play"].find(x=>(k.contains?k.contains(x):k===x));
 const more=cl.contains("more")||/^(View|See|All|Browse)/.test(t);
 if(kind==="work")u=more?"projects.html":"project.html";else if(kind==="write")u=more?"blog.html":"post.html";else if(kind==="play")u=more?"games.html":game(a.textContent)}
