@@ -333,6 +333,9 @@ a:hover>.ar,a:hover .ar{transform:translateX(3px)}
 .tg .tip span{display:block;padding:6px 8px;border-radius:6px;color:var(--fg2);font-size:13px;cursor:pointer;white-space:nowrap}
 .tg .tip span:hover{background:var(--hover);color:var(--fg)}
 
+/* keep search suggestions above later sections (reveal creates stacking contexts) */
+section:has(.srch),.qs{position:relative;z-index:6!important}
+.sugg{scrollbar-width:thin;scrollbar-color:var(--sel) transparent}
 /* motion: small, purposeful, off for reduced motion */
 :root{interpolate-size:allow-keywords}
 .card .shot,.card .tc,.b-tile .tc{transition:transform .25s ease}
@@ -343,6 +346,13 @@ a.card:hover .shot,a.card:hover .tc,a.b-tile:hover .tc{transform:scale(1.03)}
 .mvb{min-height:40px;padding:0 14px;border:0;border-inline-start:1px solid #3a4a6e;background:none;color:var(--fg2);font:600 14px Geist,sans-serif;cursor:pointer;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv-on .rv{opacity:1;transform:none}}
 
+
+[hidden]{display:none!important}
+.qs .srow{position:relative}
+.empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:56px 20px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}
+.empty svg{width:40px;height:40px;color:var(--muted)}.empty h3{font-size:20px}.empty p{color:var(--fg2);max-width:46ch}
+.empty .ea{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.clr{margin-left:10px;font-size:14px;font-weight:600;color:var(--write);background:none;border:0;cursor:pointer}
 
 .blog{padding-bottom:40px}
 .crumb{display:flex;gap:8px;font-size:14px;color:var(--muted);padding-top:28px}.crumb a:hover{color:var(--fg)}.crumb b{color:var(--fg2);font-weight:500}

@@ -333,6 +333,9 @@ a:hover>.ar,a:hover .ar{transform:translateX(3px)}
 .tg .tip span{display:block;padding:6px 8px;border-radius:6px;color:var(--fg2);font-size:13px;cursor:pointer;white-space:nowrap}
 .tg .tip span:hover{background:var(--hover);color:var(--fg)}
 
+/* keep search suggestions above later sections (reveal creates stacking contexts) */
+section:has(.srch),.qs{position:relative;z-index:6!important}
+.sugg{scrollbar-width:thin;scrollbar-color:var(--sel) transparent}
 /* motion: small, purposeful, off for reduced motion */
 :root{interpolate-size:allow-keywords}
 .card .shot,.card .tc,.b-tile .tc{transition:transform .25s ease}
