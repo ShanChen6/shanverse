@@ -37,9 +37,9 @@ body=f'''<div class="prog" aria-hidden="true"><i id="bar"></i></div>
 <h1 lang="vi">{esc(p["t"])}</h1>
 <p class="desc" lang="vi">{esc(p["d"])}</p>
 <div class="byline"><img src="img/icon.png" alt="" class="av"><span><b>ShanDev</b></span><span class="sep"></span><span>{I["cal"]}12 Oct 2026</span><span>{I["clock"]}3 min read</span><span>{I["eye"]}1 view</span></div>
-<div class="tagl">{"".join(f'<a class="chip" href="tag.html?t={esc(t)}">#{esc(t)}</a>' for t in p["tags"])}</div>
+<div class="tagl">{"".join(f'<a class="chip" href="tag.html?t={esc(t)}">{esc(t)}</a>' for t in p["tags"])}</div>
 </header>
-<div class="cov">{fb("Post · "+p["c"],p["t"],p["date"])}</div>
+<div class="cov">{fb(p["c"],p["t"],p["date"])}</div>
 <div class="layout">
 <article class="prose" lang="vi" id="art">{article}
 <footer class="af">

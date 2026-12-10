@@ -322,8 +322,8 @@ body.orig-logo .lg .full{display:block}
 .ar{width:1em;height:1em;vertical-align:-.14em;margin-left:5px;transition:transform .15s}
 a:hover>.ar,a:hover .ar{transform:translateX(3px)}
 .chips button:hover{border-color:#4A6BB8;color:var(--fg)}
-.chips button[aria-pressed=true]{border-color:transparent;color:var(--fg);font-weight:600;background:linear-gradient(100deg,rgb(106 146 255 / .16),rgb(242 181 68 / .16)) padding-box,linear-gradient(100deg,#6A92FF,#F2B544) border-box}
-.chips button[aria-pressed=true] i{color:var(--fg2)}
+.chips button[aria-pressed=true]{border-color:transparent;color:#fff;font-weight:600;background:linear-gradient(100deg,#2A4A9E,#8E5446 62%,#B9803F)}
+.chips button[aria-pressed=true] i{color:#fff;font-weight:600;background:rgb(8 12 26 / .38);border-radius:99px;padding:1px 7px}
 .sw-bar button.on{background:var(--g-deep);color:#fff}
 .head .sub{margin-top:6px;color:var(--muted);max-width:60ch}
 .tg{display:flex;gap:6px;flex-wrap:wrap;position:relative}
@@ -331,7 +331,10 @@ a:hover>.ar,a:hover .ar{transform:translateX(3px)}
 .tg .chip:hover{color:var(--fg);border-color:#6A92FF}
 .tg .more-t{position:relative;cursor:default;color:var(--muted)}
 .tg .more-t .tip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:6;min-width:180px;padding:6px;border-radius:8px;background:var(--elev);border:1px solid var(--line);box-shadow:0 12px 28px rgb(0 0 0 / .45)}
-.tg .more-t:hover .tip,.tg .more-t:focus-within .tip,.tg .more-t:focus .tip{display:grid;gap:2px}
+.tg .more-t .tip::before{content:"";position:absolute;left:-8px;right:-8px;top:-12px;height:12px}
+.tg .more-t:hover .tip,.tg .more-t:focus-within .tip,.tg .more-t:focus .tip,.tg .more-t.open .tip{display:grid;gap:2px}
+.tg .more-t:hover,.tg .more-t.open{color:var(--fg);border-color:#6A92FF}
+.meta-i{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}.meta-i span{display:inline-flex;align-items:center;gap:6px}.meta-i svg{width:15px;height:15px;flex:none}
 .tg .tip span{display:block;padding:6px 8px;border-radius:6px;color:var(--fg2);font-size:13px;cursor:pointer;white-space:nowrap}
 .tg .tip span:hover{background:var(--hover);color:var(--fg)}
 </style>
@@ -408,7 +411,7 @@ const glyph={write:'<path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/>',work:'<re
 const tc=(kind,k,t,s)=>`<div class="tc ${kind}"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyph[kind]}</svg><img class="ic" src="img/icon.png" alt=""><span class="k">${esc(k)}</span><span class="t">${esc(t)}</span><span class="s">${esc(s)}</span></div>`;
 const dev={"HTML":"html5-plain","CSS":"css3-plain","JavaScript":"javascript-plain","TypeScript":"typescript-plain","React":"react-original","Next.js":"nextjs-plain","Tailwind CSS":"tailwindcss-original","Node.js":"nodejs-plain","NestJS":"nestjs-plain","Git":"git-plain","PostgreSQL":"postgresql-plain","Notion API":"notion-plain"};
 const ticker=`<div class="ticker" aria-label="Technologies I work with"><div>${[...stack2,...stack2].map(s=>`<span><i class="devicon-${dev[s]} colored" aria-hidden="true"></i>${esc(s)}</span>`).join("")}</div></div>`;
-const projVis=p=>p.img?`<img class="shot" src="${p.img}" alt="">`:tc("work",p.s,p.n,p.stack.join(" · "));
+const projVis=p=>p.img?`<img class="shot" src="${p.img}" alt="">`:tc("work",p.s,p.n,p.stack.join(", "));
 const cta=`<section id="contact"><div class="wrap"><div class="cta"><div><h2>Have a role or a project in mind?</h2><p class="fg2" style="margin-top:10px">Full-time roles and freelance work are both welcome.</p></div><div class="ctas"><a class="btn gold" href="#">Contact me</a><a class="btn" href="#">GitHub</a><a class="btn" href="#">LinkedIn</a></div></div></div></section>`;
 const gamesSection=`<section><div class="wrap"><div class="head"><div><span class="tag play">Games</span><h2 style="margin-top:6px">Things I built for fun</h2><p class="sub">Browser games, each one a small engineering problem.</p></div><a class="more tag play" href="#">All games<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
 <div class="games3">${games.map(g=>`<a class="card" href="#"><img class="shot" src="${g.img}" alt=""><div class="b"><h3>${esc(g.n)}</h3><p>${esc(g.p)}</p></div></a>`).join("")}</div></div></section>`;
@@ -420,9 +423,9 @@ const search=(pad="")=>`<section style="padding:${pad||"clamp(28px,4vw,48px) 0 0
 <form class="srow" id="sform"><label class="sbox">${sicon}<input id="sq" type="search" autocomplete="off" placeholder="Try “PostgreSQL”, “Next.js” or “Go”" aria-label="Search"><kbd>/</kbd></label><button class="btn gold" type="submit">Search</button><div class="sugg" id="sugg" role="listbox"></div></form>
 <div class="chips" id="chips">${scopes.map(([c,n],i)=>`<button type="button" aria-pressed="${i?"false":"true"}" data-c="${esc(c)}">${esc(c)}<i>${n}</i></button>`).join("")}</div></div></div></section>`;
 const fbDemo=`<section class="fbdemo"><div class="wrap"><div class="head"><div><span class="tag" style="color:var(--muted)">Prototype only</span><h2 style="margin-top:6px">When there is no thumbnail</h2><p class="sub">Each content type gets its own fallback cover, so a missing image never shows the logo or an empty box.</p></div></div>
-<div class="games3"><a class="card" href="#">${tc("write","Post · "+posts[2].c,posts[2].t,posts[2].d)}<div class="b"><h3>${esc(posts[2].t)}</h3><p>Blog post without a cover image.</p></div></a>
-<a class="card" href="#">${tc("work","Project · "+projects[1].s,projects[1].n,projects[1].stack.join(" · "))}<div class="b"><h3>${esc(projects[1].n)}</h3><p>Project without a screenshot.</p></div></a>
-<a class="card" href="#">${tc("play","Game · Puzzle","A new game",  "No art yet")}<div class="b"><h3>A new game</h3><p>Sample: a game added before its thumbnail is ready.</p></div></a></div></div></section>`;
+<div class="games3"><a class="card" href="#">${tc("write",posts[2].c,posts[2].t,posts[2].d)}<div class="b"><h3>${esc(posts[2].t)}</h3><p>Blog post without a cover image.</p></div></a>
+<a class="card" href="#">${tc("work",projects[1].s,projects[1].n,projects[1].stack.join(", "))}<div class="b"><h3>${esc(projects[1].n)}</h3><p>Project without a screenshot.</p></div></a>
+<a class="card" href="#">${tc("play","Puzzle","A new game",  "No art yet")}<div class="b"><h3>A new game</h3><p>Sample: a game added before its thumbnail is ready.</p></div></a></div></div></section>`;
 const A=()=>`<div class="wrap"><div class="A-hero">
   <div><span class="pill">Open to full-time and freelance</span>
     <h1 style="margin-top:20px">I build <span class="hl">fast, careful web interfaces</span>, and the backend behind them.</h1>
@@ -443,15 +446,15 @@ const B=()=>`<div class="wrap"><div class="B-grid">
   ${code("b-code")}
   <div class="b-avail"><span class="muted" style="font-size:13px">Looking for</span><b>Full-time or freelance</b></div>
   <div class="b-stat"><b>13</b><span class="muted" style="font-size:13px">browser games built</span></div>
-  <a class="b-tile b-post" href="#">${tc("write","Latest post · "+posts[3].c,posts[3].t,posts[3].d+" · "+posts[3].m+" read")}<div class="foot"><span>Writing</span><span class="tag write">Read<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div></a>
-  <a class="b-tile b-proj" href="#">${tc("work","Featured · "+projects[0].s,projects[0].n,projects[0].stack.join(" · "))}<div class="foot"><span>${esc(projects[0].one.split(":")[0])}</span><span class="tag work">View<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div></a>
+  <a class="b-tile b-post" href="#">${tc("write",posts[3].c,posts[3].t,posts[3].m+" read")}<div class="foot"><span>Writing</span><span class="tag write">Read<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div></a>
+  <a class="b-tile b-proj" href="#">${tc("work",projects[0].s,projects[0].n,projects[0].stack.join(", "))}<div class="foot"><span>${esc(projects[0].one.split(":")[0])}</span><span class="tag work">View<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div></a>
   <a class="b-game" href="#"><img src="${games[0].img}" alt=""><span class="cap">Play ${esc(games[0].n)} <span class="tag play"><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span></a>
 </div></div>${ticker}${search()}
 <section id="work"><div class="wrap"><div class="head"><div><span class="tag work">Work</span><h2 style="margin-top:6px">Projects</h2><p class="sub">What I've shipped, and what each one taught me.</p></div><a class="more tag work" href="#">All projects<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
 <div class="B-work">${projects.map((p,i)=>`<a class="card ${i?"":"big"}" href="#">${projVis(p)}<div class="b"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(p.n)}</h3><span class="chip">${esc(p.s)}</span></div><p>${esc(p.one)}</p><div style="display:flex;gap:6px;flex-wrap:wrap">${p.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div></div></a>`).join("")}</div></div></section>
 <section><div class="wrap"><div class="head"><div><span class="tag write">Writing</span><h2 style="margin-top:6px">From the blog</h2><p class="sub">Notes on frontend, backend and system design.</p></div><a class="more tag write" href="#">All posts<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
 <div class="B-mag"><a class="card" href="#" style="display:flex;flex-direction:column">${tc("write",posts[0].c,posts[0].t,posts[0].d)}<div style="padding:16px 22px" class="fg2">Step-by-step setup through Skills Settings and Project Knowledge, with screenshots.</div></a>
-<div class="side">${posts.slice(1).map(p=>`<a class="card" href="#"><span class="sw">${esc(p.c.split(" ")[0])}</span><span><span class="muted" style="font-size:13px">${esc(p.d)}${p.m?" · "+esc(p.m):""}</span><span style="display:block;font-weight:600;line-height:1.3;margin-top:4px">${esc(p.t)}</span></span></a>`).join("")}</div></div></div></section>
+<div class="side">${posts.slice(1).map(p=>`<a class="card" href="#"><span class="sw">${esc(p.c.split(" ")[0])}</span><span><span class="muted" style="font-size:13px">${esc(p.d)}${p.m?", "+esc(p.m)+" read":""}</span><span style="display:block;font-weight:600;line-height:1.3;margin-top:4px">${esc(p.t)}</span></span></a>`).join("")}</div></div></div></section>
 ${gamesSection}${fbDemo}${cta}`;
 
 const C=()=>`<div class="wrap C">

@@ -12,7 +12,7 @@ def card(p):
 body=f'''<main class="wrap blog">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#a">Home</a><span>/</span><b>Blog</b></nav>
 <header class="ph"><span class="tag write">Writing</span><h1>Notes from building software.</h1><p class="fg2">Frontend, backend and system design, written up after I've tried them in a real project.</p>
-<div class="ph-meta"><span>119 articles</span><span class="dot"></span><span class="vi-note">Articles are written in Vietnamese</span></div></header>
+<div class="ph-meta meta-i"><span>{I["doc"]}119 articles</span><span class="vi-note">{I["lang"]}Written in Vietnamese</span></div></header>
 
 <section class="qs"><div class="srch"><div><p class="eb">Find your next read</p><h3 style="margin-top:4px">Search articles</h3></div>
 <form class="srow" onsubmit="return false"><label class="sbox">{I["search"]}<input type="search" placeholder="Try “PostgreSQL”, “Next.js” or “Docker”" aria-label="Search articles"><kbd>/</kbd></label><button class="btn gold" type="submit">Search</button></form>
@@ -32,7 +32,7 @@ css='''
 .blog{padding-bottom:40px}
 .crumb{display:flex;gap:8px;font-size:14px;color:var(--muted);padding-top:28px}.crumb a:hover{color:var(--fg)}.crumb b{color:var(--fg2);font-weight:500}
 .ph{padding-top:28px}.ph h1{margin:8px 0 10px}.ph p{font-size:18px;max-width:60ch}
-.ph-meta{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:var(--muted)}.ph-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--muted)}
+.ph-meta{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:var(--muted)}.ph-meta.meta-i{gap:8px 20px}.ph-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--muted)}
 .lbl{font-size:13px;color:var(--muted);margin-bottom:8px}
 .qs{display:grid;gap:14px;margin-top:28px;padding:0}
 .tagrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}

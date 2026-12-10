@@ -24,6 +24,8 @@ I={
  "right":L('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'),
  "toc":L('<path d="M21 12h-8"/><path d="M21 6H8"/><path d="M21 18h-8"/><path d="M3 6v4c0 1.1.9 2 2 2h3"/><path d="M3 10v6c0 1.1.9 2 2 2h3"/>'),
  "msg":L('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'),
+ "doc":L('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>'),
+ "lang":L('<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>'),
  "search":L('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),
  "spark":L('<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>'),
 }
@@ -43,12 +45,12 @@ POSTS=[
 ]
 def tg(p,n=3):
     t=p["tags"]; sh=t[:n]; rest=t[n:]
-    h="".join(f'<span class="chip" role="link" tabindex="0" data-tag="{esc(x)}">#{esc(x)}</span>' for x in sh)
-    if rest: h+=f'<span class="chip more-t" tabindex="0" aria-label="{len(rest)} more tags">+{len(rest)}<span class="tip" role="list">'+"".join(f'<span role="link" data-tag="{esc(x)}">#{esc(x)}</span>' for x in rest)+'</span></span>'
+    h="".join(f'<span class="chip" role="link" tabindex="0" data-tag="{esc(x)}">{esc(x)}</span>' for x in sh)
+    if rest: h+=f'<span class="chip more-t" tabindex="0" aria-label="{len(rest)} more tags" aria-haspopup="true">+{len(rest)}<span class="tip" role="list">'+"".join(f'<span role="link" data-tag="{esc(x)}">{esc(x)}</span>' for x in rest)+'</span></span>'
     return f'<div class="tg">{h}</div>'
 def au(p): return f'<span class="au"><img src="img/icon.png" alt="">{esc(p["au"])}</span>'
 def cover(p,cls="shot"):
-    return f'<img class="{cls}" src="{p["img"]}" alt="">' if p["img"] else fb("Post · "+p["c"],p["t"],p["date"])
+    return f'<img class="{cls}" src="{p["img"]}" alt="">' if p["img"] else fb(p["c"],p["t"],p["date"])
 def page(title,active,body,extra_css="",extra_js="",search_meta=""):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -74,6 +76,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;
 document.addEventListener("click",e=>{{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const id=a.getAttribute("href").slice(1);const el=id&&document.getElementById(id);if(el)el.scrollIntoView({{behavior:"smooth"}})}});
 document.addEventListener("click",e=>{{const t=e.target.closest("[data-tag]");if(!t)return;e.preventDefault();e.stopPropagation();location.href="tag.html?t="+encodeURIComponent(t.dataset.tag)}},true);
 document.addEventListener("keydown",e=>{{const t=e.target.closest&&e.target.closest("[data-tag]");if(t&&e.key==="Enter"){{e.preventDefault();location.href="tag.html?t="+encodeURIComponent(t.dataset.tag)}}}});
+document.addEventListener("click",e=>{{const m=e.target.closest(".more-t");document.querySelectorAll(".more-t.open").forEach(x=>{{if(x!==m)x.classList.remove("open")}});if(!m||e.target.closest("[data-tag]"))return;e.preventDefault();e.stopPropagation();m.classList.toggle("open")}},true);
 {extra_js}
 
 }}</script>
