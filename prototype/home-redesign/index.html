@@ -230,7 +230,7 @@ a.card:hover{border-color:var(--sel);background:#141c30}
 .ft ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .ft ul a{display:inline-flex;align-items:center;min-height:32px;font-size:14px;color:var(--fg2)}
 .ft ul a:hover{color:var(--fg)}
-.ft .brand img{height:40px;width:auto}
+
 .ft .brand p{font-size:14px;color:var(--fg2);margin:14px 0 18px;max-width:34ch}
 .soc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;border:1px solid var(--line);color:var(--fg2);background:var(--bg)}
@@ -241,20 +241,32 @@ a.card:hover{border-color:var(--sel);background:#141c30}
 .ft-lang{display:none;align-items:center;gap:8px;color:var(--fg2)}.ft-lang img{width:18px;height:18px;border-radius:50%}
 @media(max-width:1020px){.ft-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ft .brand,.ft .conn{grid-column:span 3}}
 @media(max-width:640px){.ft-grid{grid-template-columns:1fr 1fr}.ft .brand,.ft .conn{grid-column:span 2}.ft-lang{display:inline-flex}}
+/* split logo: icon + live-text wordmark */
+.lg{display:inline-flex;align-items:center;gap:10px}
+.lg .ico{height:34px;width:auto}
+.lg .wm{font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--fg);line-height:1}
+.lg .wm span{background:linear-gradient(90deg,#6A92FF 0%,#F2B544 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lg .full{display:none;height:30px;width:auto}
+.ft .lg .ico{height:44px}.ft .lg .wm{font-size:24px}
+body.orig-logo .lg .ico,body.orig-logo .lg .wm{display:none}
+body.orig-logo .lg .full{display:block}
+.ft .lg .full{height:40px}
 /* switcher */
 .sw-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:6px;border-radius:12px;background:#1a2338;border:1px solid #3a4a6e;box-shadow:0 10px 30px rgb(0 0 0 / .45);max-width:calc(100vw - 24px)}
 .sw-bar button{font:600 14px Geist,sans-serif;color:var(--fg2);background:none;border:0;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.sw-bar #lt{border-inline-start:1px solid #3a4a6e;border-radius:0 8px 8px 0}
 .sw-bar #gt{border-inline-start:1px solid #3a4a6e;border-radius:0 8px 8px 0}
 .sw-bar button.on{background:var(--work);color:#1a1405}
 .sw-bar button:focus-visible{outline:2px solid var(--write);outline-offset:2px}
 .sw-bar .nav{font-size:18px;padding:0 12px}
 .sw-note{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:20;font-size:13px;color:var(--fg2);background:#1a2338;border:1px solid #3a4a6e;border-radius:8px;padding:8px 12px;max-width:min(560px,calc(100vw - 24px));text-align:center}
 @media(max-width:520px){.sw-bar .lbl{display:none}}
+@media(max-width:640px){.sw-bar #gt,.sw-bar #lt{font-size:12px;padding:0 8px}}
 </style>
 </head>
 <body class="grad">
 <header class="top" id="top"><div class="wrap">
-  <img src="img/logo.png" alt="Shanverse">
+  <a class="lg" href="#top" aria-label="Shanverse home"><img class="ico" src="img/icon.png" alt=""><span class="wm">Shan<span>verse</span></span><img class="full" src="img/logo.png" alt=""></a>
   <nav><a class="on" href="#">Home</a><a href="#">Blog</a><a href="#">Projects</a><a href="#">Games</a><a href="#">About</a></nav>
   <div class="acts">
     <button class="ib" id="theme" aria-label="Switch to light mode" title="Light / dark mode (placeholder)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -265,7 +277,7 @@ a.card:hover{border-color:var(--sel);background:#141c30}
 <div id="app"></div>
 <footer class="ft"><div class="wrap">
   <div class="ft-grid">
-    <div class="brand"><img src="img/logo.png" alt="Shanverse"><p>A space to learn, build and share what I know about software development.</p><span class="pill">Open to full-time and freelance</span></div>
+    <div class="brand"><a class="lg" href="#top" aria-label="Shanverse home"><img class="ico" src="img/icon.png" alt=""><span class="wm">Shan<span>verse</span></span><img class="full" src="img/logo.png" alt=""></a><p>A space to learn, build and share what I know about software development.</p><span class="pill">Open to full-time and freelance</span></div>
     <div><h4>Explore</h4><ul><li><a href="#">Home</a></li><li><a href="#">Blog</a></li><li><a href="#">Projects</a></li><li><a href="#">Games</a></li><li><a href="#">About</a></li></ul></div>
     <div><h4>Writing</h4><ul><li><a href="#">Productivity &amp; Tools</a></li><li><a href="#">Backend &amp; Database</a></li><li><a href="#">DevOps &amp; Cloud</a></li><li><a href="#">RSS feed</a></li></ul></div>
     <div><h4>Play</h4><ul><li><a href="#">Bách Linh Kỳ</a></li><li><a href="#">Cờ Lau</a></li><li><a href="#">Go with Tianwu</a></li><li><a href="#">All 13 games</a></li></ul></div>
@@ -282,6 +294,7 @@ a.card:hover{border-color:var(--sel);background:#141c30}
   <button data-v="c">C<span class="lbl"> · Sidebar</span></button>
   <button class="nav" id="next" aria-label="Next variant">→</button>
   <button id="gt" aria-pressed="true">Gradient: on</button>
+  <button id="lt" class="opt" aria-pressed="true">Logo: split</button>
 </div>
 <script>
 {
@@ -398,6 +411,7 @@ lb.onclick=e=>{e.stopPropagation();const o=lang.classList.toggle("open");lb.setA
 document.addEventListener("click",e=>{if(!lang.contains(e.target)){lang.classList.remove("open");lb.setAttribute("aria-expanded",false)}});
 addEventListener("keydown",e=>{if(e.key==="Escape"){lang.classList.remove("open");lb.setAttribute("aria-expanded",false)}});
 
+const lt=document.getElementById("lt");lt.onclick=()=>{const o=document.body.classList.toggle("orig-logo");lt.textContent="Logo: "+(o?"original":"split");lt.setAttribute("aria-pressed",!o)};
 const gt=document.getElementById("gt");gt.onclick=()=>{const on=document.body.classList.toggle("grad");gt.textContent="Gradient: "+(on?"on":"off");gt.setAttribute("aria-pressed",on)};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest(".sw-bar"))return;e.preventDefault();const id=a.getAttribute("href").slice(1);const el=id&&document.getElementById(id);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 show();
