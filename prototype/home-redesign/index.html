@@ -198,6 +198,49 @@ a.card:hover{border-color:var(--sel);background:#141c30}
 .grad .cta .btn.gold{background:#0B1020;color:#fff}
 .grad .head h2::after{content:"";display:block;width:56px;height:3px;border-radius:2px;margin-top:12px;background:var(--g-deep)}
 .grad .pill{border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+/* home search */
+.srch{border:1px solid var(--line);border-radius:var(--rp);background:var(--surface);padding:clamp(18px,3vw,28px);display:grid;gap:16px}
+.srch .eb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.grad .srch .eb{background:linear-gradient(90deg,#6A92FF,#F2B544);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
+.srow{display:flex;gap:10px;position:relative}
+.sbox{flex:1;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 14px;min-height:48px}
+.sbox:focus-within{border-color:#6A92FF}
+.sbox svg{width:18px;height:18px;color:var(--muted);flex:none}
+.sbox input{flex:1;background:none;border:0;outline:0;color:var(--fg);font:16px Geist,sans-serif;min-height:46px}
+.sbox kbd{font:12px "Geist Mono",monospace;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:4;background:var(--elev);border:1px solid var(--line);border-radius:8px;padding:6px;box-shadow:0 14px 30px rgb(0 0 0 / .45);display:none;max-height:340px;overflow:auto}
+.sugg.on{display:block}
+.sugg a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px;border-radius:6px}
+.sugg a:hover,.sugg a.cur{background:var(--hover)}
+.sugg .ty{font-size:12px;font-weight:600}
+.sugg .ty.post{color:var(--write)}.sugg .ty.project{color:var(--work)}.sugg .ty.game{color:var(--play)}
+.sugg b{font-weight:600;display:block}.sugg span.ds{font-size:13px;color:var(--muted)}
+.sugg .none{padding:12px;color:var(--muted);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg2);font:14px Geist,sans-serif;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chips button i{font-style:normal;font-size:12px;color:var(--muted)}
+.chips button[aria-pressed=true]{border-color:color-mix(in srgb,var(--gold) 50%,transparent);background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--gold)}
+@media(max-width:640px){.srow .btn{display:none}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chips button{flex:none}.sbox kbd{display:none}}
+/* footer */
+.ft{position:relative;background:var(--surface)}
+.ft::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--line)}
+.grad .ft::before{height:2px;background:var(--g-deep)}
+.ft-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)) minmax(0,1.2fr);gap:32px;padding:clamp(40px,5vw,64px) 0 36px}
+.ft h4{margin:0 0 14px;font-size:14px;font-weight:600;color:var(--fg)}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ft ul a{display:inline-flex;align-items:center;min-height:32px;font-size:14px;color:var(--fg2)}
+.ft ul a:hover{color:var(--fg)}
+.ft .brand img{height:40px;width:auto}
+.ft .brand p{font-size:14px;color:var(--fg2);margin:14px 0 18px;max-width:34ch}
+.soc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;border:1px solid var(--line);color:var(--fg2);background:var(--bg)}
+.soc a:hover{color:var(--fg);border-color:var(--sel)}
+.soc svg{width:18px;height:18px}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--muted)}
+.ft-bot a{color:var(--fg2)}.ft-bot a:hover{color:var(--fg)}
+.ft-lang{display:none;align-items:center;gap:8px;color:var(--fg2)}.ft-lang img{width:18px;height:18px;border-radius:50%}
+@media(max-width:1020px){.ft-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ft .brand,.ft .conn{grid-column:span 3}}
+@media(max-width:640px){.ft-grid{grid-template-columns:1fr 1fr}.ft .brand,.ft .conn{grid-column:span 2}.ft-lang{display:inline-flex}}
 /* switcher */
 .sw-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:6px;border-radius:12px;background:#1a2338;border:1px solid #3a4a6e;box-shadow:0 10px 30px rgb(0 0 0 / .45);max-width:calc(100vw - 24px)}
 .sw-bar button{font:600 14px Geist,sans-serif;color:var(--fg2);background:none;border:0;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
@@ -210,7 +253,7 @@ a.card:hover{border-color:var(--sel);background:#141c30}
 </style>
 </head>
 <body class="grad">
-<header class="top"><div class="wrap">
+<header class="top" id="top"><div class="wrap">
   <img src="img/logo.png" alt="Shanverse">
   <nav><a class="on" href="#">Home</a><a href="#">Blog</a><a href="#">Projects</a><a href="#">Games</a><a href="#">About</a></nav>
   <div class="acts">
@@ -220,9 +263,17 @@ a.card:hover{border-color:var(--sel);background:#141c30}
   </div>
 </div></header>
 <div id="app"></div>
-<footer class="wrap" style="border-top:1px solid var(--line);padding:28px max(4vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px">
-  <span>© 2026 Shanverse</span><span>Built with Next.js and Notion</span>
-</footer>
+<footer class="ft"><div class="wrap">
+  <div class="ft-grid">
+    <div class="brand"><img src="img/logo.png" alt="Shanverse"><p>A space to learn, build and share what I know about software development.</p><span class="pill">Open to full-time and freelance</span></div>
+    <div><h4>Explore</h4><ul><li><a href="#">Home</a></li><li><a href="#">Blog</a></li><li><a href="#">Projects</a></li><li><a href="#">Games</a></li><li><a href="#">About</a></li></ul></div>
+    <div><h4>Writing</h4><ul><li><a href="#">Productivity &amp; Tools</a></li><li><a href="#">Backend &amp; Database</a></li><li><a href="#">DevOps &amp; Cloud</a></li><li><a href="#">RSS feed</a></li></ul></div>
+    <div><h4>Play</h4><ul><li><a href="#">Bách Linh Kỳ</a></li><li><a href="#">Cờ Lau</a></li><li><a href="#">Go with Tianwu</a></li><li><a href="#">All 13 games</a></li></ul></div>
+    <div class="conn"><h4>Connect</h4><p class="fg2" style="font-size:14px">Have a role, a project or just a question? <a href="#contact" class="tag work">Send me a message →</a></p>
+      <div class="soc"><a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V2a5 5 0 0 0 5 5"/></svg></a><a href="#" aria-label="RSS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a></div></div>
+  </div>
+  <div class="ft-bot"><span>© 2026 Shanverse. All rights reserved.</span><span class="ft-lang"><img src="img/flag-en.svg" alt="">English</span><span>Built with Next.js and Notion</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
 <div class="sw-note" id="note"></div>
 <div class="sw-bar" role="toolbar" aria-label="Prototype variants">
   <button class="nav" id="prev" aria-label="Previous variant">←</button>
@@ -267,13 +318,19 @@ const cta=`<section id="contact"><div class="wrap"><div class="cta"><div><h2>Hav
 const gamesSection=`<section><div class="wrap"><div class="head"><div><span class="tag play">Games</span><h2 style="margin-top:6px">Things I built for fun</h2><p class="muted">13 browser games, each one a small engineering problem.</p></div><a class="more tag play" href="#">All games →</a></div>
 <div class="games3">${games.map(g=>`<a class="card" href="#"><img class="shot" src="${g.img}" alt=""><div class="b"><h3>${esc(g.n)}</h3><p>${esc(g.p)}</p></div></a>`).join("")}</div></div></section>`;
 
+const sicon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+const docs=[...posts.map(p=>({ty:"post",l:"Post",t:p.t,d:p.c,c:p.c})),...projects.map(p=>({ty:"project",l:"Project",t:p.n,d:p.one,c:"Projects"})),...games.map(g=>({ty:"game",l:"Game",t:g.n,d:g.p,c:"Games"}))];
+const scopes=[["All",docs.length],...["Productivity & Tools","Backend & Database","DevOps & Cloud","Projects","Games"].map(c=>[c,docs.filter(d=>d.c===c).length])];
+const search=(pad="")=>`<section style="padding:${pad||"clamp(28px,4vw,48px) 0 0"}"><div class="${pad?"":"wrap"}"><div class="srch" id="srch"><div><p class="eb">Find your next read</p><h3 style="margin-top:4px">Search posts, projects and games</h3></div>
+<form class="srow" id="sform"><label class="sbox">${sicon}<input id="sq" type="search" autocomplete="off" placeholder="Try “PostgreSQL”, “Next.js” or “Go”" aria-label="Search"><kbd>/</kbd></label><button class="btn gold" type="submit">Search</button><div class="sugg" id="sugg" role="listbox"></div></form>
+<div class="chips" id="chips">${scopes.map(([c,n],i)=>`<button type="button" aria-pressed="${i?"false":"true"}" data-c="${esc(c)}">${esc(c)}<i>${n}</i></button>`).join("")}</div></div></div></section>`;
 const A=()=>`<div class="wrap"><div class="A-hero">
   <div><span class="pill">Open to full-time and freelance</span>
     <h1 style="margin-top:20px">I build <span class="hl">fast, careful web interfaces</span>, and the backend behind them.</h1>
     <p class="lede">I'm Shan, a full-stack developer leaning frontend, based in Hà Nội. 3+ years with React, Next.js and TypeScript. I also write about what I learn and build browser games on the side.</p>
     <div class="ctas"><a class="btn gold" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div></div>
   <div>${code()}<div class="A-facts"><div><b>3+ yrs</b><span>building for the web</span></div><div><b>3</b><span>products in progress</span></div><div><b>13</b><span>browser games</span></div></div></div>
-</div></div>${ticker}
+</div></div>${ticker}${search()}
 <section id="work"><div class="wrap"><div class="head"><div><span class="tag work">Selected work</span><h2 style="margin-top:6px">What I'm building</h2></div><a class="more tag work" href="#">All projects →</a></div>
 ${projects.map(p=>`<div class="A-proj"><a class="vis" href="#">${projVis(p)}</a><div><span class="chip">${esc(p.s)}</span><h3 style="font-size:26px;margin-top:12px">${esc(p.n)}</h3><p class="fg2" style="margin-top:8px">${esc(p.one)}</p><ul>${p.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">${p.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div><a class="tag work" href="#">Read the case study →</a></div></div>`).join("")}
 </div></section>
@@ -290,7 +347,7 @@ const B=()=>`<div class="wrap"><div class="B-grid">
   <a class="b-tile b-post" href="#">${tc("write","Latest post · "+posts[3].c,posts[3].t,posts[3].d+" · "+posts[3].m+" read")}<div class="foot"><span>Writing</span><span class="tag write">Read →</span></div></a>
   <a class="b-tile b-proj" href="#">${tc("work","Featured · "+projects[0].s,projects[0].n,projects[0].stack.join(" · "))}<div class="foot"><span>${esc(projects[0].one.split(":")[0])}</span><span class="tag work">View →</span></div></a>
   <a class="b-game" href="#"><img src="${games[0].img}" alt=""><span class="cap">Play ${esc(games[0].n)} <span class="tag play">→</span></span></a>
-</div></div>${ticker}
+</div></div>${ticker}${search()}
 <section id="work"><div class="wrap"><div class="head"><div><span class="tag work">Work</span><h2 style="margin-top:6px">Projects</h2><p class="muted">What I've shipped, and what each one taught me.</p></div><a class="more tag work" href="#">All projects →</a></div>
 <div class="B-work">${projects.map((p,i)=>`<a class="card ${i?"":"big"}" href="#">${projVis(p)}<div class="b"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(p.n)}</h3><span class="chip">${esc(p.s)}</span></div><p>${esc(p.one)}</p><div style="display:flex;gap:6px;flex-wrap:wrap">${p.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div></div></a>`).join("")}</div></div></section>
 <section><div class="wrap"><div class="head"><div><span class="tag write">Writing</span><h2 style="margin-top:6px">From the blog</h2></div><a class="more tag write" href="#">All posts →</a></div>
@@ -304,7 +361,7 @@ const C=()=>`<div class="wrap C">
   <nav><a href="#work">Work<i style="background:var(--work)"></i></a><a href="#writing">Writing<i style="background:var(--write)"></i></a><a href="#play">Games<i style="background:var(--play)"></i></a></nav>
   ${code()}</aside>
 <main>
-<section><p class="intro">I turn product ideas into <em class="hl">fast, accessible interfaces</em> with React and Next.js, and build the API and database behind them when the team needs it.</p></section>
+<section><p class="intro">I turn product ideas into <em class="hl">fast, accessible interfaces</em> with React and Next.js, and build the API and database behind them when the team needs it.</p></section>${search("0 0 clamp(32px,4vw,48px)")}
 <section id="work" style="padding-top:8px"><div class="head"><div><span class="tag work">Work</span><h2 style="margin-top:6px">Projects</h2></div><a class="more tag work" href="#">All →</a></div>
 <div class="C-proj">${projects.map(p=>`<a class="card" href="#">${projVis(p)}<div class="b"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3 style="font-size:22px">${esc(p.n)}</h3><span class="chip">${esc(p.s)}</span></div><p class="fg2">${esc(p.one)}</p><div class="meta">${p.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div></div></a>`).join("")}</div></section>
 <section id="writing"><div class="head"><div><span class="tag write">Writing</span><h2 style="margin-top:6px">Recent posts</h2></div><a class="more tag write" href="#">All →</a></div>
@@ -314,16 +371,24 @@ const C=()=>`<div class="wrap C">
 <div class="games3">${games.map(g=>`<a class="card" href="#"><img class="shot" src="${g.img}" alt=""><div class="b"><h3 style="font-size:17px">${esc(g.n)}</h3></div></a>`).join("")}</div></section>
 </main></div>${cta}`;
 
+const wireSearch=()=>{const q=document.getElementById("sq");if(!q)return;const sg=document.getElementById("sugg");let scope="All";
+ const run=()=>{const v=q.value.trim().toLowerCase();const list=docs.filter(d=>(scope==="All"||d.c===scope)&&(!v||(d.t+" "+d.d).toLowerCase().includes(v)));
+  sg.innerHTML=list.length?list.slice(0,6).map(d=>`<a href="#" role="option"><span class="ty ${d.ty}">${d.l}</span><span><b>${esc(d.t)}</b><span class="ds">${esc(d.d)}</span></span></a>`).join(""):`<p class="none">Nothing matches “${esc(q.value)}”. Try another word.</p>`;sg.classList.add("on")};
+ q.addEventListener("input",run);q.addEventListener("focus",run);
+ document.getElementById("sform").addEventListener("submit",e=>{e.preventDefault();run()});
+ document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;scope=b.dataset.c;document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));run();q.focus()});
+ document.addEventListener("click",e=>{if(!e.target.closest("#srch"))sg.classList.remove("on")},{once:false});};
+addEventListener("keydown",e=>{const q=document.getElementById("sq");if(e.key==="/"&&q&&document.activeElement!==q){e.preventDefault();q.focus()}if(e.key==="Escape"){const sg=document.getElementById("sugg");if(sg)sg.classList.remove("on")}});
 const V={a:{r:A,note:"A · Case study: clear pitch, projects as alternating case-study rows, blog as a compact list. Draft copy."},
  b:{r:B,note:"B · Bento: everything important in the first screen as tiles of different sizes. Draft copy."},
  c:{r:C,note:"C · Sidebar: profile stays pinned on the left, work and writing scroll on the right. Draft copy."}};
 const order=["a","b","c"];const app=document.getElementById("app"),note=document.getElementById("note");
 const show=()=>{const v=V[location.hash.slice(1)]?location.hash.slice(1):"a";app.innerHTML=V[v].r();note.textContent=V[v].note;
-  document.querySelectorAll(".sw-bar [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));window.scrollTo(0,0);return v};
+  document.querySelectorAll(".sw-bar [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));window.scrollTo(0,0);wireSearch();return v};
 const go=d=>{const cur=V[location.hash.slice(1)]?location.hash.slice(1):"a";location.hash=order[(order.indexOf(cur)+d+3)%3]};
 document.querySelectorAll(".sw-bar [data-v]").forEach(b=>b.onclick=()=>location.hash=b.dataset.v);
 document.getElementById("prev").onclick=()=>go(-1);document.getElementById("next").onclick=()=>go(1);
-addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)});
+addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input"))return;if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)});
 addEventListener("hashchange",show);
 const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const th=document.getElementById("theme"),moon=th.innerHTML;let light=false;
