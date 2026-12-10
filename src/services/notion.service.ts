@@ -515,6 +515,7 @@ export class NotionService {
 			githubUrl: propertyUrl(firstProperty(properties, notionPropertyNames.githubUrl)),
 			liveUrl: propertyUrl(firstProperty(properties, notionPropertyNames.liveUrl)),
 			role: propertyText(firstProperty(properties, notionPropertyNames.role)) || null,
+			company: propertyText(firstProperty(properties, notionPropertyNames.company)) || null,
 			timeline: propertyText(firstProperty(properties, notionPropertyNames.timeline)) || null,
 			status: propertyText(firstProperty(properties, notionPropertyNames.status)) || null,
 			featured: propertyBoolean(firstProperty(properties, notionPropertyNames.featured)),

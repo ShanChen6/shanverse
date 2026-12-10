@@ -25,6 +25,7 @@ export const notionPropertyNames = {
 	githubUrl: ["GitHub", "Github", "githubUrl", "GitHub URL"],
 	liveUrl: ["Live URL", "Website", "liveUrl", "Demo URL"],
 	role: ["Role", "role"],
+	company: ["Company", "Công ty", "Client", "company"],
 	timeline: ["Timeline", "timeline"],
 	status: ["Status", "status"],
 	// Project database extras, all optional: Date = when the project was made, Order = manual position

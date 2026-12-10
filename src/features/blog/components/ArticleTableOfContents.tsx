@@ -13,12 +13,15 @@ type ArticleTableOfContentsProps = {
   items: TableOfContentsItem[];
   label: string;
   mobileLabel: string;
+  /** Shown under the ToC inside the same sticky column on desktop, e.g. a tag list. */
+  extra?: React.ReactNode;
 };
 
 export function ArticleTableOfContents({
   items,
   label,
   mobileLabel,
+  extra,
 }: ArticleTableOfContentsProps) {
   const [activeId, setActiveId] = React.useState<string | null>(null);
   const desktopNavRef = React.useRef<HTMLDivElement>(null);
@@ -179,21 +182,24 @@ export function ArticleTableOfContents({
         </nav>
       </details>
 
-      <aside className="sticky top-24 hidden min-w-0 self-start overflow-hidden rounded-card border border-border bg-surface/95 shadow-sm backdrop-blur lg:block">
-        <header className="flex items-center gap-2 border-b border-border px-4 py-3">
-          <ListTree aria-hidden="true" className="size-4 text-primary" />
-          <p className="text-sm font-semibold">{label}</p>
-        </header>
-        <nav aria-label={label}>
-          <AutoHideScrollArea
-            ref={desktopNavRef}
-            orientation="vertical"
-            hideDelay={1600}
-            viewportClassName="max-h-[calc(100vh-8rem)] px-4 py-3"
-          >
-            {list()}
-          </AutoHideScrollArea>
-        </nav>
+      <aside className="sticky top-24 hidden min-w-0 space-y-4 self-start lg:block">
+        <div className="overflow-hidden rounded-card border border-border bg-surface/95 shadow-sm backdrop-blur">
+          <header className="flex items-center gap-2 border-b border-border px-4 py-3">
+            <ListTree aria-hidden="true" className="size-4 text-primary" />
+            <p className="text-sm font-semibold">{label}</p>
+          </header>
+          <nav aria-label={label}>
+            <AutoHideScrollArea
+              ref={desktopNavRef}
+              orientation="vertical"
+              hideDelay={1600}
+              viewportClassName={`${extra ? "max-h-[calc(100vh-20rem)]" : "max-h-[calc(100vh-8rem)]"} px-4 py-3`}
+            >
+              {list()}
+            </AutoHideScrollArea>
+          </nav>
+        </div>
+        {extra}
       </aside>
     </>
   );

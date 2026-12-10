@@ -51,6 +51,7 @@ function project(overrides: Partial<Project> = {}): Project {
     githubUrl: null,
     liveUrl: null,
     role: null,
+    company: null,
     timeline: null,
     status: null,
     featured: false,
