@@ -28,7 +28,7 @@ def ctl(g): return '<span class="ctl" role="img" aria-label="'+", ".join(g["c"])
 def href(g): return 'game-ext.html' if g.get('ext') else 'game.html'
 def own(g): return f'<span class="own">{EXT}Own site</span>' if g.get('ext') else ''
 def gimg(g): return f'<img class="shot" src="img/{g["s"]}.webp" alt="" loading="lazy">'
-def gcard(g,feat=False): return f'<a class="card pc gc" href="{href(g)}" data-s="{g["s"]}" data-g="{" ".join(g["g"])}" data-feat="{1 if g.get("f") else 0}"><div class="pc-img">{gimg(g)}<span class="pill-c">{GN[g["g"][0]]}</span>{own(g)}</div><div class="b"><h3>{esc(g["n"])}</h3><p>{esc(g["d"])}</p><div class="gm">{ctl(g)}{f'<span class="play">Play on its site{EXT}</span>' if g.get("ext") else f'<span class="play">Play{AR}</span>'}</div></div></a>'
+def gcard(g,feat=False): return f'<a class="card pc gc" href="{href(g)}" data-s="{g["s"]}" data-g="{" ".join(g["g"])}" data-feat="{1 if g.get("f") else 0}"><div class="pc-img">{gimg(g)}<span class="pill-c">{GN[g["g"][0]]}</span>{own(g)}</div><div class="b"><h3>{esc(g["n"])}</h3><p>{esc(g["d"])}</p><div class="gm">{ctl(g)}{f'<span class="play">Play{EXT}</span>' if g.get("ext") else f'<span class="play">Play{AR}</span>'}</div></div></a>'
 FCSS='''
 .own{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgb(11 16 32 / .78);backdrop-filter:blur(6px);color:#F0A46B;border:1px solid rgb(240 164 107 / .35)}.own svg{width:13px;height:13px}
 [hidden]{display:none!important}
@@ -52,7 +52,7 @@ if __name__=="__main__":
     PLAY=L2('<polygon points="6 3 20 12 6 21 6 3"/>')
     def fl(g,big):
         extra=f'<p>{esc(g["d"])}</p>' if big else ''
-        btn=f'<span class="btn-play">{PLAY}Play now</span>' if big else (f'<span class="play">Play on its site{EXT}</span>' if g.get("ext") else f'<span class="play">Play{AR}</span>')
+        btn=f'<span class="btn-play">{PLAY}Play now</span>' if big else (f'<span class="play">Play{EXT}</span>' if g.get("ext") else f'<span class="play">Play{AR}</span>')
         return f'<a class="card gl" href="{href(g)}" data-s="{g["s"]}"><div class="pc-img">{gimg(g)}<span class="pill-c">{GN[g["g"][0]]}</span>{own(g)}</div><div class="b"><h3>{esc(g["n"])}</h3>{extra}<div class="gm"><div class="l"><span class="ai">{BOT}Play against Tianwu AI</span>{ctl(g)}</div>{btn}</div></div></a>'
     chips='<button type="button" aria-pressed="true" data-f="">All</button>'+''.join(f'<button type="button" aria-pressed="false" data-f="{k}">{esc(v)}</button>' for k,v in GROUPS)
     body=f'''<main class="wrap blog">

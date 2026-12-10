@@ -15,7 +15,7 @@ body=f'''<main class="wrap gpage">
 <section class="xhero"><div class="xt"><div class="xp"><span class="pill-c static">{GN[g["g"][0]]}</span><span class="own static">{EXT}Own site</span></div>
 <h1>{esc(g["n"])}</h1><p class="fg2">Turn-based match-3 in the age of the 12 Warlords. Swap tiles to line up three, build energy, then unleash skills. Knock out Tianwu's whole team before yours falls.</p>
 <div class="gmeta"><span class="ai">{BOT}Play against Tianwu AI</span>{ctl(g)}</div>
-<div class="xa"><a class="btn-play big" href="#" target="_blank" rel="noopener">Play on co-lau.vercel.app{EXT}</a><span class="muted xs">Opens in a new tab. Cờ Lau runs on its own site.</span></div></div>
+<div class="xa"><a class="btn-play big" href="#" target="_blank" rel="noopener">Play now{EXT}</a><span class="muted xs">Cờ Lau runs on its own website and opens in a new tab.</span></div></div>
 <div class="xi"><img src="img/co-lau.webp" alt="Cờ Lau board with element tiles"></div></section>
 <section class="sec"><div class="head"><div><span class="tag play">Inside the game</span><h2 style="margin-top:6px">What makes it different</h2><p class="sub">The parts that took the longest to get right.</p></div></div>
 <ul class="xhl">{"".join(f'<li><i>{i}</i><b>{esc(a)}</b><span>{esc(b)}</span></li>' for i,a,b in HL)}</ul></section>

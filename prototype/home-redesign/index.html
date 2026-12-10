@@ -93,7 +93,7 @@ a.card:hover{border-color:var(--sel);background:#141c30}
 .code pre{margin:0;padding:12px 16px;overflow-x:auto}
 .code .s{color:#B7D98B}.code .k{color:var(--write)}.code .b{color:var(--play)}
 .ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;font:13px "Geist Mono",monospace;color:var(--muted)}
-.ticker div{display:inline-block;padding:12px 0;animation:tk 40s linear infinite}
+.ticker div{display:inline-block;padding:12px 0;animation:tk 40s linear infinite}.ticker:hover div{animation-play-state:paused}
 .ticker span{margin-inline:18px}
 @keyframes tk{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}}
@@ -544,6 +544,16 @@ const bar=document.querySelector(".pnav,.sw-bar");if(bar){const b=document.creat
 b.onclick=()=>{const v=document.body.classList.toggle("rv-on");try{localStorage.setItem("proto-reveal",v?"on":"off")}catch(e){}lab();if(v){document.querySelectorAll(".rv").forEach(s=>{if(s.getBoundingClientRect().top>innerHeight){s.classList.remove("in");io.observe(s)}})}};bar.appendChild(b)}})();
 
 document.addEventListener("scroll",e=>{const t=e.target;if(!(t instanceof Element))return;t.classList.add("is-scrolling");clearTimeout(t._sbt);t._sbt=setTimeout(()=>t.classList.remove("is-scrolling"),1200)},true);
+</script>
+<script>/* prototype: route home links to the detail pages */
+document.addEventListener("click",e=>{const a=e.target.closest('a[href="#"]');if(!a||a.closest(".sw-bar,.lang,.srch,.qs")||a.getAttribute("aria-label"))return;
+const t=a.textContent.trim(),cl=a.classList;let u="";
+const game=x=>/Cờ Lau/.test(x)?"game-ext.html":"game.html";
+if(a.closest("footer")){u={Home:"index.html#a",Blog:"blog.html",Projects:"projects.html",Games:"games.html","All games":"games.html","RSS feed":""}[t];if(u===undefined)u=/Bách|Cờ|Go with/.test(t)?game(t):/&|Tools|Database|Cloud/.test(t)?"blog.html":""}
+else{const sec=a.closest("section")||document;const k=a.closest(".A-proj")?"work":(sec.querySelector(".tag.work,.tag.write,.tag.play")||{classList:[]}).classList;const kind=["work","write","play"].find(x=>(k.contains?k.contains(x):k===x));
+const more=cl.contains("more")||/^(View|See|All|Browse)/.test(t);
+if(kind==="work")u=more?"projects.html":"project.html";else if(kind==="write")u=more?"blog.html":"post.html";else if(kind==="play")u=more?"games.html":game(a.textContent)}
+if(u){e.preventDefault();e.stopImmediatePropagation();location.href=u}},true);
 </script>
 </body>
 </html>

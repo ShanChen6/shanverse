@@ -29,7 +29,7 @@ body=f'''<main class="wrap blog">
 <div class="empty" id="empty" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><h3 id="et">No articles found</h3><p id="ed">Try another keyword or clear the current filters.</p><div class="ea"><button type="button" class="btn" id="eclear">Clear search</button><a class="btn" href="blog.html">Browse all articles</a></div></div>
 <template id="all">{"".join(card(p).replace('<a class="card pc"',f'<a class="card pc" data-id="{p["id"]}"',1) for p in POSTS)}</template>
 <script type="application/json" id="pdata">{json.dumps([dict(id=p["id"],t=p["t"],d=p["d"],c=p["c"],tags=p["tags"]) for p in POSTS],ensure_ascii=False)}</script>
-<nav class="pager" id="pager" aria-label="Pagination"><a class="pg off" aria-disabled="true">{I["left"]}Prev</a><a class="pg on" aria-current="page">1</a><a class="pg" href="#">2</a><a class="pg" href="#">3</a><span class="muted">…</span><a class="pg" href="#">20</a><a class="pg" href="#">Next{I["right"]}</a></nav>
+<nav class="pager" id="pager" aria-label="Pagination"><a class="pg off" aria-disabled="true">{I["left"]}Prev</a><a class="pg on" aria-current="page">1</a><a class="pg" href="#">2</a><a class="pg" href="#">3</a><span class="pg-gap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span><a class="pg" href="#">20</a><a class="pg" href="#">Next{I["right"]}</a></nav>
 </section></main>'''
 css='''
 .alltags{justify-self:start;font-size:14px}
@@ -86,6 +86,8 @@ css='''
 .pager{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
 .pg{display:inline-flex;align-items:center;gap:6px;min-width:40px;height:40px;justify-content:center;padding:0 14px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:var(--fg2)}
 .pg svg{width:15px;height:15px}.pg:hover{color:var(--fg);border-color:var(--sel)}
+.pg:not(:has(svg)){width:40px;padding:0;font-variant-numeric:tabular-nums}
+.pg-gap{display:inline-flex;align-items:center;justify-content:center;width:32px;height:40px;color:var(--muted)}.pg-gap svg{width:16px;height:16px}
 .pg.on{border:0;color:#fff;background:linear-gradient(100deg,#2A4A9E,#8E5446 62%,#B9803F)}
 .pg.off{opacity:.45;pointer-events:none}
 @media(max-width:1020px){.feat{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.posts{grid-template-columns:1fr 1fr}}

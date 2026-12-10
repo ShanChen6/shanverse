@@ -88,7 +88,7 @@ a.card:hover{border-color:var(--sel);background:#141c30}
 .code pre{margin:0;padding:12px 16px;overflow-x:auto}
 .code .s{color:#B7D98B}.code .k{color:var(--write)}.code .b{color:var(--play)}
 .ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;font:13px "Geist Mono",monospace;color:var(--muted)}
-.ticker div{display:inline-block;padding:12px 0;animation:tk 40s linear infinite}
+.ticker div{display:inline-block;padding:12px 0;animation:tk 40s linear infinite}.ticker:hover div{animation-play-state:paused}
 .ticker span{margin-inline:18px}
 @keyframes tk{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}}
