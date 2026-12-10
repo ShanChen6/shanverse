@@ -262,7 +262,7 @@ body.orig-logo .lg .full{display:block}
 /* ticker with logos */
 .ticker span{display:inline-flex;align-items:center;gap:8px;margin-inline:20px;font-family:Geist,sans-serif;font-size:14px;color:var(--fg2)}
 .ticker i{font-size:20px;color:var(--fg2);font-style:normal}
-.ticker:hover i{color:var(--fg)}
+
 /* round back-to-top */
 .totop{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg2)}
 .totop:hover{color:var(--fg);border-color:transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--g-deep) border-box}
@@ -276,7 +276,9 @@ body.orig-logo .lg .full{display:block}
 .soc .sm.rss{-webkit-mask:none;mask:none;border-radius:50%;display:grid;place-items:center;color:var(--surface)}
 .soc .sm.rss svg{width:18px;height:18px}
 /* tech logos: one colour, brand colour on hover */
-.ticker span:not(:hover) i{color:var(--fg2) !important}
+/* full-colour logos; logos that are black by brand get the light ink so they show on navy */
+.ticker i.devicon-nextjs-plain,.ticker i.devicon-notion-plain{color:var(--fg) !important}
+.ticker i{font-size:22px}
 /* floating back-to-top */
 .totop{position:fixed;right:24px;bottom:24px;z-index:21;box-shadow:0 8px 24px rgb(0 0 0 / .4)}
 @media(max-width:640px){.totop{right:16px;bottom:84px}}
