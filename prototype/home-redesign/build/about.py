@@ -14,9 +14,10 @@ jr=[("Studying Management Information Systems","Thuongmai University","Learned h
 how=[("Understand the problem","Find out what the user is trying to do before picking a tool."),("Build in small, typed pieces","Clear components, TypeScript throughout, and a structure that's easy to change later."),("Check the details","Try it on a phone, with a keyboard and a screen reader, and keep pages fast."),("Ship, then improve","Release, collect feedback, note what I learned and fix it in the next version.")]
 GH='<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>'
 LI='<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>'
-EXP=[("Year – now","Side projects","Personal","Side project","Products I design and build end to end, from UI to API and deployment.",["Next.js","TypeScript","Notion API"],["Shanverse","Shanflow","Shanity"])]
-DEMO=[("Year – now","Frontend Developer","Company name","Full-time","One or two lines on what you owned: the product area, the team, the result.",["React","Next.js","TypeScript"],["Mirroto","Signal Trading Platform"]),
-("Year – Year","Freelance web developer","Freelance","Freelance","Short client projects grouped in one entry instead of one entry each.",["React","Tailwind CSS"],["Client project A","Client project B"])]+[("Year – Year",f"Sample role {k}","Company name","Full-time","Placeholder entry to preview how the timeline behaves with many roles.",["React","TypeScript"],[]) for k in range(1,4)]
+EXP=[("2025 – 2026","Junior Frontend Developer","C-Labs Technology JSC","Full-time","Draft: one or two lines on what you owned at C-Labs.",["React","Next.js","TypeScript"],["Mirroto","Signal Trading Platform"]),
+("2023 – 2024","Frontend Intern","Sapo Technology JSC","Internship","Draft: one or two lines on what you worked on at Sapo.",["React","TypeScript"],[]),
+("Ongoing","Side projects","Personal","Side project","Products I design and build end to end, from UI to API and deployment.",["Next.js","TypeScript","Notion API"],["Shanverse","Shanflow","Shanity"])]
+DEMO=[]
 def tli(yr,role,org,kind,desc,tech,projs,demo=False):
     pj=f'<div class="kp"><span>Key projects</span>{"".join(f"<a href=project.html>{esc(x)}{AR}</a>" for x in projs)}</div>' if projs else ""
     return f'<li{" data-demo" if demo else ""}><span class="yr">{esc(yr)}</span><div class="tb"><h3>{esc(role)}</h3><p class="org">{esc(org)}<span class="kd">{esc(kind)}</span></p><p>{esc(desc)}</p>{pj}<div class="tt">{"".join(f"<span>{esc(t)}</span>" for t in tech)}</div></div></li>'
@@ -32,8 +33,7 @@ body=f'''<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.
 <section class="sec">{head("Experience","Where I've worked","Newest first, by workplace. Each role links to the projects I built there.","work")}
 <ol class="tl" id="tl">{"".join(tli(*x,demo=True) for x in DEMO)}{"".join(tli(*x) for x in EXP)}</ol>
 <button type="button" class="tl-more" id="tlm" hidden></button>
-<div class="edu"><span class="tag work">Education</span><div><b>Management Information Systems</b><span>Thuongmai University</span><em>Year – Year</em></div></div>
-<div class="fv demo-t"><span>Prototype:</span><button type="button" id="many" aria-pressed="false">Xem khi có nhiều kinh nghiệm</button></div></section>
+<div class="edu"><span class="tag work">Education</span><ul><li><b>Management Information Systems</b><span>Thuongmai University</span><em>2020 – 2022</em></li><li><b>Business Administration</b><span>Thuongmai University</span><em>2016 – 2020</em></li></ul></div></section>
 <section class="sec">{head("Toolkit","What I work with","The stack behind Shanverse and my other projects.","work")}
 <div class="skg">{"".join(f'<div class="skc"><h3>{esc(g)}</h3><div class="sks">{"".join(chip(s) for s in ss)}</div></div>' for g,ss in groups)}</div></section>
 <section class="sec">{head("How I build","How I work","Four steps I follow on most projects.","work")}
@@ -63,7 +63,7 @@ css=G_blog["css"]+'''
 .tl p{font-size:14.5px;color:var(--fg2);line-height:1.6;margin-top:8px}.tl .kp{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:14px}.tl .kp span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.tl .kp a{display:inline-flex;align-items:center;gap:4px;color:#D9AF62;font-weight:600}.tl .kp svg{width:14px;height:14px}
 .tl .tt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tl .tt span{font-size:12.5px;padding:3px 9px;border-radius:6px;background:var(--elev);border:1px solid var(--line);color:var(--fg2)}
 .tl li.cut{display:none}.tl-more{margin:0 0 0 148px;font:inherit;font-size:14px;font-weight:600;color:#D9AF62;background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer}
-.edu{display:flex;gap:20px;align-items:center;margin-top:28px;padding:16px 20px;border:1px dashed var(--line);border-radius:10px}.edu div{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.edu span:not(.tag){color:var(--fg2)}.edu em{font-style:normal;font:13px "Geist Mono",monospace;color:var(--muted)}
+.edu{display:flex;gap:20px;align-items:center;margin-top:28px;padding:16px 20px;border:1px dashed var(--line);border-radius:10px}.edu{align-items:flex-start}.edu ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.edu li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.edu span:not(.tag){color:var(--fg2)}.edu em{font-style:normal;font:13px "Geist Mono",monospace;color:var(--muted)}
 .fv{display:flex;gap:6px;align-items:center;margin-top:18px;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;font-size:13px;color:var(--muted);width:max-content}.fv button{font:inherit;font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg2);cursor:pointer}.fv button[aria-pressed=true]{border:0;color:#fff;background:linear-gradient(100deg,#2A4A9E,#8E5446 62%,#B9803F)}
 .ph-note{margin-top:18px;font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:6px 10px;width:max-content;max-width:100%}
 .skg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.skc{padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.skc h3{font-size:15px;margin-bottom:12px}
@@ -76,7 +76,7 @@ css=G_blog["css"]+'''
 @media(max-width:1020px){.ahero{grid-template-columns:1fr 280px;gap:32px}.facts{grid-template-columns:1fr}.skg,.how{grid-template-columns:1fr 1fr}.sty{grid-template-columns:1fr}}
 @media(max-width:700px){.ahero{grid-template-columns:1fr}.por{order:-1;max-width:260px}.skg,.how{grid-template-columns:1fr}.tl::before{left:5px}.tl li{grid-template-columns:1fr;gap:6px;padding-left:28px}.tl li::before{left:0}.tl .yr{text-align:left}.tl-more{margin-left:28px}}
 '''
-js='''{const tl=document.getElementById("tl"),mb=document.getElementById("tlm"),mn=document.getElementById("many");let many=false,open=false;const SHOW=4;
+js='''{const tl=document.getElementById("tl"),mb=document.getElementById("tlm"),mn=document.getElementById("many")||document.createElement("i");let many=false,open=false;const SHOW=4;
 function r(){const li=[...tl.children].filter(l=>many||!l.hasAttribute("data-demo"));[...tl.children].forEach(l=>{l.hidden=!li.includes(l);l.classList.remove("cut")});if(!open)li.slice(SHOW).forEach(l=>l.classList.add("cut"));mb.hidden=li.length<=SHOW;mb.textContent=open?"Show less":"Show all experience";mn.setAttribute("aria-pressed",many)}
 mb.onclick=()=>{open=!open;r()};mn.onclick=()=>{many=!many;open=false;r()};r()}
 {const el=document.getElementById("lt");const f=()=>{el.textContent=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Ho_Chi_Minh"}).format(new Date())};f();setInterval(f,30000)}'''
