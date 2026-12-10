@@ -63,7 +63,12 @@ def page(title,active,body,extra_css="",extra_js="",search_meta=""):
 .pnav a{{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:8px;font:600 14px Geist,sans-serif;color:var(--fg2)}}
 .pnav a.on{{background:var(--g-deep);color:#fff}}
 .hsb{{min-height:40px;padding:0 14px;border:0;border-inline-start:1px solid #3a4a6e;background:none;color:var(--fg2);font:600 14px Geist,sans-serif;cursor:pointer}}
-</style></head>
+</style><style>@view-transition{{navigation:auto}}.top{{view-transition-name:site-header}}.pnav{{view-transition-name:proto-bar}}.totop{{view-transition-name:to-top}}
+::view-transition-old(root),::view-transition-new(root){{animation-duration:.2s}}::view-transition-group(site-header){{animation:none}}
+@media(prefers-reduced-motion:reduce){{@view-transition{{navigation:none}}}}</style>
+<script>/* prefetch internal pages on hover/focus so navigation feels instant */
+(()=>{{const seen=new Set();const pf=e=>{{const a=e.target.closest&&e.target.closest("a[href$='.html'],a[href*='.html?'],a[href*='.html#']");if(!a||a.target==="_blank")return;const u=a.href.split("#")[0];if(seen.has(u))return;seen.add(u);const l=document.createElement("link");l.rel="prefetch";l.href=u;document.head.appendChild(l)}};addEventListener("pointerover",pf,{{passive:true}});addEventListener("focusin",pf)}})();</script>
+</head>
 <body class="grad">
 {nav(active)}
 {body}

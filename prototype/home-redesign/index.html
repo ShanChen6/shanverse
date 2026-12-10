@@ -355,6 +355,11 @@ a.card:hover .shot,a.card:hover .tc,a.b-tile:hover .tc{transform:scale(1.03)}
 .sugg,.tbw,.cb pre,.chips,.cats,.tagrow,.toc nav{--sb:transparent;scrollbar-width:thin;scrollbar-color:var(--sb) transparent;transition:--sb .6s ease}
 .sugg.is-scrolling,.tbw.is-scrolling,.cb pre.is-scrolling,.chips.is-scrolling,.cats.is-scrolling,.tagrow.is-scrolling,.toc nav.is-scrolling{--sb:#3A4A6E;transition-duration:.15s}
 </style>
+<style>@view-transition{navigation:auto}.top{view-transition-name:site-header}.pnav{view-transition-name:proto-bar}.totop{view-transition-name:to-top}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}::view-transition-group(site-header){animation:none}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>/* prefetch internal pages on hover/focus so navigation feels instant */
+(()=>{const seen=new Set();const pf=e=>{const a=e.target.closest&&e.target.closest("a[href$='.html'],a[href*='.html?'],a[href*='.html#']");if(!a||a.target==="_blank")return;const u=a.href.split("#")[0];if(seen.has(u))return;seen.add(u);const l=document.createElement("link");l.rel="prefetch";l.href=u;document.head.appendChild(l)};addEventListener("pointerover",pf,{passive:true});addEventListener("focusin",pf)})();</script>
 </head>
 <body class="grad">
 <header class="top" id="top"><div class="wrap">
