@@ -78,6 +78,7 @@ document.addEventListener("click",e=>{{const t=e.target.closest("[data-tag]");if
 document.addEventListener("keydown",e=>{{const t=e.target.closest&&e.target.closest("[data-tag]");if(t&&e.key==="Enter"){{e.preventDefault();location.href="tag.html?t="+encodeURIComponent(t.dataset.tag)}}}});
 document.addEventListener("click",e=>{{const m=e.target.closest(".more-t");document.querySelectorAll(".more-t.open").forEach(x=>{{if(x!==m)x.classList.remove("open")}});if(!m||e.target.closest("[data-tag]"))return;e.preventDefault();e.stopPropagation();m.classList.toggle("open")}},true);
 {extra_js}
+document.addEventListener("scroll",e=>{{const t=e.target;if(!(t instanceof Element))return;t.classList.add("is-scrolling");clearTimeout(t._sbt);t._sbt=setTimeout(()=>t.classList.remove("is-scrolling"),800)}},true);
 (()=>{{const t=document.getElementById("theme");if(t)t.addEventListener("click",()=>t.classList.toggle("spin"));
 let on=true;try{{on=localStorage.getItem("proto-reveal")!=="off"}}catch(e){{}}
 const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add("in");io.unobserve(e.target)}}}}),{{rootMargin:"0px 0px -8% 0px"}});

@@ -335,7 +335,6 @@ a:hover>.ar,a:hover .ar{transform:translateX(3px)}
 
 /* keep search suggestions above later sections (reveal creates stacking contexts) */
 section:has(.srch),.qs{position:relative;z-index:6!important}
-.sugg{scrollbar-width:thin;scrollbar-color:var(--sel) transparent}
 /* motion: small, purposeful, off for reduced motion */
 :root{interpolate-size:allow-keywords}
 .card .shot,.card .tc,.b-tile .tc{transition:transform .25s ease}
@@ -345,6 +344,10 @@ a.card:hover .shot,a.card:hover .tc,a.b-tile:hover .tc{transform:scale(1.03)}
 .rv-on .rv.in{opacity:1;transform:none}
 .mvb{min-height:40px;padding:0 14px;border:0;border-inline-start:1px solid #3a4a6e;background:none;color:var(--fg2);font:600 14px Geist,sans-serif;cursor:pointer;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv-on .rv{opacity:1;transform:none}}
+
+/* inner scrollbars: thin, hidden until the area scrolls, fade out ~0.8s after it stops */
+.sugg,.tbw,.cb pre,.chips,.cats,.tagrow,.toc nav{scrollbar-width:thin;scrollbar-color:transparent transparent}
+.sugg.is-scrolling,.tbw.is-scrolling,.cb pre.is-scrolling,.chips.is-scrolling,.cats.is-scrolling,.tagrow.is-scrolling,.toc nav.is-scrolling{scrollbar-color:#3A4A6E transparent}
 
 
 details::details-content{block-size:0;overflow:hidden;transition:block-size .25s ease,content-visibility .25s allow-discrete}
@@ -548,6 +551,7 @@ const onScroll=()=>{const r=art.getBoundingClientRect(),h=r.height-innerHeight*.
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 if(matchMedia("(max-width:1080px)").matches)document.getElementById("tocd").removeAttribute("open");
 (document.getElementById("copy")||{}).onclick=async()=>{const s=document.getElementById("copied");try{await navigator.clipboard.writeText(location.href);s.textContent="Link copied"}catch(e){s.textContent="Copy not allowed here"}setTimeout(()=>s.textContent="",2000)};
+document.addEventListener("scroll",e=>{const t=e.target;if(!(t instanceof Element))return;t.classList.add("is-scrolling");clearTimeout(t._sbt);t._sbt=setTimeout(()=>t.classList.remove("is-scrolling"),800)},true);
 (()=>{const t=document.getElementById("theme");if(t)t.addEventListener("click",()=>t.classList.toggle("spin"));
 let on=true;try{on=localStorage.getItem("proto-reveal")!=="off"}catch(e){}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
