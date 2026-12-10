@@ -5,26 +5,25 @@ p=P_["agent-web"]
 code=lambda t:f'<code>{esc(t)}</code>'
 link=lambda t:f'<a class="al" href="#">{esc(t)}</a>'
 article=f'''
-<p class="intro-h">💡 Giới thiệu</p>
 <p>Nếu bạn sử dụng giao diện web hoặc ứng dụng desktop của {link("Claude.ai")} để lập trình, lên kế hoạch hoặc phân tích hệ thống, bạn hoàn toàn có thể áp dụng bộ tư duy và quy trình làm việc kỹ thuật cao từ bộ <b>Matt Pocock Skills</b>.</p>
 <p>Bài viết này sẽ hướng dẫn bạn cách lấy các file cấu hình kỹ năng từ GitHub và tích hợp trực tiếp vào {link("Claude.ai")}.</p>
-<h2 id="s1">📥 PHẦN 1: Lấy dữ liệu Skill từ GitHub</h2>
+<h2 id="s1">Bước 1: Lấy dữ liệu skill từ GitHub</h2>
 <ol><li>Truy cập vào kho mã nguồn chính thức: {code("github.com/mattpocock/skills")}.</li>
 <li>Chọn thư mục skill bạn muốn áp dụng (Ví dụ: {code("skills/engineering/tdd")} hoặc {code("skills/productivity/grill-me")}).</li>
 <li>Mở file {code("SKILL.md")} (hoặc các file {code(".md")} hướng dẫn) và <b>sao chép toàn bộ nội dung text</b> hoặc <b>tải file</b> {code(".md")} <b>về máy</b>.</li></ol>
-<h2 id="s2">⚙️ PHẦN 2: Tích hợp vào Claude.ai</h2>
+<h2 id="s2">Bước 2: Tích hợp vào Claude.ai</h2>
 <h3 id="s2a">Cách 1: Sử dụng tính năng Skills / Capabilities (Toàn tài khoản)</h3>
 <ol><li>Đăng nhập tài khoản tại {link("Claude.ai")}.</li><li>Nhấp vào biểu tượng Tài khoản (góc dưới bên trái) &gt; Chọn <b>Settings</b> (Cài đặt).</li><li>Tìm đến mục <b>Capabilities</b> (Tính năng) hoặc <b>Skills</b> (Kỹ năng).</li><li>Nhấn <b>Add Skill</b> hoặc <b>Upload Skill</b>:<ul><li>Tải file {code(".md")} / {code(".zip")} chứa nội dung skill lên.</li><li>Đặt tên và kích hoạt trạng thái <b>On</b> cho skill đó.</li></ul></li></ol>
 <h3 id="s2b">Cách 2: Sử dụng Project Knowledge (Theo từng dự án riêng biệt)</h3>
 <p>Nếu bạn muốn áp dụng bộ skill này cho một dự án cụ thể mà không ảnh hưởng đến các đoạn chat chung khác:</p>
 <ol><li>Mở {link("Claude.ai")} &gt; Chuyển sang mục <b>Projects</b> ở thanh điều hướng.</li><li>Tạo một <b>New Project</b> mới (hoặc chọn project có sẵn của bạn).</li><li>Ở bảng điều khiển bên phải, tìm phần <b>Project Knowledge</b> &gt; Nhấn <b>Add Content</b>.</li><li>Chọn <b>Upload File</b> (tải file {code("SKILL.md")} lên) hoặc dán trực tiếp đoạn văn bản quy trình của Matt Pocock vào.</li></ol>
-<h2 id="s3">🎯 PHẦN 3: Cách tương tác hiệu quả sau khi cài đặt</h2>
+<h2 id="s3">Bước 3: Cách tương tác hiệu quả sau khi cài đặt</h2>
 <p>Khi bắt đầu một đoạn chat mới trong Project hoặc khi đã bật Skill:</p>
 <ul><li><b>Ví dụ 1 (Phản biện thiết kế):</b><blockquote>"Áp dụng quy trình {code("/grill-me")}, hãy đặt câu hỏi để làm rõ yêu cầu cho tính năng xác thực người dùng mới này trước khi đưa ra giải pháp."</blockquote></li>
 <li><b>Ví dụ 2 (Viết code chuẩn TDD):</b><blockquote>"Hãy tuân theo quy tắc {code("/tdd")} để viết các test case bằng Jest cho hàm tính giá cước mua hàng trước."</blockquote></li></ul>
-<h2 id="s4">📌 Kết luận</h2>
+<h2 id="s4">Kết luận</h2>
 <p>Nhờ vào tính linh hoạt của Claude Projects và Skills, bạn có thể biến {link("Claude.ai")} thành một người trợ lý kỹ thuật luôn tuân thủ đúng các nguyên tắc lập trình sạch và quy trình làm việc chuẩn hóa.</p>'''
-toc=[("s1","📥 PHẦN 1: Lấy dữ liệu Skill từ GitHub",0),("s2","⚙️ PHẦN 2: Tích hợp vào Claude.ai",0),("s2a","Cách 1: Sử dụng tính năng Skills / Capabilities",1),("s2b","Cách 2: Sử dụng Project Knowledge",1),("s3","🎯 PHẦN 3: Cách tương tác hiệu quả sau khi cài đặt",0),("s4","📌 Kết luận",0)]
+toc=[("s1","Bước 1: Lấy dữ liệu skill từ GitHub",0),("s2","Bước 2: Tích hợp vào Claude.ai",0),("s2a","Cách 1: Sử dụng tính năng Skills / Capabilities",1),("s2b","Cách 2: Sử dụng Project Knowledge",1),("s3","Bước 3: Cách tương tác hiệu quả sau khi cài đặt",0),("s4","Kết luận",0)]
 tochtml="".join(f'<a href="#{i}" data-id="{i}" class="{"sub" if l else ""}">{esc(t)}</a>' for i,t,l in toc)
 mask=lambda n,l:f'<a class="sb" href="#" aria-label="Share on {l}"><span class="sm" style="--m:url(img/social/{n}.png)"></span></a>'
 rel=[P_["agent-cli"],P_["ai-agent"],P_["postgres"]]
