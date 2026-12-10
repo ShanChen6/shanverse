@@ -280,9 +280,29 @@ body.orig-logo .lg .full{display:block}
 /* floating back-to-top */
 .totop{position:fixed;right:24px;bottom:24px;z-index:21;box-shadow:0 8px 24px rgb(0 0 0 / .4)}
 @media(max-width:640px){.totop{right:16px;bottom:84px}}
+/* location line */
+.loc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:22px;font-size:14px;color:var(--muted)}
+.loc span{display:inline-flex;align-items:center;gap:6px}
+.loc svg{width:15px;height:15px}
+.loc b{font-weight:500;color:var(--fg2);font-variant-numeric:tabular-nums}
+/* stats option: inline proof row */
+.proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.proof a{display:inline-flex;align-items:baseline;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--surface) 80%,transparent);font-size:14px;color:var(--fg2)}
+.proof a:hover{border-color:var(--sel);color:var(--fg)}
+.proof b{font-size:20px;font-weight:650;background:var(--g-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* stats option: now card */
+.now{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:6px 16px}
+.now h4{margin:10px 0 4px;font-size:13px;font-weight:600;color:var(--muted)}
+.now a{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.now a:first-of-type{border-top:0}
+.now .l{font-size:13px;font-weight:600}
+.now .v{color:var(--fg2)}.now .n{font:600 13px "Geist Mono",monospace;color:var(--fg)}
+.now a:hover .v{color:var(--fg)}
+.code .c{color:#6b7891}
 /* switcher */
 .sw-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:6px;border-radius:12px;background:#1a2338;border:1px solid #3a4a6e;box-shadow:0 10px 30px rgb(0 0 0 / .45);max-width:calc(100vw - 24px)}
 .sw-bar button{font:600 14px Geist,sans-serif;color:var(--fg2);background:none;border:0;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.sw-bar #st{border-inline-start:1px solid #3a4a6e;border-radius:0 8px 8px 0}
 .sw-bar #lt{border-inline-start:1px solid #3a4a6e;border-radius:0 8px 8px 0}
 .sw-bar #gt{border-inline-start:1px solid #3a4a6e;border-radius:0 8px 8px 0}
 .sw-bar button.on{background:var(--work);color:#1a1405}
@@ -290,7 +310,8 @@ body.orig-logo .lg .full{display:block}
 .sw-bar .nav{font-size:18px;padding:0 12px}
 .sw-note{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:20;font-size:13px;color:var(--fg2);background:#1a2338;border:1px solid #3a4a6e;border-radius:8px;padding:8px 12px;max-width:min(560px,calc(100vw - 24px));text-align:center}
 @media(max-width:520px){.sw-bar .lbl{display:none}}
-@media(max-width:640px){.sw-bar #gt,.sw-bar #lt{font-size:12px;padding:0 8px}}
+@media(max-width:640px){.sw-bar #gt,.sw-bar #st{border-inline-start:1px solid #3a4a6e;border-radius:0 8px 8px 0}
+.sw-bar #lt{font-size:12px;padding:0 8px}}
 </style>
 </head>
 <body class="grad">
@@ -325,14 +346,15 @@ body.orig-logo .lg .full{display:block}
   <button class="nav" id="next" aria-label="Next variant">→</button>
   <button id="gt" aria-pressed="true">Gradient: on</button>
   <button id="lt" class="opt" aria-pressed="true">Logo: split</button>
+  <button id="st" class="opt">Stats: inline</button>
 </div>
 <script>
 {
 const posts=[
- {t:"How to add Matt Pocock's Agent Skills to Claude.ai (Web & Desktop)",vi:"Cách thêm Agent Skills của Matt Pocock vào Claude.ai (Web & Desktop App)",c:"Productivity & Tools",d:"12 Oct 2026",m:""},
- {t:"Setting up Matt Pocock's Agent Skills in Claude Code CLI (Linux & Windows)",vi:"Hướng dẫn tích hợp bộ Agent Skills của Matt Pocock vào Claude Code CLI",c:"Productivity & Tools",d:"12 Oct 2026",m:""},
- {t:"Installing PostgreSQL on Ubuntu, A to Z",vi:"Hướng dẫn cài đặt PostgreSQL trên Ubuntu",c:"Backend & Database",d:"26 Sep 2026",m:""},
- {t:"Multi-region active-active: failing over a bank in seconds",vi:"High Availability và Multi-Region Active-Active",c:"DevOps & Cloud",d:"03 Sep 2026",m:"11 min"}];
+ {t:"Cách thêm Agent Skills của Matt Pocock vào Claude.ai (Web & Desktop App)",vi:"Cách thêm Agent Skills của Matt Pocock vào Claude.ai (Web & Desktop App)",c:"Productivity & Tools",d:"12 Oct 2026",m:""},
+ {t:"Hướng dẫn tích hợp bộ Agent Skills của Matt Pocock vào Claude Code CLI (Linux & Windows)",vi:"Hướng dẫn tích hợp bộ Agent Skills của Matt Pocock vào Claude Code CLI (Linux & Windows)",c:"Productivity & Tools",d:"12 Oct 2026",m:""},
+ {t:"Hướng dẫn cài đặt PostgreSQL trên Ubuntu",vi:"Hướng dẫn cài đặt PostgreSQL trên Ubuntu",c:"Backend & Database",d:"26 Sep 2026",m:""},
+ {t:"High Availability và Multi-Region Active-Active: Failover Banking trong vài giây",vi:"High Availability và Multi-Region Active-Active: Failover Banking trong vài giây",c:"DevOps & Cloud",d:"03 Sep 2026",m:"11 min"}];
 const projects=[
  {n:"Shanflow",s:"In progress",one:"A personal task manager: capture everything into an inbox, sort it into projects, track priority and deadlines.",
   did:["Inbox-first capture flow","Projects with priorities and deadlines","Progress tracking per project"],stack:["Next.js","React","TypeScript"]},
@@ -347,12 +369,16 @@ const games=[
 const stack2=["HTML","CSS","JavaScript","TypeScript","React","Next.js","Tailwind CSS","Node.js","NestJS","Git","PostgreSQL","Notion API"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const code=(cls="")=>`<div class="code ${cls}"><div class="bar"><span>developer.ts</span></div><pre><span class="k">const</span> developer = {
+const code=(cls="",extra=false)=>`<div class="code ${cls}"><div class="bar"><span>developer.ts</span></div><pre><span class="k">const</span> developer = {
   name: <span class="s">"ShanDev"</span>,
   role: <span class="s">"Full-stack, frontend-leaning"</span>,
   location: <span class="s">"Hà Nội"</span>,
   stack: [<span class="s">"React"</span>, <span class="s">"Next.js"</span>, <span class="s">"TypeScript"</span>],
-  available: <span class="b">true</span>,
+  available: <span class="b">true</span>,${extra?`
+  <span class="c">// track record</span>
+  experience: <span class="s">"3+ years"</span>,
+  products: [<span class="s">"Shanflow"</span>, <span class="s">"Shanity"</span>, <span class="s">"Shanverse"</span>],
+  browserGames: <span class="b">13</span>,`:""}
 };</pre></div>`;
 const glyph={write:'<path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/>',work:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><circle cx="5.5" cy="6.5" r=".6"/><circle cx="8" cy="6.5" r=".6"/>',play:'<circle cx="6" cy="6" r="2.4" fill="currentColor"/><circle cx="12" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/><circle cx="6" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="18" cy="12" r="2.4"/><circle cx="6" cy="18" r="2.4" fill="currentColor"/><circle cx="12" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4" fill="currentColor"/>'};
 const tc=(kind,k,t,s)=>`<div class="tc ${kind}"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyph[kind]}</svg><img class="ic" src="img/icon.png" alt=""><span class="k">${esc(k)}</span><span class="t">${esc(t)}</span><span class="s">${esc(s)}</span></div>`;
@@ -376,9 +402,9 @@ const fbDemo=`<section class="fbdemo"><div class="wrap"><div class="head"><div><
 const A=()=>`<div class="wrap"><div class="A-hero">
   <div><span class="pill">Open to full-time and freelance</span>
     <h1 style="margin-top:20px">I build <span class="hl">fast, careful web interfaces</span>, and the backend behind them.</h1>
-    <p class="lede">I'm Shan, a full-stack developer leaning frontend, based in Hà Nội. 3+ years with React, Next.js and TypeScript. I also write about what I learn and build browser games on the side.</p>
-    <div class="ctas"><a class="btn gold" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div></div>
-  <div>${code()}<div class="A-facts"><div><b>3+ yrs</b><span>building for the web</span></div><div><b>3</b><span>products in progress</span></div><div><b>13</b><span>browser games</span></div></div></div>
+    <p class="lede">I'm ShanDev, a full-stack developer leaning frontend, based in Hà Nội. 3+ years with React, Next.js and TypeScript. I also write about what I learn and build browser games on the side.</p>
+    <div class="ctas"><a class="btn gold" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div>${statsMode==="inline"?`<div class="proof"><a href="#"><b>3+ yrs</b>building for the web</a><a href="#work"><b>3</b>products</a><a href="#"><b>13</b>browser games</a></div>`:""}<div class="loc"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Based in Hà Nội</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b class="lt">--:--</b> local time (GMT+7)</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>Open to remote</span></div></div>
+  <div>${statsMode==="code"?code("",true):code()}${statsMode==="boxes"?`<div class="A-facts"><div><b>3+ yrs</b><span>building for the web</span></div><div><b>3</b><span>products in progress</span></div><div><b>13</b><span>browser games</span></div></div>`:""}${statsMode==="now"?`<div class="now"><h4>Right now</h4><a href="#work"><span class="l tag work">Building</span><span class="v">Shanflow, a personal task manager</span><span class="n">3 products</span></a><a href="#"><span class="l tag write">Writing</span><span class="v">Guides on Claude Code and Agent Skills</span><span class="n">Oct 2026</span></a><a href="#"><span class="l tag play">Playing</span><span class="v">Go with Tianwu, my KataGo opponent</span><span class="n">13 games</span></a></div>`:""}</div>
 </div></div>${ticker}${search()}
 <section id="work"><div class="wrap"><div class="head"><div><span class="tag work">Selected work</span><h2 style="margin-top:6px">What I'm building</h2></div><a class="more tag work" href="#">All projects →</a></div>
 ${projects.map(p=>`<div class="A-proj"><a class="vis" href="#">${projVis(p)}</a><div><span class="chip">${esc(p.s)}</span><h3 style="font-size:26px;margin-top:12px">${esc(p.n)}</h3><p class="fg2" style="margin-top:8px">${esc(p.one)}</p><ul>${p.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">${p.stack.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div><a class="tag work" href="#">Read the case study →</a></div></div>`).join("")}
@@ -437,12 +463,14 @@ let starRAF=0;const sky=()=>{cancelAnimationFrame(starRAF);const c=document.crea
    if(sh){sh.v+=1;const L=90,px=sh.x-sh.v*9,py=sh.y+sh.v*4.5;const g=x.createLinearGradient(px,py,px+L,py-L/2);g.addColorStop(0,"rgba(242,200,121,.95)");g.addColorStop(1,"rgba(220,230,255,0)");x.globalAlpha=Math.max(0,1-sh.v/60);x.strokeStyle=g;x.lineWidth=1.6;x.beginPath();x.moveTo(px,py);x.lineTo(px+L,py-L/2);x.stroke();if(sh.v>60){sh=null;t0=now;next=4500+Math.random()*4500}}}
   x.globalAlpha=1;if(!still)starRAF=requestAnimationFrame(draw)};
  size();new ResizeObserver(size).observe(c);starRAF=requestAnimationFrame(draw)};
+let statsMode="inline";const SM=["inline","code","now","boxes"],SML={inline:"Stats: inline",code:"Stats: in code",now:"Stats: now card",boxes:"Stats: boxes (old)"};
+const tick=()=>{const d=new Date(),t=d.toLocaleTimeString("en-US",{timeZone:"Asia/Ho_Chi_Minh",hour:"numeric",minute:"2-digit"});document.querySelectorAll(".lt").forEach(e=>e.textContent=t)};setInterval(tick,30000);
 const V={a:{r:A,note:"A · Case study: clear pitch, projects as alternating case-study rows, blog as a compact list. Draft copy."},
  b:{r:B,note:"B · Bento: everything important in the first screen as tiles of different sizes. Draft copy."},
  c:{r:C,note:"C · Sidebar: profile stays pinned on the left, work and writing scroll on the right. Draft copy."}};
 const order=["a","b","c"];const app=document.getElementById("app"),note=document.getElementById("note");
 const show=()=>{const v=V[location.hash.slice(1)]?location.hash.slice(1):"a";app.innerHTML=V[v].r();note.textContent=V[v].note;
-  document.querySelectorAll(".sw-bar [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));window.scrollTo(0,0);wireSearch();sky();return v};
+  document.querySelectorAll(".sw-bar [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));window.scrollTo(0,0);wireSearch();sky();tick();return v};
 const go=d=>{const cur=V[location.hash.slice(1)]?location.hash.slice(1):"a";location.hash=order[(order.indexOf(cur)+d+3)%3]};
 document.querySelectorAll(".sw-bar [data-v]").forEach(b=>b.onclick=()=>location.hash=b.dataset.v);
 document.getElementById("prev").onclick=()=>go(-1);document.getElementById("next").onclick=()=>go(1);
@@ -457,6 +485,7 @@ document.addEventListener("click",e=>{if(!lang.contains(e.target)){lang.classLis
 addEventListener("keydown",e=>{if(e.key==="Escape"){lang.classList.remove("open");lb.setAttribute("aria-expanded",false)}});
 
 const lt=document.getElementById("lt");lt.onclick=()=>{const o=document.body.classList.toggle("orig-logo");lt.textContent="Logo: "+(o?"original":"split");lt.setAttribute("aria-pressed",!o)};
+const stb=document.getElementById("st");stb.onclick=()=>{statsMode=SM[(SM.indexOf(statsMode)+1)%SM.length];stb.textContent=SML[statsMode];const y=scrollY;show();scrollTo(0,y)};
 const gt=document.getElementById("gt");gt.onclick=()=>{const on=document.body.classList.toggle("grad");gt.textContent="Gradient: "+(on?"on":"off");gt.setAttribute("aria-pressed",on)};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest(".sw-bar"))return;e.preventDefault();const id=a.getAttribute("href").slice(1);const el=id&&document.getElementById(id);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 show();
