@@ -57,6 +57,9 @@ body=f'''<div class="prog" aria-hidden="true"><i id="bar"></i></div>
 <section class="sec cm"><h2>{I["msg"]}Comments</h2><div class="gis"><p class="muted">Comments are powered by GitHub Discussions (Giscus).</p><a class="btn" href="#">Sign in with GitHub to comment</a></div></section>
 </main>'''
 css='''
+details::details-content{block-size:0;overflow:hidden;transition:block-size .25s ease,content-visibility .25s allow-discrete}
+details[open]::details-content{block-size:auto}
+
 .prose>h2~h2{border-top:1px solid var(--line);padding-top:36px;margin-top:48px}
 
 .prose .refs{margin-top:8px}.prose .refs h2{font-size:18px;margin:0 0 10px;color:var(--fg)}
@@ -78,7 +81,7 @@ css='''
 .cb .cp{margin-left:auto;background:none;border:1px solid var(--line);border-radius:6px;color:var(--fg2);font:12.5px Geist,sans-serif;padding:3px 10px;cursor:pointer}.cb .cp:hover{color:var(--fg);border-color:#6A92FF}
 .prose .cb code{all:unset;display:block}.prose .cb pre{box-shadow:none;margin:0;border:0;border-radius:0;background:none;padding:14px 0;overflow-x:auto;font:13.5px/1.65 "Geist Mono",monospace;color:#D7DEEA;counter-reset:l}
 .cb .ln{display:block;padding:0 16px 0 52px;position:relative;white-space:pre}.cb .ln::before{counter-increment:l;content:counter(l);position:absolute;left:0;width:36px;text-align:right;color:#4D5B78}
-.cb.clip pre{max-height:460px;overflow-y:hidden}
+.cb pre{transition:max-height .3s ease}.cb.clip pre{max-height:460px;overflow-y:hidden}.cb.open pre{max-height:var(--h);overflow-y:hidden}
 .cb.clip::after{content:"";position:absolute;left:0;right:0;bottom:44px;height:90px;background:linear-gradient(transparent,#0A0F1D);pointer-events:none}
 .cb .more-c{display:none;width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:#0E1426;color:var(--fg2);font:600 13.5px Geist,sans-serif;cursor:pointer}.cb .more-c:hover{color:var(--fg)}
 .cb.clip .more-c,.cb.open .more-c{display:block}
@@ -117,7 +120,8 @@ css='''
 .toc nav a{display:block;padding:7px 10px 7px 14px;font-size:13.5px;line-height:1.4;color:var(--muted);border-inline-start:2px solid transparent;border-radius:0 6px 6px 0}
 .toc nav a.sub{padding-inline-start:26px;font-size:13px}
 .toc nav a:hover{color:var(--fg)}
-.toc nav a.on{color:var(--fg);border-image:linear-gradient(#6A92FF,#F2B544) 1;background:var(--elev)}
+.toc nav{position:relative}.toc nav a{transition:color .2s,background .2s}.toc nav a.on{color:var(--fg);background:var(--elev)}
+.toc nav .ind{position:absolute;left:0;width:2px;border-radius:2px;background:linear-gradient(#6A92FF,#F2B544);transition:top .25s ease,height .25s ease;pointer-events:none}
 .prog{position:fixed;top:64px;left:0;right:0;height:3px;z-index:6;background:transparent}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6A92FF,#F2B544)}
 .af{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px;padding:18px 0;border-block:1px solid var(--line)}
@@ -151,7 +155,8 @@ css='''
 @media(max-width:1080px){.layout{grid-template-columns:1fr}.toc{order:-1}.toc details{position:static}.toc details:not([open]){padding:0}}
 @media(max-width:640px){.posts,.pn{grid-template-columns:1fr}.pn .nx{text-align:start}.pn .nx span{justify-content:flex-start}.cov{aspect-ratio:auto}.cov .tc{gap:10px}.cov .tc .s{display:none}.prose{font-size:16px}.author{grid-template-columns:1fr}}
 '''
-js='''document.querySelectorAll(".cb").forEach(f=>{const n=+f.dataset.lines,b=f.querySelector(".more-c");if(n>20){f.classList.add("clip");b.onclick=()=>{const c=f.classList.toggle("clip");f.classList.toggle("open",!c);b.textContent=c?`Show all ${n} lines`:"Show less";if(c)f.scrollIntoView({block:"nearest"})}}
+js='''{const nv=document.querySelector(".toc nav");if(nv){const ind=document.createElement("i");ind.className="ind";nv.appendChild(ind);const mv=()=>{const a=nv.querySelector("a.on");ind.style.opacity=a?1:0;if(a){ind.style.top=a.offsetTop+"px";ind.style.height=a.offsetHeight+"px"}};new MutationObserver(mv).observe(nv,{subtree:true,attributes:true,attributeFilter:["class"]});mv()}}
+document.querySelectorAll(".cb").forEach(f=>{const n=+f.dataset.lines,b=f.querySelector(".more-c");if(n>20){f.classList.add("clip");b.onclick=()=>{f.style.setProperty("--h",f.querySelector("pre").scrollHeight+"px");const c=f.classList.toggle("clip");f.classList.toggle("open",!c);b.textContent=c?`Show all ${n} lines`:"Show less";if(c)f.scrollIntoView({block:"nearest"})}}
 f.querySelector(".cp").onclick=e=>{navigator.clipboard?.writeText(f.querySelector("code").innerText);e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy",1500)}});
 const art=document.getElementById("art"),bar=document.getElementById("bar"),links=[...document.querySelectorAll(".toc nav a")],heads=links.map(a=>document.getElementById(a.dataset.id));
 const onScroll=()=>{const r=art.getBoundingClientRect(),h=r.height-innerHeight*.6;bar.style.width=Math.min(100,Math.max(0,(-r.top+80)/h*100))+"%";let cur=heads[0];for(const h of heads)if(h.getBoundingClientRect().top<140)cur=h;links.forEach(a=>a.classList.toggle("on",a.dataset.id===cur.id))};

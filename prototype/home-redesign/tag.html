@@ -333,6 +333,16 @@ a:hover>.ar,a:hover .ar{transform:translateX(3px)}
 .tg .tip span{display:block;padding:6px 8px;border-radius:6px;color:var(--fg2);font-size:13px;cursor:pointer;white-space:nowrap}
 .tg .tip span:hover{background:var(--hover);color:var(--fg)}
 
+/* motion: small, purposeful, off for reduced motion */
+:root{interpolate-size:allow-keywords}
+.card .shot,.card .tc,.b-tile .tc{transition:transform .25s ease}
+a.card:hover .shot,a.card:hover .tc,a.b-tile:hover .tc{transform:scale(1.03)}
+#theme svg{transition:transform .35s ease}#theme.spin svg{transform:rotate(-90deg)}
+.rv-on .rv{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.rv-on .rv.in{opacity:1;transform:none}
+.mvb{min-height:40px;padding:0 14px;border:0;border-inline-start:1px solid #3a4a6e;background:none;color:var(--fg2);font:600 14px Geist,sans-serif;cursor:pointer;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv-on .rv{opacity:1;transform:none}}
+
 
 .blog{padding-bottom:40px}
 .crumb{display:flex;gap:8px;font-size:14px;color:var(--muted);padding-top:28px}.crumb a:hover{color:var(--fg)}.crumb b{color:var(--fg2);font-weight:500}
@@ -450,6 +460,14 @@ document.getElementById("tt").textContent=T;document.getElementById("crumbT").te
 document.getElementById("ts").textContent="Every article tagged "+T+".";document.getElementById("tn").textContent=n+(n===1?" article":" articles");
 document.getElementById("empty").hidden=n>0;
 document.getElementById("rel").innerHTML=Object.entries(co).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<button type="button" data-tag="${esc(t)}">${esc(t)}<i>${c}</i></button>`).join("")||'<span class="muted">None yet.</span>';
+(()=>{const t=document.getElementById("theme");if(t)t.addEventListener("click",()=>t.classList.toggle("spin"));
+let on=true;try{on=localStorage.getItem("proto-reveal")!=="off"}catch(e){}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+const scan=()=>document.querySelectorAll("main section:not(.rv), #app > :not(.rv), #app > .wrap > section:not(.rv), .ft:not(.rv)").forEach(s=>{s.classList.add("rv");if(s.getBoundingClientRect().top<innerHeight)s.classList.add("in");else io.observe(s)});
+document.body.classList.toggle("rv-on",on);scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+const bar=document.querySelector(".pnav,.sw-bar");if(bar){const b=document.createElement("button");b.type="button";b.className="mvb";const lab=()=>b.textContent="Reveal: "+(document.body.classList.contains("rv-on")?"on":"off");lab();
+b.onclick=()=>{const v=document.body.classList.toggle("rv-on");try{localStorage.setItem("proto-reveal",v?"on":"off")}catch(e){}lab();if(v){document.querySelectorAll(".rv").forEach(s=>{if(s.getBoundingClientRect().top>innerHeight){s.classList.remove("in");io.observe(s)}})}};bar.appendChild(b)}})();
+
 
 }</script>
 </body></html>
