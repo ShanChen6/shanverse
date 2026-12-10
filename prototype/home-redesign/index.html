@@ -531,7 +531,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){lang.classList.remove("open"
 const lt=document.getElementById("lt");lt.onclick=()=>{const o=document.body.classList.toggle("orig-logo");lt.textContent="Logo: "+(o?"original":"split");lt.setAttribute("aria-pressed",!o)};
 const stb=document.getElementById("st");stb.onclick=()=>{statsMode=SM[(SM.indexOf(statsMode)+1)%SM.length];stb.textContent=SML[statsMode];const y=scrollY;show();scrollTo(0,y)};
 const gt=document.getElementById("gt");gt.onclick=()=>{const on=document.body.classList.toggle("grad");gt.textContent="Gradient: "+(on?"on":"off");gt.setAttribute("aria-pressed",on)};
-document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest(".sw-bar"))return;e.preventDefault();const id=a.getAttribute("href").slice(1);const el=id&&document.getElementById(id);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest(".sw-bar"))return;e.preventDefault();const id=a.getAttribute("href").slice(1);const bh=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";if(id==="top"){scrollTo({top:0,behavior:bh});return}const el=id&&document.getElementById(id);if(el)el.scrollIntoView({behavior:bh})});
 show();
 }
 

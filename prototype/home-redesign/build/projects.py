@@ -23,19 +23,32 @@ PCSS='''
 .stt.ok{color:#6FCF97}.stt.wip{color:#F2B544}
 .pc .tg{margin-top:auto;padding-top:4px}
 '''
+DEMO=[dict(id=f"demo{k}",n=f"Sample project {k:02d}",s=("Completed" if k%3 else "In progress"),feat=False,img=None,d="Placeholder card to preview how the page behaves once there are many projects.",stack=["Next.js","React","TypeScript","Node.js"][:2+k%3]) for k in range(1,19)]
 if __name__=="__main__":
-    feat=[p for p in PR if p["feat"]]; rest=[p for p in PR if not p["feat"]]
+    feat=[p for p in PR if p["feat"]][:3]; allp=PR+DEMO
+    def gcard(p): return pcard(p).replace('<a class="card pc"',f'<a class="card pc" data-feat="{1 if p in feat else 0}" data-demo="{1 if p in DEMO else 0}"',1)
     body=f'''<main class="wrap blog">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#a">Home</a><span>/</span><b>Projects</b></nav>
 <header class="ph"><span class="tag work">Work</span><h1>Things I've built.</h1><p class="fg2">Products I ship and experiments I learn from. Each one comes with the hard parts explained.</p></header>
 <div class="chips stf" role="group" aria-label="Filter by status" style="margin-top:24px"><button type="button" aria-pressed="true" data-f="">All</button><button type="button" aria-pressed="false" data-f="In progress">In progress</button><button type="button" aria-pressed="false" data-f="Completed">Completed</button></div>
+<div class="fv demo-t"><span>Prototype:</span><button type="button" id="many" aria-pressed="false">Xem khi có nhiều dự án</button></div>
 <section class="sec" id="fs"><div class="head"><div><span class="tag work">Selected work</span><h2 style="margin-top:6px">Featured</h2><p class="sub">The projects I'd show first, with what I built in each.</p></div></div>
 <div class="frows">{"".join(prow(p) for p in feat)}</div></section>
-<section class="sec" id="ms"><div class="head"><div><span class="tag work">Work</span><h2 style="margin-top:6px">More projects</h2><p class="sub">Smaller products, client work and experiments.</p></div></div>
-<div class="posts" id="grid">{"".join(pcard(p) for p in rest)}</div>
+<section class="sec" id="ms"><div class="head"><div><span class="tag work" id="gk">Work</span><h2 style="margin-top:6px" id="gh">More projects</h2><p class="sub" id="gs">Smaller products, client work and experiments.</p></div></div>
+<div class="posts" id="grid">{"".join(gcard(p) for p in allp)}</div>
+<nav class="pager" id="pager" aria-label="Pagination" hidden></nav>
 <div class="empty" id="pempty" hidden><h3>Nothing here yet</h3><p>No projects with this status right now.</p><button type="button" class="btn" id="pall">Show all projects</button></div></section></main>'''
-    css=G_blog["css"]+PCSS+'.A-proj{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:28px 0;border-top:1px solid var(--line)}.A-proj:nth-child(even) .vis{order:2}.A-proj .vis{border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;display:block}.A-proj .vis .tc{border:0;height:100%}.A-proj ul{margin:14px 0 4px;padding-inline-start:18px;color:var(--fg2)}.A-proj li{margin:4px 0}@media(max-width:860px){.A-proj{grid-template-columns:1fr}.A-proj:nth-child(even) .vis{order:0}}'
-    js='''const fbt=[...document.querySelectorAll(".stf button")];const apply=f=>{fbt.forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));let fv=0,gv=0;document.querySelectorAll(".A-proj").forEach(r=>{const ok=!f||r.dataset.s===f;r.hidden=!ok;fv+=ok});document.querySelectorAll("#grid .card").forEach(c=>{const ok=!f||c.dataset.s===f;c.hidden=!ok;gv+=ok});document.getElementById("fs").hidden=!fv;document.getElementById("grid").hidden=!gv;document.getElementById("pempty").hidden=!!(fv+gv);document.getElementById("ms").hidden=!gv&&!!fv};
-fbt.forEach(b=>b.onclick=()=>apply(b.dataset.f));document.getElementById("pall").onclick=()=>apply("");'''
-    open(P+'projects.html','w').write(page("Projects · Shanverse prototype","Projects",body,css,js,"A prototype of a developer portfolio projects page: status filter chips, featured projects as case-study rows and a grid of other projects with designed fallback covers. Dark navy theme."))
+    css=G_blog["css"]+PCSS+'.A-proj{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:28px 0;border-top:1px solid var(--line)}.A-proj:nth-child(even) .vis{order:2}.A-proj .vis{border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;display:block}.A-proj .vis .tc{border:0;height:100%}.A-proj ul{margin:14px 0 4px;padding-inline-start:18px;color:var(--fg2)}.A-proj li{margin:4px 0}@media(max-width:860px){.A-proj{grid-template-columns:1fr}.A-proj:nth-child(even) .vis{order:0}}'+'.fv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;font-size:13px;color:var(--muted);width:max-content;max-width:100%}.fv button{font:inherit;font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg2);cursor:pointer}.fv button[aria-pressed=true]{border:0;color:#fff;background:linear-gradient(100deg,#2A4A9E,#8E5446 62%,#B9803F)}'
+    js='''{const PER=9,fbt=[...document.querySelectorAll(".stf button")],cards=[...document.querySelectorAll("#grid .card")],pager=document.getElementById("pager"),mb=document.getElementById("many");
+const L=document.querySelector(".pager"),ICL=%r,ICR=%r;let f="",pg=1,many=false;
+const T={"":["Work","More projects","Smaller products, client work and experiments."],"In progress":["Status","In progress","Things I'm still building, newest first."],"Completed":["Status","Completed","Shipped work, newest first."]};
+function render(){fbt.forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));mb.setAttribute("aria-pressed",many);
+const list=cards.filter(c=>(many||c.dataset.demo==="0")&&(f?c.dataset.s===f:c.dataset.feat==="0"));const n=Math.max(1,Math.ceil(list.length/PER));pg=Math.min(pg,n);
+cards.forEach(c=>c.hidden=true);list.slice((pg-1)*PER,pg*PER).forEach(c=>c.hidden=false);
+document.getElementById("fs").hidden=!!f;const t=T[f];gk.textContent=t[0];gh.textContent=t[1];gs.textContent=t[2];
+document.getElementById("pempty").hidden=!!list.length;document.getElementById("grid").hidden=!list.length;
+pager.hidden=n<2;if(n>1){let h=`<a class="pg${pg<2?" off":""}" data-p="${pg-1}" href="#">${ICL}Prev</a>`;for(let k=1;k<=n;k++)h+=`<a class="pg${k===pg?" on":""}" data-p="${k}" href="#"${k===pg?' aria-current="page"':""}>${k}</a>`;h+=`<a class="pg${pg>=n?" off":""}" data-p="${pg+1}" href="#">Next${ICR}</a>`;pager.innerHTML=h}}
+pager.onclick=e=>{const a=e.target.closest("a[data-p]");if(!a)return;e.preventDefault();pg=+a.dataset.p;render();document.getElementById("ms").scrollIntoView({behavior:"smooth"})};
+fbt.forEach(b=>b.onclick=()=>{f=b.dataset.f;pg=1;render()});mb.onclick=()=>{many=!many;pg=1;render()};document.getElementById("pall").onclick=()=>{f="";pg=1;render()};render()}'''%(I["left"],I["right"])
+    open(P+'projects.html','w').write(page("Projects · Shanverse prototype","Projects",body,css,js,"A prototype of a developer portfolio projects page: status filter chips, featured projects as case-study rows and a paginated grid of other projects with designed fallback covers. Dark navy theme."))
     print("ok")

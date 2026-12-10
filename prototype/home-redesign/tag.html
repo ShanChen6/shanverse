@@ -465,7 +465,7 @@ const lang=document.getElementById("lang"),lb=document.getElementById("langBtn")
 lb.onclick=e=>{e.stopPropagation();const o=lang.classList.toggle("open");lb.setAttribute("aria-expanded",o)};
 document.addEventListener("click",e=>{if(!lang.contains(e.target)){lang.classList.remove("open");lb.setAttribute("aria-expanded",false)}});
 addEventListener("keydown",e=>{if(e.key==="Escape"){lang.classList.remove("open");lb.setAttribute("aria-expanded",false)}});
-document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const id=a.getAttribute("href").slice(1);const el=id&&document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth"})});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const id=a.getAttribute("href").slice(1);const bh=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";if(id==="top"){scrollTo({top:0,behavior:bh});return}const el=id&&document.getElementById(id);if(el)el.scrollIntoView({behavior:bh})});
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tag]");if(!t)return;e.preventDefault();e.stopPropagation();location.href="tag.html?t="+encodeURIComponent(t.dataset.tag)},true);
 document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest("[data-tag]");if(t&&e.key==="Enter"){e.preventDefault();location.href="tag.html?t="+encodeURIComponent(t.dataset.tag)}});
 document.addEventListener("click",e=>{const m=e.target.closest(".more-t");document.querySelectorAll(".more-t.open").forEach(x=>{if(x!==m)x.classList.remove("open")});if(!m||e.target.closest("[data-tag]"))return;e.preventDefault();e.stopPropagation();m.classList.toggle("open")},true);
