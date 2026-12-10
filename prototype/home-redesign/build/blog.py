@@ -8,7 +8,7 @@ latest=[P_[k] for k in ["postgres","zero","queue","ai-agent","agent-cli","agent-
 def meta(p): return au(p)+f'<span>{I["cal"]}{esc(p["date"])}</span>'+(f'<span>{I["clock"]}{esc(p["m"])} read</span>' if p["m"] else '')
 def card(p):
     return f'''<a class="card pc" href="post.html"><div class="pc-img">{cover(p)}<span class="pill-c">{esc(p["c"])}</span></div>
-<div class="b"><h3 lang="vi">{esc(p["t"])}</h3><p lang="vi">{esc(p["d"])}</p><div class="mt">{meta(p)}</div></div></a>'''
+<div class="b">{tg(p)}<h3 lang="vi">{esc(p["t"])}</h3><p lang="vi">{esc(p["d"])}</p><div class="mt">{meta(p)}</div></div></a>'''
 body=f'''<main class="wrap blog">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#a">Home</a><span>/</span><b>Blog</b></nav>
 <header class="ph"><span class="tag write">Writing</span><h1>Notes from building software.</h1><p class="fg2">Frontend, backend and system design, written up after I've tried them in a real project.</p>
@@ -18,13 +18,13 @@ body=f'''<main class="wrap blog">
 <form class="srow" onsubmit="return false"><label class="sbox">{I["search"]}<input type="search" placeholder="Try “PostgreSQL”, “Next.js” or “Docker”" aria-label="Search articles"><kbd>/</kbd></label><button class="btn gold" type="submit">Search</button></form>
 <div class="chips" id="cats" role="group" aria-label="Categories">{"".join(f'<button type="button" aria-pressed="{"true" if i==0 else "false"}">{esc(n)}<i>{c}</i></button>' for i,(n,c) in enumerate(cats) if c>0)}</div></div></section>
 
-<section class="sec"><div class="head"><div><h2>Featured</h2></div></div>
+<section class="sec"><div class="head"><div><span class="tag write">Start here</span><h2 style="margin-top:6px">Featured</h2><p class="sub">Longer guides worth reading first.</p></div></div>
 <div class="feat"><a class="card lead" href="post.html"><div class="pc-img">{cover(lead)}<span class="pill-c">{esc(lead["c"])}</span></div>
-<div class="b"><div class="tagl">{"".join(f'<span class="chip">#{esc(t)}</span>' for t in lead["tags"])}</div><h3 lang="vi">{esc(lead["t"])}</h3><p lang="vi">{esc(lead["d"])}</p><div class="mt">{meta(lead)}<span class="rm">Read article {I["right"]}</span></div></div></a>
-<div class="side">{"".join(f'<a class="card pc mini" href="post.html"><div class="pc-img">{cover(p)}<span class="pill-c">{esc(p["c"])}</span></div><div class="b"><h3 lang="vi">{esc(p["t"])}</h3><div class="mt">{meta(p)}</div></div></a>' for p in side)}</div></div></section>
+<div class="b">{tg(lead)}<h3 lang="vi">{esc(lead["t"])}</h3><p lang="vi">{esc(lead["d"])}</p><div class="mt">{meta(lead)}<span class="rm">Read article {I["right"]}</span></div></div></a>
+<div class="side">{"".join(f'<a class="card pc mini" href="post.html"><div class="pc-img">{cover(p)}<span class="pill-c">{esc(p["c"])}</span></div><div class="b">{tg(p)}<h3 lang="vi">{esc(p["t"])}</h3><div class="mt">{meta(p)}</div></div></a>' for p in side)}</div></div></section>
 
-<section class="sec"><div class="head"><div><h2>Latest articles</h2></div>
-<div class="tools"><span class="muted" style="font-size:13px">Newest first</span><div class="seg" role="group" aria-label="Layout"><button type="button" aria-pressed="true" data-v="grid" aria-label="Grid view">{I["grid"]}</button><button type="button" aria-pressed="false" data-v="list" aria-label="List view">{I["list"]}</button></div></div></div>
+<section class="sec"><div class="head"><div><span class="tag write">Writing</span><h2 style="margin-top:6px">Latest articles</h2><p class="sub">Everything I've published, newest first.</p></div>
+<div class="tools"><div class="seg" role="group" aria-label="Layout"><button type="button" aria-pressed="true" data-v="grid" aria-label="Grid view">{I["grid"]}</button><button type="button" aria-pressed="false" data-v="list" aria-label="List view">{I["list"]}</button></div></div></div>
 <div class="posts" id="posts" data-view="grid">{"".join(card(p) for p in latest)}</div>
 <nav class="pager" aria-label="Pagination"><a class="pg off" aria-disabled="true">{I["left"]}Prev</a><a class="pg on" aria-current="page">1</a><a class="pg" href="#">2</a><a class="pg" href="#">3</a><span class="muted">…</span><a class="pg" href="#">20</a><a class="pg" href="#">Next{I["right"]}</a></nav>
 </section></main>'''
@@ -54,7 +54,7 @@ css='''
 .pc-img .tc{position:absolute;inset:0;min-height:0;justify-content:center}.pc-img .tc .k,.pc-img .tc .s{display:none}.pc-img .tc .t{flex:none;-webkit-line-clamp:2;font-size:clamp(18px,1.7vw,24px);padding-top:18px}
 .pill-c{position:absolute;left:12px;top:12px;font-size:12.5px;font-weight:600;color:#fff;background:rgb(8 12 24 / .72);backdrop-filter:blur(4px);border:1px solid rgb(255 255 255 / .18);padding:4px 10px;border-radius:99px}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.pc{display:flex;flex-direction:column}
+.pc{display:flex;flex-direction:column;overflow:visible;position:relative}.pc:hover,.pc:focus-within{z-index:5}.pc .pc-img{border-top-left-radius:inherit;border-top-right-radius:inherit}
 .pc .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pc h3{font-size:18px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pc p{font-size:14px;color:var(--fg2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

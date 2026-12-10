@@ -28,7 +28,7 @@ toc=[("s1","📥 PHẦN 1: Lấy dữ liệu Skill từ GitHub",0),("s2","⚙️
 tochtml="".join(f'<a href="#{i}" data-id="{i}" class="{"sub" if l else ""}">{esc(t)}</a>' for i,t,l in toc)
 mask=lambda n,l:f'<a class="sb" href="#" aria-label="Share on {l}"><span class="sm" style="--m:url(img/social/{n}.png)"></span></a>'
 rel=[P_["agent-cli"],P_["ai-agent"],P_["postgres"]]
-def rcard(q): return f'<a class="card pc" href="post.html"><div class="pc-img">{cover(q)}<span class="pill-c">{esc(q["c"])}</span></div><div class="b"><h3 lang="vi">{esc(q["t"])}</h3><div class="mt">{au(q)}<span>{I["cal"]}{esc(q["date"])}</span>{f"<span>{I["clock"]}{esc(q["m"])} read</span>" if q["m"] else ""}</div></div></a>'
+def rcard(q): return f'<a class="card pc" href="post.html"><div class="pc-img">{cover(q)}<span class="pill-c">{esc(q["c"])}</span></div><div class="b">{tg(q)}<h3 lang="vi">{esc(q["t"])}</h3><div class="mt">{au(q)}<span>{I["cal"]}{esc(q["date"])}</span>{f"<span>{I["clock"]}{esc(q["m"])} read</span>" if q["m"] else ""}</div></div></a>'
 body=f'''<div class="prog" aria-hidden="true"><i id="bar"></i></div>
 <main class="wrap post">
 <nav class="crumb" aria-label="Breadcrumb"><a href="index.html#a">Home</a><span>/</span><a href="blog.html">Blog</a><span>/</span><b lang="vi">{esc(p["t"])}</b></nav>
@@ -37,7 +37,7 @@ body=f'''<div class="prog" aria-hidden="true"><i id="bar"></i></div>
 <h1 lang="vi">{esc(p["t"])}</h1>
 <p class="desc" lang="vi">{esc(p["d"])}</p>
 <div class="byline"><img src="img/icon.png" alt="" class="av"><span><b>ShanDev</b></span><span class="sep"></span><span>{I["cal"]}12 Oct 2026</span><span>{I["clock"]}3 min read</span><span>{I["eye"]}1 view</span></div>
-<div class="tagl">{"".join(f'<a class="chip" href="blog.html">#{esc(t)}</a>' for t in p["tags"])}</div>
+<div class="tagl">{"".join(f'<a class="chip" href="tag.html?t={esc(t)}">#{esc(t)}</a>' for t in p["tags"])}</div>
 </header>
 <div class="cov">{fb("Post · "+p["c"],p["t"],p["date"])}</div>
 <div class="layout">
@@ -51,7 +51,7 @@ body=f'''<div class="prog" aria-hidden="true"><i id="bar"></i></div>
 </article>
 <aside class="toc"><details open id="tocd"><summary>{I["toc"]}On this page</summary><nav>{tochtml}</nav></details></aside>
 </div>
-<section class="sec"><div class="head"><div><span class="tag write">Keep reading</span><h2 style="margin-top:6px">Related posts</h2></div><a class="more tag write" href="blog.html">All articles →</a></div><div class="posts">{"".join(rcard(q) for q in rel)}</div></section>
+<section class="sec"><div class="head"><div><span class="tag write">Keep reading</span><h2 style="margin-top:6px">Related posts</h2><p class="sub">More on the same topics.</p></div><a class="more tag write" href="blog.html">All articles{AR}</a></div><div class="posts">{"".join(rcard(q) for q in rel)}</div></section>
 <section class="sec cm"><h2>{I["msg"]}Comments</h2><div class="gis"><p class="muted">Comments are powered by GitHub Discussions (Giscus).</p><a class="btn" href="#">Sign in with GitHub to comment</a></div></section>
 </main>'''
 css='''
@@ -111,7 +111,7 @@ css='''
 .pn b{font-weight:600;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sec{padding:clamp(40px,5vw,64px) 0 0}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.pc{display:flex;flex-direction:column}.pc .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc{display:flex;flex-direction:column;overflow:visible;position:relative}.pc:hover,.pc:focus-within{z-index:5}.pc .pc-img{border-top-left-radius:inherit;border-top-right-radius:inherit}.pc .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pc h3{font-size:17px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pc-img{position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line)}
 .pc-img .shot{aspect-ratio:auto;height:100%;object-fit:cover}
