@@ -2,12 +2,14 @@ import type { MetadataRoute } from "next";
 
 import { getBlogData } from "@/features/blog/blog-data";
 import { tagOptions } from "@/features/blog/blog-tags";
+import { GAMES } from "@/features/games/games.config";
 import { getProjectData } from "@/features/projects/project-data";
 import { buildAbsoluteUrl, buildBlogPostCanonicalUrl, localePath } from "@/config/seo.config";
 import { defaultLocale, enabledLocales } from "@/i18n/config";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticPaths = ["", "/projects", "/games", "/games/2048", "/games/minesweeper", "/games/typing", "/games/memory", "/games/snake", "/games/sokoban", "/games/go", "/games/word-guess", "/games/red-cliffs", "/games/nonogram", "/games/bach-linh-ky", "/games/co-lau", "/games/hanoi", "/about", "/contact"];
+  // Game pages come from the games registry, so a new game is listed without touching this file.
+  const staticPaths = ["", "/projects", "/games", ...GAMES.map((game) => `/games/${game.slug}`), "/about", "/contact"];
   const entries: MetadataRoute.Sitemap = staticPaths.flatMap((path) =>
     enabledLocales.map((locale) => ({
       url: buildAbsoluteUrl(`/${locale}${path}`),

@@ -2,7 +2,7 @@ import * as React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
-import { notFound } from "next/navigation";
+import { notFound, unstable_rethrow } from "next/navigation";
 import { ArrowLeft, ArrowRight, BriefcaseBusiness, Building2, CalendarRange, CircleDot, ExternalLink, Lock } from "lucide-react";
 import { DetailFacts } from "@/components/layout/DetailFacts";
 
@@ -54,12 +54,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, t } = await getTranslator();
   try {
     const project = await getProjectDetail(slug);
-    if (!project) {
-      return {
-        title: t("metadata.projectNotFound"),
-        robots: { index: false, follow: false },
-      };
-    }
+    // Throwing here gives search bots a real 404: they wait for metadata before the page streams.
+    if (!project) notFound();
     const description =
       project.description || t("metadata.projectCaseStudy", { title: project.title });
     const canonical = buildAbsoluteUrl(`/${locale}/projects/${encodeURIComponent(project.slug)}`);
@@ -90,9 +86,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         images: [image],
       },
     };
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return {
-      title: t("metadata.projectFallbackTitle"),
+      title: { absolute: t("metadata.projectFallbackTitle") },
       description: t("metadata.projectFallbackDescription"),
       robots: { index: false, follow: false },
     };

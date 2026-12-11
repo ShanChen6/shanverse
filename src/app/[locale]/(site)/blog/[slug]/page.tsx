@@ -2,7 +2,7 @@ import * as React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
-import { notFound } from "next/navigation";
+import { notFound, unstable_rethrow } from "next/navigation";
 import {
   ArrowLeft,
   CalendarDays,
@@ -76,11 +76,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { t } = await getTranslator();
   try {
     const post = await getBlogPost(slug);
-    if (!post)
-      return {
-        title: t("metadata.articleNotFound"),
-        robots: { index: false, follow: false },
-      };
+    // Throwing here gives search bots a real 404: they wait for metadata before the page streams.
+    if (!post) notFound();
     const canonical = articleUrl(post.slug);
     const image = buildAbsoluteUrl(
       ogImagePath({
@@ -124,9 +121,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         images: [image],
       },
     };
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return {
-      title: t("metadata.articleFallbackTitle"),
+      title: { absolute: t("metadata.articleFallbackTitle") },
       description: t("metadata.articleFallbackDescription"),
       robots: { index: false, follow: false },
     };
