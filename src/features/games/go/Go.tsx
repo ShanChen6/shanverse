@@ -5,7 +5,6 @@ import { Flag, RotateCcw, SkipForward } from "lucide-react";
 
 import { MASCOT_NAME, Tianwu, TianwuBadge } from "@/components/mascot/Tianwu";
 import { Button } from "@/components/ui/button";
-import { GameResultDialog } from "@/features/games/components/GameResultDialog";
 import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 import { NET_STYLES, type Brain, type Level } from "./engine";
@@ -363,7 +362,7 @@ export function Go() {
 
   const levelText = (level: Level) => {
     const name = t(level === "easy" ? "games.goEasy" : level === "medium" ? "games.goMedium" : "games.goHard");
-    return brain === "net" && settings.mode === "full" ? `${name} · ${t("games.goBrainNet", { rank: rankLabel(NET_STYLES[level].rank) })}` : name;
+    return brain === "net" && settings.mode === "full" ? `${name}, ${t("games.goBrainNet", { rank: rankLabel(NET_STYLES[level].rank) })}` : name;
   };
 
   return (
@@ -481,27 +480,28 @@ export function Go() {
             ) : null}
 
             {phase === "over" && result ? (
-              <GameResultDialog
-                variant="inline"
-                media={<Tianwu pose={result.winner === human ? "wave" : "determined"} className="h-20 w-18" />}
-                title={result.winner === human ? t("games.goYouWin") : t("games.goTianwuWins")}
-                description={
-                  result.reason === "score"
-                    ? t("games.goWinByScore", { margin: result.margin ?? 0 })
-                    : result.reason === "resign"
-                      ? t("games.goWinByResign")
-                      : t("games.goWinByCapture")
-                }
-                className="flex-wrap sm:flex-wrap"
-                actions={
-                  <Button type="button" onClick={newGame} autoFocus>
+              <section aria-live="polite" className="overflow-hidden rounded-card border border-border bg-surface">
+                <div className="flex items-center gap-4 p-4">
+                  <Tianwu pose={result.winner === human ? "wave" : "determined"} className="h-20 w-18 shrink-0" />
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-bold leading-tight">{result.winner === human ? t("games.goYouWin") : t("games.goTianwuWins")}</h3>
+                    <p className="mt-1 text-sm text-foreground-secondary">
+                      {result.reason === "score"
+                        ? t("games.goWinByScore", { margin: result.margin ?? 0 })
+                        : result.reason === "resign"
+                          ? t("games.goWinByResign")
+                          : t("games.goWinByCapture")}
+                    </p>
+                  </div>
+                </div>
+                {score && result.reason === "score" ? <ScoreTable score={score} human={human} winner={result.winner} t={t} /> : null}
+                <div className="space-y-3 border-t border-border p-4">
+                  <p className="text-sm text-foreground-secondary">{result.winner === human ? t("games.goYouWinNote") : t("games.goTianwuWinsNote")}</p>
+                  <Button type="button" onClick={newGame} autoFocus className="w-full">
                     {t("games.goNewGame")}
                   </Button>
-                }
-              >
-                {score && result.reason === "score" ? <ScoreLines score={score} t={t} /> : null}
-                <p className="text-sm text-foreground-secondary">{result.winner === human ? t("games.goYouWinNote") : t("games.goTianwuWinsNote")}</p>
-              </GameResultDialog>
+                </div>
+              </section>
             ) : null}
 
             <p className="text-xs text-muted">
@@ -548,7 +548,7 @@ function PlayerCard(props: { name: string; color: Color; captured: number; activ
         <span className="truncate">{props.name}</span>
       </p>
       <p className="mt-1 text-xs text-foreground-secondary">
-        {props.colorLabel} · {props.capturedLabel}: <span className="font-bold tabular-nums text-foreground">{props.captured}</span>
+        {props.colorLabel}<span className="mx-1.5 inline-block" />{props.capturedLabel}: <span className="font-bold tabular-nums text-foreground">{props.captured}</span>
       </p>
     </div>
   );
@@ -568,6 +568,45 @@ function ScoreLines({ score, t }: { score: ReturnType<typeof scoreArea>; t: Retu
         })}
       </p>
     </div>
+  );
+}
+
+/** End-of-game score as a small table: one row per player, the winner's row highlighted. */
+function ScoreTable({ score, human, winner, t }: { score: ReturnType<typeof scoreArea>; human: Color; winner: number; t: ReturnType<typeof useI18n>["t"] }) {
+  const rows = ([human, opponent(human)] as Color[]).map((color) => ({
+    color,
+    name: color === human ? t("games.goYou") : MASCOT_NAME,
+    stones: color === BLACK ? score.blackStones : score.whiteStones,
+    area: color === BLACK ? score.blackArea : score.whiteArea,
+    komi: color === WHITE ? KOMI : 0,
+    total: color === BLACK ? score.black : score.white,
+  }));
+  const cell = "px-1.5 py-2 text-right tabular-nums";
+  return (
+    <table className="w-full table-fixed border-t border-border text-sm">
+      <thead className="text-xs text-muted">
+        <tr>
+          <th scope="col" className="w-[32%] py-2 pl-3 pr-1.5 text-left font-medium">{t("games.goColPlayer")}</th>
+          <th scope="col" className={cn(cell, "font-medium")}>{t("games.goColStones")}</th>
+          <th scope="col" className={cn(cell, "font-medium")}>{t("games.goColTerritory")}</th>
+          <th scope="col" className={cn(cell, "font-medium")}>{t("games.goColKomi")}</th>
+          <th scope="col" className={cn(cell, "pr-3 font-medium")}>{t("games.goColTotal")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.color} className={cn("border-t border-border", row.color === winner && "bg-surface-elevated")}>
+            <th scope="row" className="py-2 pl-3 pr-1.5 text-left font-semibold">
+              <span className="flex min-w-0 items-center gap-1.5"><StoneIcon color={row.color} className="size-4 shrink-0" /><span className="truncate">{row.name}</span></span>
+            </th>
+            <td className={cell}>{row.stones}</td>
+            <td className={cell}>{row.area}</td>
+            <td className={cell}>{row.komi || "–"}</td>
+            <td className={cn(cell, "pr-3 font-bold text-foreground")}>{row.total}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 

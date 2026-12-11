@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildAbsoluteUrl, buildPageMetadata } from "@/config/seo.config";
 import { ROUTES } from "@/constants/routes";
 import { GROUPS, mainGroupOf } from "@/features/games/categories";
-import { GameCard, GameControls, TianwuOpponent } from "@/features/games/components/GameCard";
+import { GameCard, GameControls } from "@/features/games/components/GameCard";
 import { GameThumbnail } from "@/features/games/components/GameThumbnail";
 import { PlayTracker } from "@/features/games/components/PlayTracker";
 import { parseBaseUrl } from "@/features/games/co-lau/embed";
@@ -79,10 +79,7 @@ export default async function CoLauPage() {
             </div>
             <h1 id="game-title" className="text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
             <p className="max-w-xl text-base leading-relaxed text-foreground-secondary sm:text-lg">{t("games.clLanding")}</p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <TianwuOpponent />
-              <GameControls game={game} />
-            </div>
+            <GameControls game={game} />
             <div className="space-y-2 pt-1">
               <a
                 href={PLAY_URL}
