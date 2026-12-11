@@ -3,8 +3,8 @@
 import * as React from "react";
 import { usePathname } from "next/navigation";
 import { getPathnameLocale, type Locale } from "./config";
-import type { Messages, Translate } from "./messages";
-import { getMessages, translate } from "./messages";
+import type { Messages, Translate } from "./translate";
+import { translate } from "./translate";
 
 const I18nContext = React.createContext<{
   locale: Locale;
@@ -21,8 +21,10 @@ export function I18nProvider({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  // The [locale] root layout re-renders on a language switch and passes the new messages, so only
+  // the current locale's messages reach the browser.
   const activeLocale = getPathnameLocale(pathname) ?? locale;
-  const activeMessages = activeLocale === locale ? messages : getMessages(activeLocale);
+  const activeMessages = messages;
 
   React.useEffect(() => {
     document.documentElement.lang = activeLocale;

@@ -23,6 +23,18 @@ export function HeroSpaceBackdrop() {
     () => window.matchMedia(WIDE).matches,
     () => false,
   );
+  // three.js (~500 KB) waits until the browser is idle, so it never competes with the page's own
+  // scripts and images; the static starfield shows until then.
+  const [idle, setIdle] = React.useState(false);
+  React.useEffect(() => {
+    if (!animated) return;
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(() => setIdle(true), { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(() => setIdle(true), 1200);
+    return () => clearTimeout(id);
+  }, [animated]);
 
   return (
     <div
@@ -30,7 +42,7 @@ export function HeroSpaceBackdrop() {
       className="hero-space-backdrop pointer-events-none absolute inset-0 overflow-hidden"
     >
       <div className="hero-space-fallback absolute inset-0" />
-      {animated ? <HeroSpaceScene /> : null}
+      {animated && idle ? <HeroSpaceScene /> : null}
     </div>
   );
 }
