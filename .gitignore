@@ -43,3 +43,7 @@ next-env.d.ts
 
 # local env files
 .vscode
+
+# Playwright
+/test-results/
+/playwright-report/

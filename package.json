@@ -14,7 +14,8 @@
     "stickers:tianwu": "tsx scripts/generate-tianwu-stickers.tsx",
     "sokoban:plans": "tsx scripts/generate-sokoban-plans.ts",
     "blk:balance": "tsx scripts/blk-balance.ts",
-    "blk:art": "tsx scripts/blk-art.ts"
+    "blk:art": "tsx scripts/blk-art.ts",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@giscus/react": "^3.1.0",
@@ -26,6 +27,8 @@
     "@radix-ui/react-slot": "^1.3.3",
     "@radix-ui/react-tooltip": "^1.2.16",
     "@upstash/redis": "^1.39.0",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "fuse.js": "^7.5.0",
@@ -42,7 +45,9 @@
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

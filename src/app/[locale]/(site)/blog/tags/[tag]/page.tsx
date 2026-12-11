@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props) {
   const { tag } = await params;
   const { locale, t } = await getTranslator();
   const { name, posts } = await resolveTag(tag);
-  const metadata = buildPageMetadata({ locale, path: ROUTES.BLOG_TAG(decodeURIComponent(tag)), title: name, description: t(posts.length === 1 ? "blog.articleCountOne" : "blog.articleCountOther", { count: posts.length }), blogOnly: true });
+  const metadata = buildPageMetadata({ locale, path: ROUTES.BLOG_TAG(decodeURIComponent(tag)), title: name, description: `${t("blog.tagDescription", { tag: name })} ${t(posts.length === 1 ? "blog.articleCountOne" : "blog.articleCountOther", { count: posts.length })}.`, blogOnly: true });
   return posts.length ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 

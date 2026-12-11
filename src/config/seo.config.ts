@@ -1,6 +1,7 @@
 import { defaultLocale, enabledLocales, type Locale } from "@/i18n/config";
 import { getSocialLinks } from "@/config/social.config";
 import type { Metadata } from "next";
+import { ogImagePath } from "@/config/og";
 
 const DEVELOPMENT_ORIGIN = "http://localhost:3000";
 
@@ -68,10 +69,12 @@ export function safeMetadataImage(value?: string | null) {
   }
 }
 
-export function buildPageMetadata({ locale, path, title, description, keywords, blogOnly = false }: { locale: Locale; path: string; title: string; description: string; keywords?: string[]; blogOnly?: boolean }): Metadata {
+export function buildPageMetadata({ locale, path, title, description, keywords, blogOnly = false, image: imagePath }: { locale: Locale; path: string; title: string; description: string; keywords?: string[]; blogOnly?: boolean; image?: string }): Metadata {
   const canonicalPath = blogOnly ? localePath(defaultLocale, path) : localePath(locale, path);
   const canonical = buildAbsoluteUrl(canonicalPath);
-  const image = safeMetadataImage();
+  // Game pages get their own generated share card; list pages keep the site-wide image.
+  const gameTitle = /^\/games\/[^/]+$/u.test(path) ? title.split(" | ")[0] : null;
+  const image = imagePath ? buildAbsoluteUrl(imagePath) : gameTitle ? buildAbsoluteUrl(ogImagePath({ kind: "game", title: gameTitle, meta: description })) : safeMetadataImage();
   const resolvedTitle = title.includes(SEO_CONFIG.siteName) ? title : `${title} | ${SEO_CONFIG.siteName}`;
   return {
     title: { absolute: resolvedTitle }, description, keywords,
