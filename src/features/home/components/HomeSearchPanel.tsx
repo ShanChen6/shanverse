@@ -21,7 +21,7 @@ export function HomeSearchPanel({ documents }: { documents: SearchDocument[] }) 
   const scopes: Array<[Scope, string]> = [["all", t("home.searchAll")], ["post", t("home.searchPosts")], ["project", t("home.searchProjects")], ["game", t("home.searchGames")]];
 
   return (
-    <section aria-labelledby="home-search-heading" className="relative z-20 space-y-5 rounded-panel border border-border bg-surface p-4 shadow-card sm:p-6">
+    <section aria-labelledby="home-search-heading" className="contact-beam relative z-20 space-y-5 rounded-panel border border-border bg-surface p-4 shadow-card sm:p-6">
       <div>
         <p className="text-gradient-eyebrow w-max text-xs font-semibold uppercase tracking-[0.08em]">{t("home.searchEyebrow")}</p>
         <h2 id="home-search-heading" className="mt-1 text-xl font-semibold">{t("home.searchTitle")}</h2>

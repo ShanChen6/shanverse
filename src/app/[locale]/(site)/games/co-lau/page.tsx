@@ -1,10 +1,10 @@
 import * as React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowLeft, ExternalLink, Flame, Landmark, Repeat2, Zap } from "lucide-react";
+import { Bot, ExternalLink, Flame, Gamepad2, Globe, Landmark, LayoutGrid, Repeat2, Zap } from "lucide-react";
+import { DetailFacts } from "@/components/layout/DetailFacts";
 
 import { createTableOfContents, type TableOfContentsItem } from "@/components/common/notion/table-of-contents";
-import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { SectionHeader } from "@/components/layout/SectionHeader";
@@ -64,16 +64,12 @@ export default async function CoLauPage() {
   ];
   const toc = notionToc?.items ?? fallbackToc;
 
-  const playButton = (size: "lg" | "sm") => (
+  const playButton = (
     <a
       href={playUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={
-        size === "lg"
-          ? "inline-flex min-h-12 items-center gap-2 rounded-full bg-play px-6 text-base font-semibold text-play-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-play focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          : "inline-flex min-h-10 items-center gap-2 rounded-full bg-play px-4 text-sm font-semibold text-play-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-play"
-      }
+      className="inline-flex min-h-12 items-center gap-2 rounded-full bg-play px-6 text-base font-semibold text-play-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-play focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       {t("games.play")} <ExternalLink aria-hidden="true" className="size-4" />
     </a>
@@ -113,11 +109,11 @@ export default async function CoLauPage() {
           <p lang={notion ? "vi" : undefined} className="max-w-2xl text-pretty text-lg leading-8 text-foreground-secondary">{description}</p>
           <GameControls game={game} />
           <div className="space-y-2 pt-1">
-            {playButton("lg")}
+            {playButton}
             <p className="text-xs text-muted">{t("games.ownSiteNote", { title })}</p>
           </div>
         </header>
-        <figure className="relative aspect-video overflow-hidden rounded-panel border border-border bg-surface">
+        <figure className="media-depth relative aspect-video overflow-hidden rounded-panel border border-border bg-surface">
           {notion?.coverImage ? (
             <Image src={notion.coverImage} alt={t("games.clCoverAlt")} fill priority unoptimized sizes="(min-width: 1440px) 760px, 100vw" className="object-cover" />
           ) : (
@@ -129,14 +125,18 @@ export default async function CoLauPage() {
         </figure>
       </div>
 
-      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)] min-[90rem]:grid-cols-[200px_minmax(0,720px)_280px]">
-        <aside aria-label={title} className="sticky top-24 hidden flex-col items-start gap-5 self-start text-sm min-[90rem]:flex">
-          <Link href={ROUTES.GAMES} className="tap-area inline-flex items-center gap-1.5 rounded-control font-semibold text-play focus-visible:ring-2 focus-visible:ring-primary">
-            <ArrowLeft aria-hidden="true" className="size-4" />
-            {t("games.back")}
-          </Link>
-          <div className="w-full border-t border-border pt-5">{playButton("sm")}</div>
-        </aside>
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)] min-[90rem]:grid-cols-[240px_minmax(0,720px)_280px]">
+        <DetailFacts
+          label={title}
+          back={{ href: ROUTES.GAMES, label: t("games.back") }}
+          accentClassName="text-play"
+          facts={[
+            { icon: LayoutGrid, label: t("games.factCategory"), value: t(GROUPS.find((entry) => entry.id === mainGroupOf(game))!.labelKey) },
+            { icon: Gamepad2, label: t("games.controlsLabel"), value: game.controlKeys.map((key) => t(key)).join(", ") },
+            { icon: Bot, label: t("games.factOpponent"), value: "Tianwu AI" },
+            { icon: Globe, label: t("games.factPlaysOn"), value: t("games.factOwnSite") },
+          ]}
+        />
 
         <main data-blog-content lang={notion ? "vi" : undefined} className="min-w-0">
           {caseStudy && notionToc ? (

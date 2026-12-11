@@ -1,6 +1,5 @@
 import * as React from "react";
 
-import { TianwuLoader } from "@/components/mascot/TianwuScenes";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
 
@@ -14,7 +13,6 @@ function Status({ label, className, children }: { label: string; className?: str
   return (
     <div role="status" aria-busy="true" className={className}>
       <span className="sr-only">{label}</span>
-      <TianwuLoader className="mx-auto max-w-xl" />
       <div aria-hidden="true">{children}</div>
     </div>
   );
@@ -167,7 +165,7 @@ export function DetailPageSkeleton({ label }: { label: string }) {
           <header className="min-w-0 space-y-5"><Skeleton className="h-4 w-48 max-w-full" /><Skeleton className="h-7 w-28 rounded-full" /><Skeleton className="h-12 w-4/5" /><Skeleton className="h-5 w-full max-w-3xl" /><div className="flex gap-4"><Skeleton className="h-5 w-28" /><Skeleton className="h-5 w-24" /><Skeleton className="h-5 w-20" /></div></header>
           <Skeleton className="aspect-[2/1] w-full rounded-panel lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10]" />
         </div>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between min-[90rem]:grid-cols-[200px_minmax(0,720px)_280px]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between min-[90rem]:grid-cols-[240px_minmax(0,720px)_280px]">
           <div className="hidden space-y-4 min-[90rem]:block"><Skeleton className="h-5 w-28" /><Skeleton className="h-5 w-24" /><div className="flex gap-2 pt-4"><Skeleton className="size-9 rounded-full" /><Skeleton className="size-9 rounded-full" /><Skeleton className="size-9 rounded-full" /></div></div>
           <div className="min-w-0 space-y-5"><Skeleton className="h-20 w-full rounded-card" /><Skeleton className="h-7 w-2/3" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-5/6" /><Skeleton className="h-7 w-1/2" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-4/5" /><Skeleton className="h-40 w-full rounded-card" /></div>
           <div className="hidden lg:block"><div className="space-y-3 rounded-card border border-border bg-surface p-5"><Skeleton className="h-5 w-28" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-4/5" /><Skeleton className="h-4 w-3/5" /><Skeleton className="h-4 w-2/3" /></div></div>

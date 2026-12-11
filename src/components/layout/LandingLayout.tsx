@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { LayoutFrame } from "@/components/layout/LayoutFrame";
 import { MobileBottomNavigation } from "@/components/layout/MobileBottomNavigation";
+import { RevealOnScroll } from "@/components/layout/RevealOnScroll";
 
 type LandingLayoutProps = {
   children: ReactNode;
@@ -18,6 +19,7 @@ export function LandingLayout({ children }: LandingLayoutProps) {
       <SiteFooter />
       <MobileBottomNavigation />
       <BackToTop />
+      <RevealOnScroll />
     </LayoutFrame>
   );
 }

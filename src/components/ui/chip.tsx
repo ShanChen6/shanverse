@@ -8,11 +8,13 @@ import { cn } from "@/lib/cn";
  */
 export function chipClassName(selected: boolean, className?: string) {
   return cn(
-    "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors sm:min-h-10",
+    "relative isolate inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors duration-200 sm:min-h-10",
+    // The gradient sits on a layer that fades in, since a background gradient itself can't transition.
+    "before:absolute before:-inset-px before:-z-10 before:rounded-full before:bg-gradient-active before:transition-opacity before:duration-200 motion-reduce:before:transition-none",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     selected
-      ? "border-transparent bg-gradient-active text-white"
-      : "border-border bg-surface text-foreground-secondary hover:border-primary/50 hover:text-foreground",
+      ? "border-transparent bg-surface text-white before:opacity-100"
+      : "border-border bg-surface text-foreground-secondary before:opacity-0 hover:border-primary/50 hover:text-foreground",
     className,
   );
 }
