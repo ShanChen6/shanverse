@@ -116,7 +116,7 @@ export function ContactForm() {
           <div className="flex flex-col items-center gap-4 rounded-card border border-success/30 bg-success/10 p-6 text-center sm:p-8">
             <div className="tw-sky w-32 rounded-panel p-4"><Tianwu pose="wave" className="tw-sway h-auto w-full" title={t("mascot.artWaving")} /></div>
             <div role="status" className="space-y-2">
-              <p className="flex items-center justify-center gap-2 text-xl font-semibold"><CheckCircle2 aria-hidden="true" className="size-5 text-success" /> {t("contact.successTitle")}</p>
+              <p className="flex items-center justify-center gap-2 text-xl font-semibold"><CheckCircle2 aria-hidden="true" className="pop-in size-5 text-success" /> {t("contact.successTitle")}</p>
               <p className="text-sm leading-6 text-foreground-secondary">{t("contact.status.success")}</p>
             </div>
             <Button type="button" variant="outline" onClick={() => setShowSuccess(false)}>{t("contact.sendAnother")}</Button>
@@ -126,37 +126,36 @@ export function ContactForm() {
         ) : null}
       </div>
 
-      <div hidden={showSuccess} className="space-y-5">
+      <div hidden={showSuccess} className="space-y-2">
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-x-5 gap-y-2 sm:grid-cols-2">
         <Field label={t("contact.fieldName")} requiredLabel={t("contact.required")} name="name" error={fieldErrors?.name}>
-          <Input id="contact-name" name="name" required inputSize="lg" readOnly={pending} autoComplete="name" maxLength={80} aria-invalid={Boolean(fieldErrors?.name)} aria-describedby={fieldErrors?.name ? "contact-name-error" : undefined} />
+          <Input id="contact-name" name="name" required inputSize="lg" readOnly={pending} autoComplete="name" maxLength={80} aria-invalid={Boolean(fieldErrors?.name)} aria-describedby={fieldErrors?.name ? "contact-name-error" : undefined} className="aria-[invalid=true]:border-danger" />
         </Field>
         <Field label={t("contact.fieldEmail")} requiredLabel={t("contact.required")} name="email" error={fieldErrors?.email}>
-          <Input id="contact-email" name="email" required inputSize="lg" readOnly={pending} type="email" inputMode="email" autoComplete="email" maxLength={254} aria-invalid={Boolean(fieldErrors?.email)} aria-describedby={fieldErrors?.email ? "contact-email-error" : undefined} />
+          <Input id="contact-email" name="email" required inputSize="lg" readOnly={pending} type="email" inputMode="email" autoComplete="email" maxLength={254} aria-invalid={Boolean(fieldErrors?.email)} aria-describedby={fieldErrors?.email ? "contact-email-error" : undefined} className="aria-[invalid=true]:border-danger" />
         </Field>
       </div>
 
       <Field label={t("contact.fieldTopic")} requiredLabel={t("contact.required")} name="topic" error={fieldErrors?.topic}>
-        <Input id="contact-topic" name="topic" required inputSize="lg" readOnly={pending} maxLength={120} aria-invalid={Boolean(fieldErrors?.topic)} aria-describedby={fieldErrors?.topic ? "contact-topic-error" : undefined} />
+        <Input id="contact-topic" name="topic" required inputSize="lg" readOnly={pending} maxLength={120} aria-invalid={Boolean(fieldErrors?.topic)} aria-describedby={fieldErrors?.topic ? "contact-topic-error" : undefined} className="aria-[invalid=true]:border-danger" />
       </Field>
 
-      <fieldset aria-describedby={fieldErrors?.contactType ? "contact-contactType-error" : undefined} className="space-y-2">
+      <fieldset aria-describedby={fieldErrors?.contactType ? "contact-contactType-error" : undefined} className="grid gap-1.5">
         <legend className="text-sm font-semibold">{t("contact.fieldContactType")} <span aria-hidden="true" className="text-danger">*</span><span className="sr-only"> {t("contact.required")}</span></legend>
         <div className="flex flex-wrap gap-2">
           {CONTACT_TYPES.map((value) => (
             <label key={value} className="relative">
               <input type="radio" name="contactType" value={value} required disabled={pending} aria-invalid={Boolean(fieldErrors?.contactType)} className="peer sr-only" />
-              <span className={chipClassName(false, cn("cursor-pointer peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background peer-disabled:opacity-60", fieldErrors?.contactType && "border-danger"))}>{t(`contact.types.${value}`)}</span>
+              <span className={chipClassName(false, cn("cursor-pointer peer-checked:border-transparent peer-checked:text-white peer-checked:before:opacity-100 peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background peer-disabled:opacity-60", fieldErrors?.contactType && "border-danger"))}>{t(`contact.types.${value}`)}</span>
             </label>
           ))}
         </div>
-        {fieldErrors?.contactType ? <p id="contact-contactType-error" className="text-sm text-danger">{fieldErrors.contactType}</p> : null}
+        <p id="contact-contactType-error" className="min-h-5 text-[13px] leading-5 text-danger">{fieldErrors?.contactType ?? ""}</p>
       </fieldset>
 
-      <Field label={t("contact.fieldMessage")} requiredLabel={t("contact.required")} name="message" error={fieldErrors?.message}>
-        <Textarea id="contact-message" name="message" required readOnly={pending} rows={8} minLength={20} maxLength={3000} aria-invalid={Boolean(fieldErrors?.message)} aria-describedby={fieldErrors?.message ? "contact-message-error contact-message-help" : "contact-message-help"} className="text-base" />
-        <p id="contact-message-help" className="text-xs text-muted">{t("contact.messageHelp")}</p>
+      <Field label={t("contact.fieldMessage")} requiredLabel={t("contact.required")} name="message" error={fieldErrors?.message} hint={t("contact.messageHelp")}>
+        <Textarea id="contact-message" name="message" required readOnly={pending} rows={8} minLength={20} maxLength={3000} aria-invalid={Boolean(fieldErrors?.message)} aria-describedby="contact-message-error" className="text-base aria-[invalid=true]:border-danger" />
       </Field>
 
       <div className="absolute left-[-10000px] top-auto size-px overflow-hidden" aria-hidden="true">
@@ -174,13 +173,14 @@ export function ContactForm() {
   );
 }
 
-function Field({ label, requiredLabel, name, error, children }: { label: string; requiredLabel: string; name: ContactField; error?: string; children: React.ReactNode }) {
+function Field({ label, requiredLabel, name, error, hint, children }: { label: string; requiredLabel: string; name: ContactField; error?: string; hint?: string; children: React.ReactNode }) {
   const id = `contact-${name}`;
   return (
-    <div className="space-y-2">
+    <div className="grid gap-1.5">
       <label htmlFor={id} className="text-sm font-semibold">{label} <span aria-hidden="true" className="text-danger">*</span><span className="sr-only"> {requiredLabel}</span></label>
       {children}
-      {error ? <p id={`${id}-error`} className="text-sm text-danger">{error}</p> : null}
+      {/* The line under each field is always there, so a warning appearing never pushes the form down. */}
+      <p id={`${id}-error`} className={cn("min-h-5 text-[13px] leading-5", error ? "text-danger" : "text-muted")}>{error ?? hint ?? ""}</p>
     </div>
   );
 }

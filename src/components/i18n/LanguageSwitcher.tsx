@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { Check } from "lucide-react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 import {
   DropdownMenu,
@@ -11,7 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { isEnabledLocale, locales, localizeHref } from "@/i18n/config";
+import { isEnabledLocale, localeCookie, locales, localizeHref } from "@/i18n/config";
 import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 
@@ -26,15 +26,16 @@ const LANGUAGES: Record<Locale, { name: string; flag: string }> = {
 export function LanguageSwitcher() {
   const pathname = usePathname();
   const router = useRouter();
-  const searchParams = useSearchParams();
   const { locale, t } = useI18n();
   const [isPending, startTransition] = React.useTransition();
-  const suffix = searchParams.size ? `?${searchParams.toString()}` : "";
   const current = LANGUAGES[locale as Locale] ?? LANGUAGES.en;
 
   function switchLocale(nextLocale: Locale) {
     if (nextLocale === locale || isPending || !isEnabledLocale(nextLocale)) return;
-    const target = localizeHref(`${pathname}${suffix}`, nextLocale);
+    // Read the query at click time: useSearchParams would stop the header from rendering statically.
+    const target = localizeHref(`${pathname}${window.location.search}`, nextLocale);
+    // Remembered so a URL without a language opens in the chosen one.
+    document.cookie = `${localeCookie}=${nextLocale}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
     startTransition(() => router.replace(target, { scroll: false }));
   }
 

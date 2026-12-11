@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, BriefcaseBusiness, CalendarRange, ExternalLink, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, BriefcaseBusiness, Building2, CalendarRange, CircleDot, ExternalLink, Lock } from "lucide-react";
+import { DetailFacts } from "@/components/layout/DetailFacts";
 
 import { createTableOfContents } from "@/components/common/notion/table-of-contents";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
@@ -30,6 +31,11 @@ import { buildAbsoluteUrl, localizedAlternates, safeMetadataImage, SEO_CONFIG } 
 import { getTranslator } from "@/i18n/server";
 
 type Props = { params: Promise<{ slug: string }> };
+
+// Each projects page is rendered on its first visit, then served from the cache and refreshed with the Notion data.
+export function generateStaticParams(): Array<{ slug: string }> {
+  return [];
+}
 
 function safeExternalUrl(value: string | null) {
   if (!value) return null;
@@ -172,7 +178,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           ) : null}
         </header>
 
-        <figure className="relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10]">
+        <figure className="media-depth relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10]">
           {cover ? (
             <Image src={cover} alt={t("projects.coverAlt", { title: project.title })} fill priority unoptimized={!cover.startsWith("/")} sizes="(min-width: 1024px) 1600px, 100vw" className="object-cover" />
           ) : (
@@ -181,18 +187,55 @@ export default async function ProjectDetailPage({ params }: Props) {
         </figure>
         </div>
 
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)] min-[90rem]:grid-cols-[200px_minmax(0,720px)_280px]">
-          <aside aria-label={project.title} className="sticky top-24 hidden flex-col items-start gap-5 self-start text-sm min-[90rem]:flex">
-            <Link href={ROUTES.PROJECTS} className="tap-area inline-flex items-center gap-1.5 rounded-control font-semibold text-work focus-visible:ring-2 focus-visible:ring-primary">
-              <ArrowLeft aria-hidden="true" className="size-4" />
-              {t("projects.allProjects")}
-            </Link>
-            {githubUrl ? (
-              <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-surface px-4 font-semibold transition-colors hover:border-work/60 hover:text-work focus-visible:ring-2 focus-visible:ring-primary">
-                <SocialIcon label="GitHub" className="size-4" /> {t("projects.viewSource")}
-              </a>
-            ) : null}
-          </aside>
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)] min-[90rem]:grid-cols-[240px_minmax(0,720px)_280px]">
+          <DetailFacts
+            label={project.title}
+            back={{ href: ROUTES.PROJECTS, label: t("projects.allProjects") }}
+            accentClassName="text-work"
+            facts={[
+              ...(project.status ? [{ icon: CircleDot, label: t("projects.status"), value: project.status }] : []),
+              ...(project.role ? [{ icon: BriefcaseBusiness, label: t("projects.role"), value: project.role }] : []),
+              ...(project.company ? [{ icon: Building2, label: t("projects.company"), value: project.company }] : []),
+              ...(project.timeline ? [{ icon: CalendarRange, label: t("projects.timeline"), value: project.timeline }] : []),
+            ]}
+            sections={[
+              project.techStack.length > 0 && {
+                title: t("projects.techStack"),
+                content: (
+                  <ul className="flex flex-wrap gap-1.5">
+                    {project.techStack.map((technology) => {
+                      const logo = techLogo(technology);
+                      return (
+                        <li key={technology} className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-2.5 text-xs text-foreground-secondary">
+                          {logo ? <img src={logo} alt="" width={14} height={14} loading="lazy" className="size-3.5 object-contain" /> : null}
+                          {technology}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ),
+              },
+              Boolean(githubUrl || liveUrl || project.company) && {
+                content: (
+                  <div className="grid gap-2">
+                    {liveUrl ? (
+                      <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-gradient-active px-4 font-semibold text-white transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-primary">
+                        {t("projects.viewLiveDemo")} <ExternalLink aria-hidden="true" className="size-4" />
+                      </a>
+                    ) : null}
+                    {githubUrl ? (
+                      <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-border bg-surface-elevated px-4 font-semibold transition-colors hover:border-work/60 hover:text-work focus-visible:ring-2 focus-visible:ring-primary">
+                        <SocialIcon label="GitHub" className="size-4" /> {t("projects.viewSource")}
+                      </a>
+                    ) : null}
+                    {project.company ? (
+                      <p className="flex gap-2 text-xs leading-5 text-foreground-secondary"><Lock aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-work" />{t("projects.privateSource", { company: project.company })}</p>
+                    ) : null}
+                  </div>
+                ),
+              },
+            ]}
+          />
           <main data-blog-content lang="vi" className="min-w-0">
             {blocks.length ? (
               <>

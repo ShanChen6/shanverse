@@ -16,8 +16,11 @@ export function ThemeToggle() {
     () => false,
   );
 
+  const [switched, setSwitched] = React.useState(false);
+
   const toggleTheme = React.useCallback(() => {
     if (!isMounted) return;
+    setSwitched(true);
 
     const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
@@ -38,10 +41,11 @@ export function ThemeToggle() {
       disabled={!isMounted}
       className="relative"
     >
+      {/* key remounts the icon so it turns in after each switch (not on first paint). */}
       {isDarkMode ? (
-        <Sun className="size-5" aria-hidden="true" />
+        <Sun key="sun" className={`size-5 ${switched ? "theme-icon-turn" : ""}`} aria-hidden="true" />
       ) : (
-        <Moon className="size-5" aria-hidden="true" />
+        <Moon key="moon" className={`size-5 ${switched ? "theme-icon-turn" : ""}`} aria-hidden="true" />
       )}
     </Button>
   );

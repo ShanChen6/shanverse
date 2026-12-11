@@ -1,11 +1,15 @@
 import "server-only";
 
-import { headers } from "next/headers";
-import { defaultLocale, isLocale, localeHeader, type Locale } from "./config";
+import { locale as rootLocale } from "next/root-params";
+import { defaultLocale, isLocale, type Locale } from "./config";
 import { getMessages, translate, type Translate } from "./messages";
 
+/**
+ * The locale comes from the [locale] root segment, so reading it keeps pages static
+ * (unlike headers(), which made every page render on demand).
+ */
 export async function getLocale(): Promise<Locale> {
-  const value = (await headers()).get(localeHeader);
+  const value = await rootLocale();
   return isLocale(value) ? value : defaultLocale;
 }
 

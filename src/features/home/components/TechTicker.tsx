@@ -10,12 +10,15 @@ function TickerItems({ duplicate = false }: { duplicate?: boolean }) {
       aria-hidden={duplicate ? "true" : undefined}
       className={duplicate ? "tech-ticker-group tech-ticker-copy" : "tech-ticker-group"}
     >
-      {HOME_TECH_STACK.map((technology) => {
+      {/* Each half lists the stack twice, so one half is always wider than the screen and the loop never shows a gap. */}
+      {[...HOME_TECH_STACK, ...HOME_TECH_STACK].map((technology, index) => {
         const logo = techLogo(technology);
+        const repeat = index >= HOME_TECH_STACK.length;
         return (
         <li
-          key={technology}
-          className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-foreground-secondary"
+          key={`${technology}-${index}`}
+          aria-hidden={repeat ? "true" : undefined}
+          className={`${repeat ? "tech-ticker-repeat " : ""}flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-foreground-secondary`}
         >
           {logo ? (
             <img src={logo} alt="" width={20} height={20} loading="lazy" className="size-5 object-contain" />

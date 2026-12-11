@@ -234,7 +234,7 @@
 }
 
 .tech-ticker-track {
-  animation: tech-ticker 36s linear infinite;
+  animation: tech-ticker 72s linear infinite;
 }
 
 .tech-ticker-group {
@@ -266,7 +266,8 @@
     padding: 0 1rem;
   }
 
-  .tech-ticker-copy {
+  .tech-ticker-copy,
+  .tech-ticker-repeat {
     display: none;
   }
 }
@@ -379,4 +380,76 @@ html:not(.dark) img[src$="/tech/github.svg"]:not(.dark *),
 html:not(.dark) img[src$="/tech/vercel.svg"]:not(.dark *),
 html:not(.dark) img[src$="/tech/expo.svg"]:not(.dark *) {
   filter: invert(1);
+}
+
+/* Contact form and the search panels (Home, Blog): a short navy-to-gold light that travels around the card border (Shan asked, 2026-12-11). */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.contact-beam {
+  position: relative;
+  isolation: isolate;
+}
+.contact-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam-angle), transparent 0 68%, rgb(106 146 255 / 0.9) 80%, #f2b544 88%, transparent 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: contact-beam 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes contact-beam {
+  to { --beam-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-beam::before { display: none; }
+}
+
+/* Small motion set (Shan agreed 2026-12-10, added 2026-12-11): short, once, off under reduced motion.
+   Section fade-up lives in RevealOnScroll.tsx. */
+/* Theme button: the new icon turns in. */
+.theme-icon-turn {
+  animation: theme-icon-turn 250ms ease-out;
+}
+@keyframes theme-icon-turn {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.7); }
+  to { opacity: 1; transform: none; }
+}
+/* Contact success tick pops in once. */
+.pop-in {
+  animation: pop-in 250ms ease-out both;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.6); }
+  70% { transform: scale(1.1); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon-turn, .pop-in { animation: none; }
+}
+
+/* Depth for large standalone images (Shan asked 2026-12-12): soft drop, lighter top edge; .media-lift also rises 2px on hover. */
+.media-depth {
+  box-shadow: var(--elevation-media);
+  border-top-color: var(--media-edge);
+}
+.media-lift {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.media-lift:hover,
+.media-lift:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-media-hover);
+}
+@media (prefers-reduced-motion: reduce) {
+  .media-lift { transition: none; }
+  .media-lift:hover, .media-lift:focus-visible { transform: none; }
 }

@@ -1,67 +1,46 @@
+"use client";
+
 import * as React from "react";
-import { Suspense } from "react";
-import { PageContainer, PageHeader } from "@/components/layout";
-import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
-import { BookOpen, FileText, Languages } from "lucide-react";
-import { permanentRedirect } from "next/navigation";
-import { SectionHeader } from "@/components/layout/SectionHeader";
-import { localizeHref } from "@/i18n/config";
+import { useSearchParams } from "next/navigation";
+import { BookOpen } from "lucide-react";
 
 import { EmptyState } from "@/components/common/EmptyState";
-import { Tianwu, TianwuShip } from "@/components/mascot/Tianwu";
-import { Breadcrumb } from "@/components/layout/breadcrumb";
+import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
 import { Pagination, paginationLabels } from "@/components/layout/pagination";
-import { ROUTES } from "@/constants/routes";
-import { getBlogData } from "@/features/blog/blog-data";
-import {
-  blogHref,
-  filterPosts,
-  parseBlogQuery,
-  POSTS_PER_PAGE,
-  type BlogSearchParams,
-} from "@/features/blog/blog-query";
-import {
-  buildBlogFilterOptions,
-  resolveBlogFilterName,
-} from "@/features/blog/blog-search";
-import { createSearchDocuments } from "@/features/search/create-search-documents";
+import { SectionHeader } from "@/components/layout/SectionHeader";
+import { Tianwu, TianwuShip } from "@/components/mascot/Tianwu";
+import { blogHref, filterPosts, parseBlogQuery, POSTS_PER_PAGE } from "@/features/blog/blog-query";
+import { buildBlogFilterOptions, resolveBlogFilterName } from "@/features/blog/blog-search";
 import { BlogSearchPanel } from "@/features/blog/components/BlogSearchPanel";
-import { PostCard } from "@/features/home/common/PostCard";
 import { PostsViewToggle } from "@/features/blog/components/PostsViewToggle";
+import { PostCard } from "@/features/home/common/PostCard";
+import { createSearchDocuments } from "@/features/search/create-search-documents";
+import { useI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
-import { getTranslator } from "@/i18n/server";
-import type { Translate } from "@/i18n/messages";
-import { BlogDataSkeleton } from "@/components/common/PageSkeletons";
-import { buildAbsoluteUrl, buildPageMetadata, SEO_CONFIG } from "@/config/seo.config";
-import { JsonLd } from "@/components/seo/JsonLd";
+import type { NotionCategory, NotionTag } from "@/types/notion";
+import type { Post } from "@/types/post";
 
-export async function generateMetadata({ searchParams }: { searchParams: Promise<BlogSearchParams> }) {
-  const { locale, t } = await getTranslator();
-  const query = parseBlogQuery(await searchParams);
-  const metadata = buildPageMetadata({ locale, path: "/blog", title: t("metadata.blogTitle"), description: t("metadata.blogDescription"), keywords: ["frontend", "backend", "system design", "software engineering"], blogOnly: true });
-  return { ...metadata, robots: query.q || query.category || query.tag || query.page > 1 ? { index: false, follow: true } : metadata.robots };
-}
+export type BlogResultsData = { posts: Post[]; categories: NotionCategory[]; tags: NotionTag[]; hasError: boolean };
 
 const linkClass =
   "rounded-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-primary";
 
-async function BlogDataSection({ query, t }: { query: ReturnType<typeof parseBlogQuery>; t: Translate }) {
-  const data = await getBlogData();
+/**
+ * Search panel, Featured, Latest and pager for /blog. The page is static, so the query
+ * (?q, ?category, ?page) is read in the browser; the prerendered HTML shows the unfiltered first page.
+ */
+export function BlogResults({ data, params = {} }: { data: BlogResultsData; params?: Record<string, string> }) {
+  const { t } = useI18n();
+  const query = parseBlogQuery(params);
   const categories = buildBlogFilterOptions(
     data.categories,
     data.posts.flatMap((post) => (post.category ? [post.category] : [])),
-    (name) =>
-      data.posts.filter(
-        (post) => post.category?.toLowerCase() === name.toLowerCase(),
-      ).length,
+    (name) => data.posts.filter((post) => post.category?.toLowerCase() === name.toLowerCase()).length,
   );
   const tags = buildBlogFilterOptions(
     data.tags,
     data.posts.flatMap((post) => post.tags),
-    (name) =>
-      data.posts.filter((post) =>
-        post.tags.some((tag) => tag.toLowerCase() === name.toLowerCase()),
-      ).length,
+    (name) => data.posts.filter((post) => post.tags.some((tag) => tag.toLowerCase() === name.toLowerCase())).length,
   );
   const resolvedQuery = {
     ...query,
@@ -69,28 +48,19 @@ async function BlogDataSection({ query, t }: { query: ReturnType<typeof parseBlo
     tag: resolveBlogFilterName(tags, query.tag),
   };
   const filteredPosts = filterPosts(data.posts, resolvedQuery);
-  const searchCategories = categories.map((category) => ({
-    id: category.slug,
-    name: category.name,
-    slug: category.slug,
-    description: `${category.count} ${category.count === 1 ? "article" : "articles"}`,
+  const asSearchItem = (option: { slug: string; name: string; count: number }) => ({
+    id: option.slug,
+    name: option.name,
+    slug: option.slug,
+    description: `${option.count} ${option.count === 1 ? "article" : "articles"}`,
     icon: null,
     url: "",
-  }));
-  const searchTags = tags.map((tag) => ({
-    id: tag.slug,
-    name: tag.name,
-    slug: tag.slug,
-    description: `${tag.count} ${tag.count === 1 ? "article" : "articles"}`,
-    icon: null,
-    url: "",
-  }));
+  });
   const searchDocuments = createSearchDocuments({
     posts: data.posts,
-    categories: searchCategories,
-    tags: searchTags,
-    categoryHref: (category) =>
-      blogHref(query, { category: category.slug, page: 1 }),
+    categories: categories.map(asSearchItem),
+    tags: tags.map(asSearchItem),
+    categoryHref: (category) => blogHref(query, { category: category.slug, page: 1 }),
     tagHref: (tag) => blogHref(query, { tag: tag.slug, page: 1 }),
   });
   const hasFilters = Boolean(query.q || query.category || query.tag);
@@ -174,27 +144,8 @@ async function BlogDataSection({ query, t }: { query: ReturnType<typeof parseBlo
   );
 }
 
-async function BlogMeta() {
-  const [{ t }, data] = await Promise.all([getTranslator(), getBlogData()]);
-  const count = data.posts.length;
-  return (
-    <ul className="-mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-foreground-secondary">
-      {count ? <li className="inline-flex items-center gap-1.5"><FileText aria-hidden="true" className="size-4 text-muted" />{t(count === 1 ? "blog.articleCountOne" : "blog.articleCountOther", { count })}</li> : null}
-      <li className="inline-flex items-center gap-1.5"><Languages aria-hidden="true" className="size-4 text-muted" />{t("blog.writtenInVietnamese")}</li>
-    </ul>
-  );
-}
-
-export default async function BlogPage({ searchParams }: { searchParams: Promise<BlogSearchParams> }) {
-  const query = parseBlogQuery(await searchParams);
-  const { locale, t } = await getTranslator();
-  // Tags have their own pages now; keep old /blog?tag= links working.
-  if (query.tag) permanentRedirect(localizeHref(ROUTES.BLOG_TAG(query.tag), locale));
-  return <PageContainer>
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "Blog", name: "Shanverse Blog", description: t("metadata.blogDescription"), url: buildAbsoluteUrl(`/${locale}/blog`), inLanguage: "vi-VN", author: { "@type": "Person", name: SEO_CONFIG.author }, publisher: { "@type": "Person", name: SEO_CONFIG.author } }} />
-    <Breadcrumb items={[{ label: t("common.home"), href: ROUTES.HOME }, { label: t("common.blog") }]} />
-    <PageHeader eyebrow={t("blog.pageEyebrow")} title={t("blog.title")} description={t("blog.description")} />
-    <Suspense fallback={null}><BlogMeta /></Suspense>
-    <Suspense fallback={<BlogDataSkeleton label={t("common.loadingArticles")} />}><BlogDataSection query={query} t={t} /></Suspense>
-  </PageContainer>;
+/** Reads the query from the URL; render it inside <Suspense fallback={<BlogResults data={data} />}>. */
+export function BlogResultsFromUrl({ data }: { data: BlogResultsData }) {
+  const searchParams = useSearchParams();
+  return <BlogResults data={data} params={Object.fromEntries(searchParams)} />;
 }
