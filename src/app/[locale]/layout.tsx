@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { I18nProvider } from "@/i18n/client";
 import { getLocale, getTranslator } from "@/i18n/server";
@@ -130,6 +131,7 @@ export default async function RootLayout({
           </RuntimeConfigProvider>
         </ThemeProvider>
         <CursorTrail />
+        <SpeedInsights />
       </body>
     </html>
   );
