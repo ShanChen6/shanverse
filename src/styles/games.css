@@ -119,7 +119,9 @@
 /* Minesweeper */
 
 .ms-board {
-  --ms-cell: clamp(1.9rem, calc((100vw - 3.5rem) / 9), 2.6rem);
+  /* Cells are sized from the board's wrapper (a size container), not the window, so a
+     board fits the game stage beside the "How to play" panel. 16px = padding, plus the gaps. */
+  --ms-cell: clamp(1.9rem, calc((100cqi - 16px - 8 * 3px) / 9), 2.6rem);
   --ms-gap: 3px;
   --ms-board: #d8cdb7;
   --ms-hidden: #ecd7aa;
@@ -141,8 +143,8 @@
   -webkit-touch-callout: none;
 }
 
-.ms-board[data-size="medium"] { --ms-cell: clamp(1.45rem, calc((100vw - 4.5rem) / 16), 2.1rem); }
-.ms-board[data-size="hard"] { --ms-cell: clamp(1.6rem, calc((100vw - 6rem) / 30), 1.95rem); }
+.ms-board[data-size="medium"] { --ms-cell: clamp(1.45rem, calc((100cqi - 16px - 15 * 3px) / 16), 2.1rem); }
+.ms-board[data-size="hard"] { --ms-cell: clamp(1.25rem, calc((100cqi - 16px - 29 * 3px) / 30), 1.95rem); }
 
 .dark .ms-board {
   --ms-board: #111829;
@@ -238,7 +240,7 @@
 .mem-stage {
   border-radius: 8px;
   padding: clamp(0.75rem, 3vw, 2rem);
-  background: #1b0b45 url("/games/memory/backdrop.webp") center / cover no-repeat;
+  background: #0b1020 url("/games/memory/backdrop.webp") center / cover no-repeat;
 }
 
 .mem-grid {
@@ -248,7 +250,7 @@
   gap: clamp(0.5rem, 2vw, 0.85rem);
   padding: clamp(0.6rem, 2.5vw, 1.25rem);
   border-radius: 8px;
-  background: #261e47 url("/games/memory/table.webp") center / cover no-repeat;
+  background: #0f2350 url("/games/memory/table.webp") center / 100% 100% no-repeat;
   grid-template-columns: repeat(var(--mem-mobile-cols), minmax(0, 1fr));
 }
 
@@ -267,7 +269,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.mem-card:focus-visible { outline: 2px solid #3ff5e4; outline-offset: 3px; }
+.mem-card:focus-visible { outline: 2px solid #f2b544; outline-offset: 3px; }
 .mem-card:disabled { cursor: default; }
 
 .mem-inner {
@@ -312,7 +314,7 @@
 
 .mem-grid[data-level="hard"] .mem-mark { font-size: clamp(1.1rem, 5vw, 1.6rem); }
 
-/* Glowing frames over the card: cyan for a pair, pink glitch for a miss. */
+/* Glowing frames over the card: gold for a pair, red glitch for a miss. */
 .mem-glow {
   position: absolute;
   inset: -4%;
@@ -358,7 +360,7 @@
   --snake-head: #031242;
   --snake-body: #1d3a7d;
   --snake-tail: #8fb0f5;
-  --snake-food: #e2873a;
+  --snake-food: #d9483b;
   --snake-eye: #faf7f0;
 }
 
@@ -368,7 +370,7 @@
   --snake-head: #f0c27b;
   --snake-body: #8fb0f5;
   --snake-tail: #34446a;
-  --snake-food: #f0a46b;
+  --snake-food: #e5584a;
   --snake-eye: #0b1020;
 }
 
@@ -378,11 +380,11 @@
 
 .sk-board {
   --sk-cell: min(3.5rem, calc((100vw - 2.5rem) / var(--sk-cols)));
-  --sk-floor: #0e1f4d;
-  --sk-floor-line: #18306a;
-  --sk-wall: #3a4a6e;
-  --sk-wall-light: #52648e;
-  --sk-wall-dark: #2c3a5a;
+  --sk-floor: #111829;
+  --sk-floor-line: #1f2a42;
+  --sk-wall: #2c3a56;
+  --sk-wall-light: #3e4e70;
+  --sk-wall-dark: #1f2a42;
   width: calc(var(--sk-cell) * var(--sk-cols));
   height: calc(var(--sk-cell) * var(--sk-rows));
   border-radius: 0.75rem;
@@ -403,7 +405,7 @@
   box-shadow: inset 0 0 0 1px var(--sk-floor-line);
 }
 
-.sk-tile[data-kind="wall"] { background: #22315a; }
+.sk-tile[data-kind="wall"] { background: #172034; }
 
 .sk-layer { position: absolute; inset: 0; }
 
@@ -690,7 +692,8 @@
    with round lacquer pieces that slide between cells.
    --------------------------------------------------------------------------- */
 .blk-board {
-  --blk-cell: min(3.6rem, calc((100vw - 2rem) / 8));
+  /* Sized from the board column (a size container), so the board is as large in play as while placing. */
+  --blk-cell: min(4.5rem, calc((100cqi - 2.75rem) / 8));
   position: relative;
   width: calc(var(--blk-cell) * 8);
   height: calc(var(--blk-cell) * 8);

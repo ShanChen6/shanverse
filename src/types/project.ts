@@ -24,6 +24,8 @@ export type Project = {
 	githubUrl: string | null;
 	liveUrl: string | null;
 	role: string | null;
+	/** Set for work done at a company: the page then says the source code is private instead of linking it. */
+	company: string | null;
 	timeline: string | null;
 	status: string | null;
 	featured: boolean;

@@ -306,7 +306,7 @@ export function RedCliffs() {
             onClick={() => updatePrefs({ speed: id })}
             className={cn(
               "min-h-7 rounded-full px-2.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary",
-              prefs.speed === id ? "bg-primary text-primary-foreground" : "text-foreground-secondary hover:text-foreground",
+              prefs.speed === id ? "bg-gradient-active text-white" : "text-foreground-secondary hover:text-foreground",
             )}
           >
             {t(`games.rcSpeed${id[0].toUpperCase()}${id.slice(1)}` as "games.rcSpeedSlow")}
@@ -357,7 +357,13 @@ export function RedCliffs() {
 
       <div className="text-center">
         <h2 className="text-2xl font-bold tracking-tight">{theme.name[lang]}</h2>
-        <p className="mx-auto mt-1 max-w-lg text-sm text-foreground-secondary">{theme.intro[lang]}</p>
+        {/* Every theme's intro sits in the same grid cell, so the block keeps the height of
+            the longest one and switching themes doesn't move the board. */}
+        <div className="mx-auto mt-1 grid max-w-lg text-sm text-foreground-secondary">
+          {THEME_IDS.map((id) => (
+            <p key={id} aria-hidden={id !== theme.id || undefined} className={cn("col-start-1 row-start-1", id !== theme.id && "invisible")}>{THEMES[id].intro[lang]}</p>
+          ))}
+        </div>
       </div>
 
       <div className="flex flex-wrap items-stretch justify-center gap-2 sm:gap-3">

@@ -26,7 +26,7 @@ export function BrandLogo({
       href={ROUTES.HOME}
       aria-label={`${SITE_CONFIG.name} ${t("common.home")}`}
       className={cn(
-        "inline-flex min-h-10 items-center gap-2.5 rounded-control text-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary",
+        "inline-flex min-h-10 items-center gap-2.5 rounded-control text-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-primary",
         className,
       )}
     >
@@ -41,15 +41,22 @@ export function BrandLogo({
           priority={priority}
         />
       ) : (
-        <Image
-          src={SITE_CONFIG.logoHorizontal}
-          alt=""
-          width={720}
-          height={283}
-          sizes="(min-width: 768px) 160px, 128px"
-          className={cn("w-auto shrink-0", large ? "h-14" : "h-10")}
-          priority={priority}
-        />
+        // Icon + live-text wordmark: crisp at any size, unlike the illustrated horizontal logo,
+        // which is kept for large spots only (OG image, About, 404).
+        <>
+          <Image
+            src={SITE_CONFIG.logo}
+            alt=""
+            width={large ? 44 : 32}
+            height={large ? 44 : 32}
+            sizes={large ? "44px" : "32px"}
+            className={cn("shrink-0 object-contain", large ? "size-11" : "size-8")}
+            priority={priority}
+          />
+          <span className={cn("font-bold tracking-tight", large ? "text-2xl" : "text-lg")}>
+            Shan<span className="text-gradient">verse</span>
+          </span>
+        </>
       )}
     </Link>
   );

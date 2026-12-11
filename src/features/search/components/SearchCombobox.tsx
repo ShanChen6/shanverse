@@ -126,7 +126,7 @@ export function SearchCombobox({ documents, value, onValueChange, onSelect, onSu
         <Input ref={inputRef} id={inputId} value={value} onChange={(event) => { onValueChange(event.target.value); setDismissed(false); setActiveIndex(-1); }} onFocus={() => { setFocused(true); setDismissed(false); }} onKeyDown={handleKeyDown} role="combobox" aria-expanded={open} aria-controls={listboxId} aria-activedescendant={activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined} aria-autocomplete="list" autoComplete="off" placeholder={placeholder} inputSize="lg" className="h-12 bg-background pl-12 pr-11 text-base" />
         {value ? <button type="button" onClick={() => { onValueChange(""); setActiveIndex(-1); inputRef.current?.focus(); }} aria-label={clearLabel} className="absolute right-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-control text-muted hover:bg-surface hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary"><X aria-hidden="true" className="size-4" /></button> : null}
       </div>
-      <Button type="submit" size="lg" className="h-12 sm:px-6">{submitLabel}</Button>
+      <Button type="submit" size="lg" className="bg-gradient-active h-12 border-0 text-white hover:opacity-95 sm:px-6">{submitLabel}</Button>
     </form>
     {open ? <div className="absolute left-0 right-0 top-[calc(100%+0.5rem)] overflow-hidden rounded-card border border-border bg-surface-elevated text-left shadow-xl">
       <div id={listboxId} role="listbox" aria-label={suggestionsLabel} className="max-h-[min(420px,50vh)] overflow-y-auto overscroll-contain p-2">

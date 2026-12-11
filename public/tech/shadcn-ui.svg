@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+
+<svg width="100%" height="100%" viewBox="0 0 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g id="ZonaLogo.com">
+        <rect x="0" y="0" width="256" height="256" style="fill:none;"/>
+        <g transform="matrix(0.484387,-0.484266,0.878276,0.878495,-39.419405,82.070029)">
+            <path d="M232,167C232,174.175 221.435,180 208.423,180L42.577,180C29.565,180 19,174.175 19,167C19,159.825 29.565,154 42.577,154L208.423,154C221.435,154 232,159.825 232,167Z" style="fill:white;"/>
+        </g>
+        <g transform="matrix(0.822415,-0.82221,0.878276,0.878495,-133.84194,72.482013)">
+            <path d="M232,167C232,174.175 225.778,180 218.114,180L32.886,180C25.222,180 19,174.175 19,167C19,159.825 25.222,154 32.886,154L218.114,154C225.778,154 232,159.825 232,167Z" style="fill:white;"/>
+        </g>
+    </g>
+</svg>

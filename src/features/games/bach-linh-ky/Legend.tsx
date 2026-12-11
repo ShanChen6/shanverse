@@ -60,7 +60,7 @@ export function Legend() {
         <ul className="grid grid-cols-2 gap-2 pt-1">
           {[...PARTNERS, ...RIVALS].map(([a, b]) => {
             const src = pairSrc(a, b);
-            const names = `${monster(a).name[lang]} · ${monster(b).name[lang]}`;
+            const names = `${monster(a).name[lang]} & ${monster(b).name[lang]}`;
             return src ? (
               <li key={`${a}-${b}`} className="space-y-1">
                 <img src={src} alt={names} width={960} height={540} className="aspect-video w-full rounded-control object-cover" loading="lazy" decoding="async" />

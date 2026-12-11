@@ -8,7 +8,8 @@ export type BlogFilterOption = {
   count: number;
 };
 
-function fallbackSlug(value: string) {
+/** URL slug for a category or tag name without its own Notion slug. */
+export function fallbackSlug(value: string) {
   return normalizeSearchText(value).replace(/\s+/gu, "-");
 }
 

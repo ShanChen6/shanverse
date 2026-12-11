@@ -1,4 +1,5 @@
 import * as React from "react";
+import { ArrowLeft, ArrowRight, Ellipsis } from "lucide-react";
 import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
 
 import type { Translate } from "@/i18n/messages";
@@ -72,12 +73,13 @@ export function Pagination({
         aria-disabled={!canGoPrev}
         tabIndex={!canGoPrev ? -1 : undefined}
         className={cn(
-          "inline-flex min-h-11 items-center justify-center rounded-control border border-border px-3 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-primary",
+          "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-primary",
           canGoPrev
             ? "hover:bg-surface text-foreground"
             : "pointer-events-none text-muted opacity-60",
         )}
       >
+        <ArrowLeft aria-hidden="true" className="size-4" />
         {labels.previous}
       </Link>
 
@@ -85,8 +87,8 @@ export function Pagination({
         {pages.map((page, index) => {
           if (page === "dots") {
             return (
-              <li key={`dots-${index}`} className="px-2 text-muted">
-                ...
+              <li key={`dots-${index}`} aria-hidden="true" className="inline-flex h-11 w-8 items-center justify-center text-muted sm:h-10">
+                <Ellipsis className="size-4" />
               </li>
             );
           }
@@ -100,9 +102,9 @@ export function Pagination({
                 aria-label={labels.page(page)}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-control border px-3 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-primary",
+                  "inline-flex size-11 items-center justify-center rounded-full border text-sm tabular-nums transition-colors focus-visible:ring-2 focus-visible:ring-primary sm:size-10",
                   isActive
-                    ? "border-primary/30 bg-primary/10 text-primary"
+                    ? "border-transparent bg-gradient-active font-semibold text-white"
                     : "border-border text-foreground hover:bg-surface",
                 )}
               >
@@ -118,13 +120,14 @@ export function Pagination({
         aria-disabled={!canGoNext}
         tabIndex={!canGoNext ? -1 : undefined}
         className={cn(
-          "inline-flex min-h-11 items-center justify-center rounded-control border border-border px-3 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-primary",
+          "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-primary",
           canGoNext
             ? "hover:bg-surface text-foreground"
             : "pointer-events-none text-muted opacity-60",
         )}
       >
         {labels.next}
+        <ArrowRight aria-hidden="true" className="size-4" />
       </Link>
     </nav>
   );

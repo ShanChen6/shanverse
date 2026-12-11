@@ -59,7 +59,7 @@ export function BlogComments() {
     <section
       ref={containerRef}
       aria-labelledby="blog-comments-heading"
-      className="mx-auto w-full max-w-4xl min-w-0 space-y-5 border-t border-border pt-10"
+      className="w-full max-w-[720px] min-w-0 space-y-5 border-t border-border pt-10"
     >
       <div className="flex items-center gap-2">
         <MessageCircle aria-hidden="true" className="size-5 text-primary" />

@@ -1,6 +1,6 @@
 import type { Project } from "@/types/project";
 
-export const PROJECTS_PER_PAGE = 6;
+export const PROJECTS_PER_PAGE = 9;
 
 export type ProjectSearchParams = Record<string, string | string[] | undefined>;
 

@@ -30,7 +30,7 @@ export function GameDifficultyPicker<T extends string>({
           onClick={() => onChange(option.id)}
           className={cn(
             "min-h-9 rounded-control px-3 py-1.5 text-sm font-semibold text-foreground-secondary transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary",
-            value === option.id && "bg-primary text-primary-foreground hover:text-primary-foreground",
+            value === option.id && "bg-gradient-active text-white hover:text-white",
           )}
         >
           {option.label}

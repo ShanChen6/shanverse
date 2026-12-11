@@ -3,19 +3,19 @@ import { PageContainer, PageHeader } from "@/components/layout";
 import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
 import * as React from "react";
 import { Suspense } from "react";
-import { ArrowUpRight, BriefcaseBusiness, Layers3, Search, Sparkles, X } from "lucide-react";
+import { BriefcaseBusiness } from "lucide-react";
 
 import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { EmptyState } from "@/components/common/EmptyState";
 import { Tianwu, TianwuShip } from "@/components/mascot/Tianwu";
 import { Pagination, paginationLabels } from "@/components/layout/pagination";
-import { Input } from "@/components/ui/input";
+import { chipClassName } from "@/components/ui/chip";
+import { SectionHeader } from "@/components/layout/SectionHeader";
+import { ProjectCaseStudyRows } from "@/features/projects/components/ProjectCaseStudyRows";
 import { ROUTES } from "@/constants/routes";
 import { ProjectCard } from "@/features/home/common/ProjectCard";
 import { getProjectData } from "@/features/projects/project-data";
-import { filterProjects, parseProjectQuery, PROJECTS_PER_PAGE, projectHref, showProjectTools, type ProjectSearchParams, uniqueNames } from "@/features/projects/project-query";
-import { cn } from "@/lib/cn";
-import { localizeHref } from "@/i18n/config";
+import { filterProjects, parseProjectQuery, PROJECTS_PER_PAGE, projectHref, type ProjectSearchParams, uniqueNames } from "@/features/projects/project-query";
 import { getTranslator } from "@/i18n/server";
 import { ProjectsDataSkeleton } from "@/components/common/PageSkeletons";
 import { buildPageMetadata } from "@/config/seo.config";
@@ -25,131 +25,71 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({ locale, path: "/projects", title: t("metadata.projectsTitle"), description: t("projects.description"), keywords: ["software projects", "web development", "case studies"] });
 }
 
-const filterClass = "inline-flex min-w-0 items-center rounded-control border px-3.5 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-const activeClass = "border-primary/30 bg-primary/10 text-primary";
-const idleClass = "border-border bg-surface text-foreground-secondary hover:border-primary/40 hover:text-primary";
 const textLinkClass = "rounded-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-primary";
 
 async function ProjectsDataSection({ query }: { query: ReturnType<typeof parseProjectQuery> }) {
-  const { locale, t } = await getTranslator();
+  const { t } = await getTranslator();
   const data = await getProjectData();
-  const technologies = uniqueNames(data.projects.flatMap((project) => project.techStack));
-  const tags = uniqueNames(data.projects.flatMap((project) => project.tags));
-  const filteredProjects = filterProjects(data.projects, query);
-  const featuredProject = filteredProjects.find((project) => project.featured);
-  const gridProjects = featuredProject ? filteredProjects.filter((project) => project.id !== featuredProject.id) : filteredProjects;
+  const statuses = uniqueNames(data.projects.map((project) => project.status ?? ""));
+  const filtered = filterProjects(data.projects, { ...query, q: "", tech: "", tag: "" });
+  // Featured = up to three ticked projects, shown only when no status is picked; a status chip
+  // hides Featured and pages every matching project.
+  const featured = query.status ? [] : data.projects.filter((project) => project.featured).slice(0, 3);
+  const featuredIds = new Set(featured.map((project) => project.id));
+  const gridProjects = filtered.filter((project) => !featuredIds.has(project.id));
   const totalPages = Math.max(1, Math.ceil(gridProjects.length / PROJECTS_PER_PAGE));
   const currentPage = Math.min(query.page, totalPages);
   const pageProjects = gridProjects.slice((currentPage - 1) * PROJECTS_PER_PAGE, currentPage * PROJECTS_PER_PAGE);
-  const statuses = uniqueNames(data.projects.map((project) => project.status ?? ""));
-  const hasFilters = Boolean(query.q || query.tech || query.tag || query.status);
-  const showTools = showProjectTools(data.projects.length, hasFilters);
+
+  if (data.hasError) {
+    return (
+      <section role="status" className="rounded-card border border-border bg-surface px-6 py-16 text-center shadow-card">
+        <BriefcaseBusiness aria-hidden="true" className="mx-auto mb-4 size-10 text-work" />
+        <h2 className="text-2xl font-semibold">{t("projects.loadErrorTitle")}</h2>
+        <p className="mx-auto mb-6 mt-3 max-w-lg text-foreground-secondary">{t("errors.dataUnavailable")}</p>
+        <Link href={projectHref(query)} className={textLinkClass}>{t("common.retry")}</Link>
+      </section>
+    );
+  }
 
   return (
     <>
-        {!data.hasError && showTools && (
-          <dl aria-label={t("projects.statsLabel")} className="grid grid-cols-3 gap-2 sm:gap-3">
-            {[
-              [String(data.projects.length), t("projects.statsPublished")],
-              [String(technologies.length), t("projects.statsTechnologies")],
-              [String(data.projects.filter((project) => project.featured).length), t("projects.statsFeatured")],
-            ].map(([value, label]) => (
-              <div key={label} className="rounded-card border border-border bg-surface shadow-card p-3 sm:p-5">
-                <dd className="text-2xl font-bold text-primary sm:text-3xl">{value}</dd>
-                <dt className="mt-1 text-xs text-foreground-secondary sm:text-sm">{label}</dt>
-              </div>
-            ))}
-          </dl>
-        )}
+      {statuses.length > 1 ? (
+        <nav aria-label={t("projects.statusFilter")} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          <Link href={projectHref(query, { status: "", page: 1 })} aria-current={!query.status ? "true" : undefined} className={chipClassName(!query.status)}>{t("common.all")}</Link>
+          {statuses.map((status) => {
+            const active = query.status.toLowerCase() === status.toLowerCase();
+            return <Link key={status} href={projectHref(query, { status: active ? "" : status, page: 1 })} aria-current={active ? "true" : undefined} className={chipClassName(active)}>{status}</Link>;
+          })}
+        </nav>
+      ) : null}
 
-        {showTools ? <section aria-label={t("projects.searchSection")} className="space-y-6">
-          <form action={localizeHref(ROUTES.PROJECTS, locale)} method="get" role="search" className="flex flex-col gap-3 sm:flex-row">
-            <div className="relative flex-1">
-              <label htmlFor="project-search" className="sr-only">{t("projects.searchLabel")}</label>
-              <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-3.5 size-5 text-muted" />
-              <Input key={query.q} id="project-search" name="q" type="search" defaultValue={query.q} placeholder={t("projects.searchPlaceholder")} className="h-12 pl-12" />
-            </div>
-            {query.tech && <input type="hidden" name="tech" value={query.tech} />}
-            {query.tag && <input type="hidden" name="tag" value={query.tag} />}
-            {query.status && <input type="hidden" name="status" value={query.status} />}
-            <button type="submit" className="inline-flex h-12 items-center justify-center gap-2 rounded-control border border-primary/30 bg-primary/10 px-6 text-sm font-semibold text-primary transition-colors hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-primary">{t("blog.searchButton")} <ArrowUpRight aria-hidden="true" className="size-4" /></button>
-          </form>
+      {featured.length && currentPage === 1 ? (
+        <section aria-labelledby="featured-project-heading">
+          <SectionHeader titleId="featured-project-heading" eyebrow={t("projects.featuredEyebrow")} title={t("projects.featured")} description={t("projects.featuredDescription")} />
+          <ProjectCaseStudyRows projects={featured} className="mt-6" />
+        </section>
+      ) : null}
 
-          <nav aria-label={t("projects.filtersLabel")} className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-            <Link href={projectHref(query, { tech: "", tag: "", status: "", page: 1 })} aria-current={!query.tech && !query.tag && !query.status ? "true" : undefined} className={cn(filterClass, "shrink-0", !query.tech && !query.tag && !query.status ? activeClass : idleClass)}>{t("common.all")}</Link>
-            {[
-              { key: "status" as const, label: t("projects.status"), values: statuses },
-              { key: "tech" as const, label: t("projects.techStack"), values: technologies },
-              { key: "tag" as const, label: t("blog.tags"), values: tags },
-            ].filter((group) => group.values.length > 0).map((group) => (
-              <React.Fragment key={group.key}>
-                <span aria-hidden="true" className="ml-2 shrink-0 text-xs font-semibold uppercase tracking-wider text-muted">{group.label}</span>
-                {group.values.map((value) => {
-                  const active = query[group.key].toLowerCase() === value.toLowerCase();
-                  return (
-                    <Link key={`${group.key}-${value}`} href={projectHref(query, { [group.key]: active ? "" : value, page: 1 })} aria-current={active ? "true" : undefined} aria-label={`${group.label}: ${value}`} className={cn(filterClass, "shrink-0", active ? activeClass : idleClass)}>
-                      <span className="whitespace-nowrap">{value}</span>
-                    </Link>
-                  );
-                })}
-              </React.Fragment>
-            ))}
-          </nav>
-
-          {hasFilters && (
-            <div className="flex flex-wrap items-center gap-3 text-sm">
-              <span className="text-foreground-secondary">{t("projects.filters")}</span>
-              {(["q", "tech", "tag", "status"] as const).filter((key) => query[key]).map((key) => (
-                <Link key={key} href={projectHref(query, { [key]: "", page: 1 })} aria-label={t("projects.removeFilter", { value: `${key}: ${query[key]}` })} className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-control border border-border bg-surface px-3 py-1.5 hover:border-primary/40 focus-visible:ring-2 focus-visible:ring-primary"><span className="break-words [overflow-wrap:anywhere]">{query[key]}</span><X aria-hidden="true" className="size-3.5" /></Link>
-              ))}
-              <Link href={ROUTES.PROJECTS} className={textLinkClass}>{t("common.clearAll")}</Link>
-            </div>
+      {filtered.length === 0 ? (
+        <EmptyState
+          illustration={data.projects.length === 0 ? <TianwuShip className="h-auto w-full" /> : <Tianwu pose="determined" className="h-auto w-full" />}
+          note={data.projects.length === 0 ? t("mascot.emptyComing") : t("mascot.emptySearching")}
+          title={data.projects.length === 0 ? t("projects.emptyNoneTitle") : t("projects.emptyNoMatchTitle")}
+          description={data.projects.length === 0 ? t("projects.emptyNoneDescription") : t("projects.emptyNoMatchDescription")}
+          action={query.status ? <Link href={ROUTES.PROJECTS} className={textLinkClass}>{t("blog.clearFilters")}</Link> : undefined}
+        />
+      ) : pageProjects.length ? (
+        <section aria-labelledby="project-grid-heading" className="space-y-6">
+          {query.status ? (
+            <h2 id="project-grid-heading" className="text-xl font-bold tracking-tight">{t("projects.resultsTitle", { status: query.status })}</h2>
+          ) : (
+            <SectionHeader titleId="project-grid-heading" eyebrow={t("projects.otherEyebrow")} title={t("projects.otherProjects")} description={t("projects.otherDescription")} />
           )}
-        </section> : null}
-
-        {data.hasError ? (
-          <section role="status" className="rounded-card border border-border bg-surface shadow-card px-6 py-16 text-center">
-            <BriefcaseBusiness aria-hidden="true" className="mx-auto mb-4 size-10 text-primary" />
-            <h2 className="text-2xl font-semibold">{t("projects.loadErrorTitle")}</h2>
-            <p className="mx-auto mb-6 mt-3 max-w-lg text-foreground-secondary">{t("errors.dataUnavailable")}</p>
-            <Link href={projectHref(query)} className={textLinkClass}>{t("common.retry")}</Link>
-          </section>
-        ) : (
-          <>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-5">
-              <p role="status" className="text-sm text-foreground-secondary">{t(filteredProjects.length === 1 ? "projects.foundOne" : "projects.foundOther", { count: filteredProjects.length })}</p>
-              {filteredProjects.length > 0 && <p className="text-xs text-muted">{t("blog.newest")} · {t("blog.pageOf", { page: currentPage, total: totalPages })}</p>}
-            </div>
-
-            {featuredProject && currentPage === 1 && (
-              <section aria-labelledby="featured-project-heading" className="space-y-5">
-                <h2 id="featured-project-heading" className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><Sparkles aria-hidden="true" className="size-5 text-primary" /> {t("projects.featured")}</h2>
-                <ProjectCard project={featuredProject} variant="featured" />
-              </section>
-            )}
-
-            <div className="min-w-0">
-              <div className="min-w-0 space-y-8">
-                {filteredProjects.length === 0 ? (
-                  <EmptyState
-                    illustration={data.projects.length === 0 ? <TianwuShip className="h-auto w-full" /> : <Tianwu pose="determined" className="h-auto w-full" />}
-                    note={data.projects.length === 0 ? t("mascot.emptyComing") : t("mascot.emptySearching")}
-                    title={data.projects.length === 0 ? t("projects.emptyNoneTitle") : t("projects.emptyNoMatchTitle")}
-                    description={data.projects.length === 0 ? t("projects.emptyNoneDescription") : t("projects.emptyNoMatchDescription")}
-                    action={hasFilters ? <Link href={ROUTES.PROJECTS} className={textLinkClass}>{t("blog.clearFilters")}</Link> : undefined}
-                  />
-                ) : pageProjects.length > 0 ? (
-                  <section aria-labelledby="project-grid-heading" className="space-y-5">
-                    <h2 id="project-grid-heading" className="flex items-center gap-2 text-2xl font-semibold tracking-tight"><Layers3 aria-hidden="true" className="size-5 text-primary" /> {t("projects.otherProjects")}</h2>
-                    <div className="grid grid-fill-last gap-6 sm:grid-cols-2 lg:grid-cols-3">{pageProjects.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
-                  </section>
-                ) : null}
-                <Pagination currentPage={currentPage} totalPages={totalPages} hrefBuilder={(page) => projectHref(query, { page })} labels={paginationLabels(t)} className="justify-center border-t border-border pt-6" />
-              </div>
-            </div>
-          </>
-        )}
-
+          <div className="grid grid-fill-last gap-6 sm:grid-cols-2 lg:grid-cols-3">{pageProjects.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
+          <Pagination currentPage={currentPage} totalPages={totalPages} hrefBuilder={(page) => projectHref(query, { page })} labels={paginationLabels(t)} className="justify-center border-t border-border pt-6" />
+        </section>
+      ) : null}
     </>
   );
 }
@@ -159,7 +99,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   const { t } = await getTranslator();
   return <PageContainer>
     <Breadcrumb items={[{ label: t("common.home"), href: ROUTES.HOME }, { label: t("common.projects") }]} />
-    <PageHeader title={t("projects.title")} description={t("projects.description")} />
+    <PageHeader eyebrow={t("projects.pageEyebrow")} title={t("projects.title")} description={t("projects.description")} />
     <Suspense fallback={<ProjectsDataSkeleton label={t("common.loadingProjects")} />}><ProjectsDataSection query={query} /></Suspense>
   </PageContainer>;
 }

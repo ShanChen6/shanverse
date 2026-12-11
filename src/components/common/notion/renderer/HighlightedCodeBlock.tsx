@@ -2,6 +2,7 @@ import * as React from "react";
 import { codeToTokens, type BundledLanguage } from "shiki";
 
 import { CopyCodeButton } from "@/components/common/markdown/copy-code-button";
+import { CollapsibleCode } from "./CollapsibleCode";
 import { notionMessages, type NotionLocale } from "../notion-messages";
 
 const LANGUAGE_ALIASES: Record<string, string> = {
@@ -38,9 +39,11 @@ export async function HighlightedCodeBlock({ code, language, fileName, locale = 
         <div className="min-w-0 text-xs"><span className="font-semibold text-foreground">{fileName || "Code"}</span><span className="ml-2 uppercase text-muted">{language || safeLanguage}</span></div>
         <CopyCodeButton code={code} copyLabel={labels.copyCode} copiedLabel={labels.copied} />
       </figcaption>
+      <CollapsibleCode lineCount={lines.length} showAllLabel={labels.showAllLines} showLessLabel={labels.showLess}>
       <div className="max-w-full overflow-x-auto bg-background text-sm">
         <pre className="min-w-max p-4 font-mono leading-6"><code>{lines.map((line, lineIndex) => <span key={lineIndex} className="block"><span aria-hidden="true" className="mr-5 inline-block w-6 select-none text-right text-muted/70">{lineIndex + 1}</span>{line.map((token, tokenIndex) => <span key={tokenIndex} className="shiki-token" style={token.htmlStyle as React.CSSProperties}>{token.content}</span>) || " "}</span>)}</code></pre>
       </div>
+      </CollapsibleCode>
     </figure>
   );
 }
