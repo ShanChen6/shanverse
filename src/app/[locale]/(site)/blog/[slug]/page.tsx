@@ -7,9 +7,13 @@ import {
   ArrowLeft,
   CalendarDays,
   Clock,
+  Eye,
+  Folder,
   Languages,
   RefreshCw,
+  UserRound,
 } from "lucide-react";
+import { DetailFacts } from "@/components/layout/DetailFacts";
 
 import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { ROUTES } from "@/constants/routes";
@@ -270,20 +274,39 @@ export default async function BlogDetailPage({ params }: Props) {
             </div>
           )}
           </div>
-          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)] min-[90rem]:grid-cols-[200px_minmax(0,720px)_280px]">
-            <aside aria-label={t("blog.share")} className="sticky top-24 hidden flex-col items-start gap-4 self-start min-[90rem]:flex">
-              <Link href={ROUTES.BLOG} className="tap-area inline-flex items-center gap-1.5 rounded-control text-sm font-semibold text-write focus-visible:ring-2 focus-visible:ring-primary">
-                <ArrowLeft aria-hidden="true" className="size-4" />
-                {t("blog.allArticles")}
-              </Link>
-              <p className="inline-flex items-center gap-2 text-sm text-foreground-secondary">
-                <Clock aria-hidden="true" className="size-4" />
-                {t("blog.readingTime", { minutes: readingMinutes })}
-              </p>
-              <div className="w-full border-t border-border pt-4 [&>div>span:first-child]:w-full [&>div>span:first-child]:pb-1">
-                <SharePost title={post.title} description={post.excerpt} canonicalUrl={canonical} slug={post.slug} />
-              </div>
-            </aside>
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)] min-[90rem]:grid-cols-[240px_minmax(0,720px)_280px]">
+            <DetailFacts
+              label={post.title}
+              back={{ href: ROUTES.BLOG, label: t("blog.allArticles") }}
+              accentClassName="text-write"
+              facts={[
+                { icon: UserRound, label: t("blog.writtenBy"), value: post.authorName ?? "Shanverse" },
+                { icon: CalendarDays, label: t("blog.factPublished"), value: <time dateTime={publishedDate}>{displayDate(publishedDate)}</time> },
+                ...(!sameDay(publishedDate, post.updatedAt) ? [{ icon: RefreshCw, label: t("common.updatedLabel"), value: <time dateTime={post.updatedAt}>{displayDate(post.updatedAt)}</time> }] : []),
+                { icon: Clock, label: t("blog.factReadingTime"), value: t("blog.readingTime", { minutes: readingMinutes }) },
+                { icon: Eye, label: t("blog.factViews"), value: <BlogViewCount compact /> },
+                ...(post.category ? [{ icon: Folder, label: t("blog.factCategory"), value: <Link href={`${ROUTES.BLOG}?category=${encodeURIComponent(fallbackSlug(post.category))}`} className="hover:text-write focus-visible:ring-2 focus-visible:ring-primary">{post.category}</Link> }] : []),
+              ]}
+              sections={[
+                post.tags.length > 0 && {
+                  title: t("blog.tags"),
+                  content: (
+                    <ul className="flex flex-wrap gap-1.5">
+                      {post.tags.map((tag) => (
+                        <li key={tag}><Link href={ROUTES.BLOG_TAG(fallbackSlug(tag))} className="inline-flex min-h-7 items-center rounded-full border border-border bg-surface-elevated px-2.5 text-xs text-foreground-secondary transition-colors hover:border-write/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary">{tag}</Link></li>
+                      ))}
+                    </ul>
+                  ),
+                },
+                {
+                  content: (
+                    <div className="[&>div>span:first-child]:w-full [&>div>span:first-child]:pb-1.5 [&>div>span:first-child]:text-xs">
+                      <SharePost title={post.title} description={post.excerpt} canonicalUrl={canonical} slug={post.slug} />
+                    </div>
+                  ),
+                },
+              ]}
+            />
             <div className="min-w-0 space-y-10">
             <BlogViewContent>
               {summary || post.excerpt ? (

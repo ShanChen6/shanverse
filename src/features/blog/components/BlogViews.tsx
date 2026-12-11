@@ -25,7 +25,8 @@ export function BlogViewProvider({ slug, children }: { slug: string; children: R
   return <BlogViewsContext.Provider value={session}>{children}</BlogViewsContext.Provider>;
 }
 
-export function BlogViewCount() {
+/** Views with icon and "views" text; `compact` shows just the number (for a labelled fact row). */
+export function BlogViewCount({ compact = false }: { compact?: boolean } = {}) {
   const session = useBlogViews();
   const { views, status } = React.useSyncExternalStore(
     session.subscribe,
@@ -41,6 +42,15 @@ export function BlogViewCount() {
     : status === "loading"
       ? t("blog.viewsLoading")
       : undefined;
+
+  if (compact) {
+    return (
+      <span title={feedback} aria-live="polite">
+        {views === null ? "—" : new Intl.NumberFormat(locale).format(views)}
+        {feedback ? <span className="sr-only">{feedback}</span> : null}
+      </span>
+    );
+  }
 
   return (
     <span className="inline-flex items-center gap-2" title={feedback} aria-live="polite">
