@@ -19,7 +19,10 @@ export const notionPropertyNames = {
 		"readTime",
 		"readingTime",
 	],
-	publishedAt: ["Published Date", "Publish Date", "Date", "publishedAt"],
+	// Blog uses "Created Date" as the publish date.
+	publishedAt: ["Created Date", "Published Date", "Publish Date", "Date", "publishedAt"],
+	// Blog "Updated Date"; falls back to the page's last edit time when empty.
+	updatedAt: ["Updated Date", "updatedAt"],
 	published: ["Published", "published"],
 	featured: ["Featured", "featured"],
 	githubUrl: ["GitHub", "Github", "githubUrl", "GitHub URL"],

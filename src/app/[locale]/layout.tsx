@@ -10,7 +10,9 @@ import { RuntimeConfigProvider } from "@/providers/RuntimeConfigProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import CursorTrail from "@/components/ui/CursorTrail";
 import { buildAbsoluteUrl, SEO_CONFIG } from "@/config/seo.config";
-import "../styles/globals.css";
+import { enabledLocales, isEnabledLocale } from "@/i18n/config";
+import { notFound } from "next/navigation";
+import "@/styles/globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -57,6 +59,11 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// Every page is built ahead of time per enabled language.
+export function generateStaticParams() {
+  return enabledLocales.map((locale) => ({ locale }));
+}
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -65,10 +72,14 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }>) {
   const locale = await getLocale();
+  // The proxy already redirects other languages; this guards direct hits that skip it.
+  if (!isEnabledLocale((await params).locale)) notFound();
   const socialLinks = getSocialLinks();
   const currentYear = new Date().getUTCFullYear();
   return (

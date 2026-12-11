@@ -31,6 +31,11 @@ import { getTranslator } from "@/i18n/server";
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Each projects page is rendered on its first visit, then served from the cache and refreshed with the Notion data.
+export function generateStaticParams(): Array<{ slug: string }> {
+  return [];
+}
+
 function safeExternalUrl(value: string | null) {
   if (!value) return null;
   try {

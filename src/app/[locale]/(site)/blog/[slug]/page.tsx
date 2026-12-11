@@ -45,6 +45,11 @@ import { splitReferences, splitSummary } from "@/features/blog/post-sections";
 import { ReferenceList } from "@/features/blog/components/ReferenceList";
 
 type Props = { params: Promise<{ slug: string }> };
+
+// Each posts page is rendered on its first visit, then served from the cache and refreshed with the Notion data.
+export function generateStaticParams(): Array<{ slug: string }> {
+  return [];
+}
 function articleUrl(slug: string): string {
   return buildBlogPostCanonicalUrl(slug);
 }

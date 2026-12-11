@@ -8,7 +8,6 @@ export type Locale = (typeof locales)[number];
 export const enabledLocales: readonly Locale[] = ["en"];
 export const defaultLocale: Locale = "en";
 export const localeCookie = "shanverse-locale";
-export const localeHeader = "x-shanverse-locale";
 
 export function isLocale(value: string | null | undefined): value is Locale {
   return locales.includes(value as Locale);

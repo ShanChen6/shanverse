@@ -1,35 +1,33 @@
-import type { Metadata } from "next";
-import { PageContainer, PageHeader } from "@/components/layout";
-import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
+"use client";
+
 import * as React from "react";
-import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { BriefcaseBusiness } from "lucide-react";
 
-import { Breadcrumb } from "@/components/layout/breadcrumb";
 import { EmptyState } from "@/components/common/EmptyState";
-import { Tianwu, TianwuShip } from "@/components/mascot/Tianwu";
+import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
 import { Pagination, paginationLabels } from "@/components/layout/pagination";
-import { chipClassName } from "@/components/ui/chip";
 import { SectionHeader } from "@/components/layout/SectionHeader";
-import { ProjectCaseStudyRows } from "@/features/projects/components/ProjectCaseStudyRows";
+import { Tianwu, TianwuShip } from "@/components/mascot/Tianwu";
+import { chipClassName } from "@/components/ui/chip";
 import { ROUTES } from "@/constants/routes";
 import { ProjectCard } from "@/features/home/common/ProjectCard";
-import { getProjectData } from "@/features/projects/project-data";
-import { filterProjects, parseProjectQuery, PROJECTS_PER_PAGE, projectHref, type ProjectSearchParams, uniqueNames } from "@/features/projects/project-query";
-import { getTranslator } from "@/i18n/server";
-import { ProjectsDataSkeleton } from "@/components/common/PageSkeletons";
-import { buildPageMetadata } from "@/config/seo.config";
+import { filterProjects, parseProjectQuery, PROJECTS_PER_PAGE, projectHref, uniqueNames } from "@/features/projects/project-query";
+import { useI18n } from "@/i18n/client";
+import type { Project } from "@/types/project";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { locale, t } = await getTranslator();
-  return buildPageMetadata({ locale, path: "/projects", title: t("metadata.projectsTitle"), description: t("projects.description"), keywords: ["software projects", "web development", "case studies"] });
-}
+export type ProjectResultsData = { projects: Project[]; hasError: boolean };
 
 const textLinkClass = "rounded-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-primary";
 
-async function ProjectsDataSection({ query }: { query: ReturnType<typeof parseProjectQuery> }) {
-  const { t } = await getTranslator();
-  const data = await getProjectData();
+/**
+ * Status chips, Featured rows and the paged grid for /projects. The page is static, so ?status and
+ * ?page are read in the browser; the prerendered HTML shows the unfiltered first page.
+ * featuredRows is the server-rendered case-study block for the Featured projects.
+ */
+export function ProjectResults({ data, featuredRows, params = {} }: { data: ProjectResultsData; featuredRows: React.ReactNode; params?: Record<string, string> }) {
+  const { t } = useI18n();
+  const query = parseProjectQuery(params);
   const statuses = uniqueNames(data.projects.map((project) => project.status ?? ""));
   const filtered = filterProjects(data.projects, { ...query, q: "", tech: "", tag: "" });
   // Featured = up to three ticked projects, shown only when no status is picked; a status chip
@@ -67,7 +65,7 @@ async function ProjectsDataSection({ query }: { query: ReturnType<typeof parsePr
       {featured.length && currentPage === 1 ? (
         <section aria-labelledby="featured-project-heading">
           <SectionHeader titleId="featured-project-heading" eyebrow={t("projects.featuredEyebrow")} title={t("projects.featured")} description={t("projects.featuredDescription")} />
-          <ProjectCaseStudyRows projects={featured} className="mt-6" />
+          {featuredRows}
         </section>
       ) : null}
 
@@ -94,12 +92,8 @@ async function ProjectsDataSection({ query }: { query: ReturnType<typeof parsePr
   );
 }
 
-export default async function ProjectsPage({ searchParams }: { searchParams: Promise<ProjectSearchParams> }) {
-  const query = parseProjectQuery(await searchParams);
-  const { t } = await getTranslator();
-  return <PageContainer>
-    <Breadcrumb items={[{ label: t("common.home"), href: ROUTES.HOME }, { label: t("common.projects") }]} />
-    <PageHeader eyebrow={t("projects.pageEyebrow")} title={t("projects.title")} description={t("projects.description")} />
-    <Suspense fallback={<ProjectsDataSkeleton label={t("common.loadingProjects")} />}><ProjectsDataSection query={query} /></Suspense>
-  </PageContainer>;
+/** Reads the query from the URL; render it inside <Suspense fallback={<ProjectResults ... />}>. */
+export function ProjectResultsFromUrl(props: { data: ProjectResultsData; featuredRows: React.ReactNode }) {
+  const searchParams = useSearchParams();
+  return <ProjectResults {...props} params={Object.fromEntries(searchParams)} />;
 }

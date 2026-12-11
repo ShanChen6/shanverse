@@ -360,7 +360,7 @@ export class NotionService {
 			readingTimeMinutes,
 			createdAt: page.created_time,
 			publishedAt: propertyDate(firstProperty(properties, notionPropertyNames.publishedAt)),
-			updatedAt: page.last_edited_time,
+			updatedAt: propertyDate(firstProperty(properties, notionPropertyNames.updatedAt)) ?? page.last_edited_time,
 			featured: propertyBoolean(firstProperty(properties, notionPropertyNames.featured)),
 			published: propertyBoolean(firstProperty(properties, notionPropertyNames.published)),
 			url: page.url,
