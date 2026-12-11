@@ -27,6 +27,7 @@ import {
 import { createSearchDocuments } from "@/features/search/create-search-documents";
 import { BlogSearchPanel } from "@/features/blog/components/BlogSearchPanel";
 import { PostCard } from "@/features/home/common/PostCard";
+import { PostsViewToggle } from "@/features/blog/components/PostsViewToggle";
 import { cn } from "@/lib/cn";
 import { getTranslator } from "@/i18n/server";
 import type { Translate } from "@/i18n/messages";
@@ -119,10 +120,10 @@ async function BlogDataSection({ query, t }: { query: ReturnType<typeof parseBlo
           {showFeatured ? (
             <section aria-labelledby="featured-heading" className="space-y-6">
               <SectionHeader titleId="featured-heading" eyebrow={t("blog.featuredEyebrow")} title={t("blog.featured")} description={t("blog.featuredDescription")} />
-              <div className={cn("grid gap-6", sidePosts.length && "lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]")}>
+              <div className={cn("grid gap-6", sidePosts.length && "lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]")}>
                 <PostCard post={leadPost} variant="lead" />
                 {sidePosts.length ? (
-                  <div className="grid gap-6">
+                  <div className="grid gap-6 sm:grid-cols-2 lg:auto-rows-fr lg:grid-cols-1">
                     {sidePosts.map((post) => <PostCard key={post.id} post={post} variant="side" />)}
                   </div>
                 ) : null}
@@ -141,7 +142,7 @@ async function BlogDataSection({ query, t }: { query: ReturnType<typeof parseBlo
                 <Link href="/blog" className={linkClass}>{t("blog.clearFilters")}</Link>
               </div>
             ) : (
-              <SectionHeader titleId="latest-heading" eyebrow={t("blog.latestEyebrow")} title={t("blog.latest")} description={t("blog.latestDescription")} />
+              <SectionHeader titleId="latest-heading" eyebrow={t("blog.latestEyebrow")} title={t("blog.latest")} description={t("blog.latestDescription")} action={filteredPosts.length ? <PostsViewToggle targetId="latest-posts" /> : null} />
             )}
 
             {filteredPosts.length === 0 ? (
@@ -158,7 +159,7 @@ async function BlogDataSection({ query, t }: { query: ReturnType<typeof parseBlo
                 ) : undefined}
               />
             ) : (
-              <div className="grid grid-fill-last gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div id="latest-posts" data-view="grid" className="grid grid-fill-last gap-4 sm:grid-cols-2 lg:grid-cols-3 data-[view=list]:grid-cols-1 data-[view=list]:gap-0 data-[view=list]:border-t data-[view=list]:border-border">
                 {pagePosts.map((post) => <PostCard key={post.id} post={post} />)}
               </div>
             )}

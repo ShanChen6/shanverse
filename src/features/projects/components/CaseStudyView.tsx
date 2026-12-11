@@ -1,4 +1,6 @@
 import * as React from "react";
+
+import { cn } from "@/lib/cn";
 import {
   Bot,
   ChartLine,
@@ -67,15 +69,17 @@ export function CaseStudyView({ study, headingIds, title, locale }: { study: Cas
   return (
     <NotionLightbox labels={notionMessages[locale]} className="space-y-10">
       {render(study.intro)}
-      {study.sections.map((section) => {
-        if (section.kind !== "features") return <React.Fragment key={section.heading.id}>{render([section.heading, ...section.blocks])}</React.Fragment>;
+      {study.sections.map((section, sectionIndex) => {
+        // A hairline between sections, as in posts (none above the first heading).
+        const divider = sectionIndex > 0 ? "border-t border-border pt-10" : undefined;
+        if (section.kind !== "features") return <section key={section.heading.id} className={divider}>{render([section.heading, ...section.blocks])}</section>;
         const { before, features, after } = splitFeatureList(section.blocks);
         return (
-          <section key={section.heading.id} className="space-y-5">
+          <section key={section.heading.id} className={cn("space-y-5", divider)}>
             {render([section.heading, ...before])}
             {features.length ? (
               <ul className="grid gap-3 sm:grid-cols-2">
-                {features.map((feature, index) => <FeatureCard key={feature.id} feature={feature} index={index} render={render} />)}
+                {features.map((feature) => <FeatureCard key={feature.id} feature={feature} render={render} />)}
               </ul>
             ) : null}
             {render(after)}
@@ -96,20 +100,17 @@ export function CaseStudyView({ study, headingIds, title, locale }: { study: Cas
   );
 }
 
-function FeatureCard({ feature, index, render }: { feature: ProjectFeature; index: number; render: (blocks: NotionContentBlock[]) => React.ReactNode }) {
+function FeatureCard({ feature, render }: { feature: ProjectFeature; render: (blocks: NotionContentBlock[]) => React.ReactNode }) {
   const Icon = featureIcon(feature.title);
   return (
-    <li className="flex gap-4 rounded-card border border-border bg-surface p-4">
-      <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-control border border-work/30 bg-work/10 text-work">
-        <Icon className="size-5" />
+    <li className="flex items-start gap-3 rounded-card border border-border bg-surface px-4 py-3.5">
+      <span aria-hidden="true" className="grid size-[34px] shrink-0 place-items-center rounded-control bg-surface-elevated text-work">
+        <Icon className="size-[18px]" />
       </span>
-      <div className="min-w-0 space-y-1">
-        <p className="flex items-baseline gap-2">
-          <span aria-hidden="true" className="font-mono text-xs tabular-nums text-muted">{String(index + 1).padStart(2, "0")}</span>
-          {feature.title ? <strong className="font-semibold text-foreground">{feature.title}</strong> : null}
-        </p>
+      <div className="min-w-0">
+        {feature.title ? <strong className="block font-semibold leading-snug text-foreground">{feature.title}</strong> : null}
         {feature.description.length ? (
-          <p className="text-sm leading-6 text-foreground-secondary"><NotionRichText items={feature.description} /></p>
+          <p className="mt-1 text-[0.90625rem] leading-6 text-foreground-secondary"><NotionRichText items={feature.description} /></p>
         ) : null}
         {feature.children.length ? <div className="text-sm">{render(feature.children)}</div> : null}
       </div>

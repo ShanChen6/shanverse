@@ -45,19 +45,19 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
   );
 }
 
-export function Footer() {
+export function Footer({ categories = [] }: { categories?: string[] }) {
   const { t } = useI18n();
   const { socialLinks, currentYear } = useRuntimeConfig();
 
   return (
     <footer className="relative bg-surface">
-      <span aria-hidden="true" className="bg-gradient-deep absolute inset-x-0 top-0 h-px opacity-70" />
+      <span aria-hidden="true" className="bg-gradient-deep absolute inset-x-0 top-0 h-px" />
       <div className="mx-auto max-w-page px-page py-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.5fr]">
           <div className="space-y-4">
             <BrandLogo large />
             <p className="max-w-xs text-sm leading-relaxed text-foreground-secondary">{t("footer.tagline")}</p>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground-secondary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-success/40 bg-success/10 px-3 py-1 text-xs font-medium text-success">
               <span aria-hidden="true" className="size-2 rounded-full bg-success" />
               {t("footer.availability")}
             </span>
@@ -72,7 +72,9 @@ export function Footer() {
           </nav>
 
           <Column title={t("footer.writing")}>
-            <li><Link href={ROUTES.BLOG} className={linkClass}>{t("footer.allArticles")}</Link></li>
+            {categories.length ? categories.map((name) => (
+              <li key={name}><Link href={`${ROUTES.BLOG}?category=${encodeURIComponent(name)}`} className={linkClass}>{name}</Link></li>
+            )) : <li><Link href={ROUTES.BLOG} className={linkClass}>{t("footer.allArticles")}</Link></li>}
             <li><a href="/rss.xml" className={linkClass}>{t("footer.rss")}</a></li>
           </Column>
 

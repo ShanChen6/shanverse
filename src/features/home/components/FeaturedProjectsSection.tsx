@@ -20,7 +20,7 @@ export async function FeaturedProjectsSection({ projects }: { projects: Project[
         tone="work"
         link={{ href: ROUTES.PROJECTS, label: t("home.allProjects") }}
       />
-      <ProjectCaseStudyRows projects={projects} className="mt-6" />
+      <ProjectCaseStudyRows projects={projects} className="mt-6" textFirst />
     </section>
   );
 }

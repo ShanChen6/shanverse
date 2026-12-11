@@ -3,6 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 
+import { StatusPill } from "@/components/common/StatusPill";
 import { FallbackCover } from "@/components/common/FallbackCover";
 import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
 import { ROUTES } from "@/constants/routes";
@@ -22,15 +23,15 @@ export function ProjectCard({ project }: { project: Project; variant?: "default"
 
   return (
     <article aria-label={project.title} className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-card border border-border bg-surface transition-colors hover:border-work/40">
-      <div data-card-media className="relative aspect-[16/10] overflow-hidden border-b border-border">
+      <div data-card-media className="relative aspect-video overflow-hidden border-b border-border">
         {image ? (
           <Image src={image} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-200 group-hover:scale-[1.03]" />
         ) : (
-          <FallbackCover kind="work" title={project.title} label={project.status ?? undefined} meta={shown.join(", ")} className="h-full transition-transform duration-200 group-hover:scale-[1.03]" />
+          <FallbackCover kind="work" title={project.title} label={t("projects.coverLabel")} meta={shown.join(", ")} className="absolute inset-0 aspect-auto transition-transform duration-200 group-hover:scale-[1.03]" />
         )}
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-3 p-5">
-        {project.status ? <span className="w-max rounded-control border border-border bg-surface-elevated px-2.5 py-0.5 text-xs font-medium text-foreground-secondary">{project.status}</span> : null}
+        {project.status ? <StatusPill status={project.status} /> : null}
         <h3 className="line-clamp-2 text-lg font-semibold leading-snug tracking-tight wrap-anywhere">
           <Link
             href={ROUTES.PROJECT_DETAIL(project.slug)}

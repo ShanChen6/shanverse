@@ -17,30 +17,29 @@ export async function ExperienceSection({ projects }: { projects: Project[] }) {
   const years = (from: number, to: number | null) => `${from} – ${to ?? t("about.present")}`;
 
   const item = (entry: ExperienceEntry) => (
-    <li key={entry.key} className="relative grid gap-2 pb-8 pl-8 last:pb-0 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6 sm:pl-0">
-      <span aria-hidden="true" className="absolute left-[5px] top-2 size-2.5 rounded-full bg-gradient-active ring-4 ring-background sm:left-[calc(8rem+1.5rem-5px)]" />
-      <p className="text-sm font-semibold tabular-nums text-work sm:pt-0.5">{years(entry.from, entry.to)}</p>
-      <div className="space-y-2 sm:pl-8">
-        <h3 className="text-lg font-semibold">{t(`about.experience.${entry.key}.role`)}</h3>
-        <p className="flex flex-wrap items-center gap-2 text-sm text-foreground-secondary">
+    <li key={entry.key} className="relative grid gap-1.5 pb-7 pl-7 last:pb-0 sm:grid-cols-[7.25rem_minmax(0,1fr)] sm:gap-8 sm:pl-0">
+      <span aria-hidden="true" className="absolute left-0 top-2 size-3 rounded-full border-2 border-work bg-background sm:left-[calc(8.25rem-6px)]" />
+      <p className="font-mono text-[0.8125rem] font-semibold tabular-nums text-work sm:pt-4 sm:text-right">{years(entry.from, entry.to)}</p>
+      <div className="rounded-card border border-border bg-surface px-5 py-4">
+        <h3 className="text-[1.0625rem] font-semibold">{t(`about.experience.${entry.key}.role`)}</h3>
+        <p className="mt-0.5 flex flex-wrap items-center gap-2.5 text-sm text-foreground-secondary">
           {t(`about.experience.${entry.key}.org`)}
-          <span className="rounded-full border border-border bg-surface-elevated px-2 py-0.5 text-xs font-medium">{t(`about.kinds.${entry.kind}`)}</span>
+          <span className="rounded-full border border-border px-2 py-0.5 text-xs text-muted">{t(`about.kinds.${entry.kind}`)}</span>
         </p>
-        <p className="text-sm leading-6 text-foreground-secondary">{t(`about.experience.${entry.key}.description`)}</p>
+        <p className="mt-2 text-[0.90625rem] leading-relaxed text-foreground-secondary">{t(`about.experience.${entry.key}.description`)}</p>
         {entry.keyProjects.length ? (
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">{t("about.keyProjects")}</span>
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-sm">
+            <span className="text-xs uppercase tracking-[0.06em] text-muted">{t("about.keyProjects")}</span>
             {entry.keyProjects.map((title) => {
               const project = bySlug.get(title.toLowerCase());
-              const chip = "inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 text-sm";
               return project ? (
-                <Link key={title} href={ROUTES.PROJECT_DETAIL(project.slug)} className={`${chip} group transition-colors hover:border-work/60 hover:text-work focus-visible:ring-2 focus-visible:ring-primary`}>
+                <Link key={title} href={ROUTES.PROJECT_DETAIL(project.slug)} className="group inline-flex items-center gap-1 rounded-sm font-semibold text-work focus-visible:ring-2 focus-visible:ring-primary">
                   {project.title} <ArrowRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Link>
-              ) : <span key={title} className={chip}>{title}</span>;
+              ) : <span key={title} className="font-semibold text-foreground-secondary">{title}</span>;
             })}
             {entry.countOtherProjects && others > 0 ? (
-              <Link href={ROUTES.PROJECTS} className="rounded-full px-2 py-1 text-sm font-medium text-work hover:underline focus-visible:ring-2 focus-visible:ring-primary">
+              <Link href={ROUTES.PROJECTS} className="rounded-full border border-border px-2.5 py-0.5 text-foreground-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary">
                 {t("about.moreProjects", { count: others })}
               </Link>
             ) : null}
@@ -50,7 +49,8 @@ export async function ExperienceSection({ projects }: { projects: Project[] }) {
     </li>
   );
 
-  const line = "relative before:absolute before:bottom-2 before:left-[9px] before:top-2 before:w-px before:bg-border sm:before:left-[calc(8rem+1.5rem)]";
+  // The gradient line runs through the ring dots, between the years and the cards.
+  const line = "relative before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-0.5 before:bg-[linear-gradient(#2A4A9E,#8E5446_60%,#D9AF62)] before:opacity-60 sm:before:left-[calc(8.25rem-1px)]";
   const shown = experience.slice(0, EXPERIENCE_VISIBLE);
   const rest = experience.slice(EXPERIENCE_VISIBLE);
 
@@ -66,14 +66,14 @@ export async function ExperienceSection({ projects }: { projects: Project[] }) {
           <ol className={`${line} mt-6`}>{rest.map(item)}</ol>
         </details>
       ) : null}
-      <div className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5 sm:flex-row sm:items-start sm:gap-8">
-        <p className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold"><GraduationCap aria-hidden="true" className="size-5 text-work" /> {t("about.educationLabel")}</p>
-        <ul className="grid flex-1 gap-3 sm:grid-cols-2">
+      <div className="flex flex-col gap-3 rounded-card border border-dashed border-border px-5 py-4 sm:flex-row sm:items-start sm:gap-5">
+        <p className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-work"><GraduationCap aria-hidden="true" className="size-4" /> {t("about.educationLabel")}</p>
+        <ul className="grid gap-2">
           {education.map((entry) => (
-            <li key={entry.key} className="space-y-0.5">
-              <p className="font-medium">{t(`about.education.${entry.key}.title`)}</p>
-              <p className="text-sm text-foreground-secondary">{t(`about.education.${entry.key}.org`)}</p>
-              <p className="text-xs tabular-nums text-muted">{years(entry.from, entry.to)}</p>
+            <li key={entry.key} className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
+              <b className="font-semibold">{t(`about.education.${entry.key}.title`)}</b>
+              <span className="text-foreground-secondary">{t(`about.education.${entry.key}.org`)}</span>
+              <span className="font-mono text-[0.8125rem] tabular-nums text-muted">{years(entry.from, entry.to)}</span>
             </li>
           ))}
         </ul>

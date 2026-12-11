@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Ellipsis } from "lucide-react";
+import { ArrowLeft, ArrowRight, Ellipsis } from "lucide-react";
 import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
 
 import type { Translate } from "@/i18n/messages";
@@ -73,12 +73,13 @@ export function Pagination({
         aria-disabled={!canGoPrev}
         tabIndex={!canGoPrev ? -1 : undefined}
         className={cn(
-          "inline-flex min-h-11 items-center justify-center rounded-full border border-border px-4 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-primary",
+          "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-primary",
           canGoPrev
             ? "hover:bg-surface text-foreground"
             : "pointer-events-none text-muted opacity-60",
         )}
       >
+        <ArrowLeft aria-hidden="true" className="size-4" />
         {labels.previous}
       </Link>
 
@@ -119,13 +120,14 @@ export function Pagination({
         aria-disabled={!canGoNext}
         tabIndex={!canGoNext ? -1 : undefined}
         className={cn(
-          "inline-flex min-h-11 items-center justify-center rounded-full border border-border px-4 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-primary",
+          "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-primary",
           canGoNext
             ? "hover:bg-surface text-foreground"
             : "pointer-events-none text-muted opacity-60",
         )}
       >
         {labels.next}
+        <ArrowRight aria-hidden="true" className="size-4" />
       </Link>
     </nav>
   );

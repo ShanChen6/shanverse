@@ -31,10 +31,10 @@ export async function AboutPageView() {
         <SectionHeader titleId="approach-heading" eyebrow={t("about.approachEyebrow")} title={t("about.approachTitle")} description={t("about.approachDescription")} tone="work" />
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {productPrinciples.map((key, index) => (
-            <li key={key} className="space-y-2 rounded-card border border-border bg-surface p-5">
-              <span aria-hidden="true" className="font-mono text-sm font-semibold tabular-nums text-work">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="font-semibold">{t(`about.principles.${key}.title`)}</h3>
-              <p className="text-sm leading-6 text-foreground-secondary">{t(`about.principles.${key}.description`)}</p>
+            <li key={key} className="rounded-card border border-border bg-surface p-5">
+              <span aria-hidden="true" className="text-gradient font-mono text-xl font-semibold leading-none tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="mb-1.5 mt-3 font-semibold">{t(`about.principles.${key}.title`)}</h3>
+              <p className="text-sm leading-relaxed text-foreground-secondary">{t(`about.principles.${key}.description`)}</p>
             </li>
           ))}
         </ol>
@@ -42,11 +42,10 @@ export async function AboutPageView() {
 
       <TianwuStorySection />
 
-      <section aria-labelledby="about-cta" className="relative overflow-hidden rounded-panel border border-border bg-surface p-6 sm:p-8">
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-deep" />
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <section aria-labelledby="about-cta" className="rounded-2xl border border-transparent p-6 [background:linear-gradient(var(--surface),var(--surface))_padding-box,linear-gradient(100deg,#2A4A9E,#8E5446_60%,#D9AF62)_border-box] sm:px-9 sm:py-8">
+        <div className="flex flex-col gap-5">
           <div className="space-y-2">
-            <h2 id="about-cta" className="text-2xl font-bold tracking-tight">{t("about.ctaTitle")}</h2>
+            <h2 id="about-cta" className="text-2xl font-bold tracking-tight sm:text-[1.75rem]">{t("about.ctaTitle")}</h2>
             <p className="max-w-xl text-foreground-secondary">{t("about.ctaDescription")}</p>
           </div>
           <div className="flex flex-wrap gap-3">

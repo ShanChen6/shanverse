@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { LayoutFrame } from "@/components/layout/LayoutFrame";
 import { MobileBottomNavigation } from "@/components/layout/MobileBottomNavigation";
@@ -15,7 +15,7 @@ export function LandingLayout({ children }: LandingLayoutProps) {
     <LayoutFrame>
       <Header />
       <main className="flex-1">{children}</main>
-      <Footer />
+      <SiteFooter />
       <MobileBottomNavigation />
       <BackToTop />
     </LayoutFrame>

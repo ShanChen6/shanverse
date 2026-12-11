@@ -15,18 +15,21 @@ type SectionHeaderProps = {
   description?: React.ReactNode;
   /** Optional "view all" link on the right of the title. */
   link?: { href: string; label: React.ReactNode };
+  /** Optional control on the right instead of (or before) the link, e.g. a view toggle. */
+  action?: React.ReactNode;
   className?: string;
 };
 
 /** Shared section heading: optional eyebrow, the H2 and a one-line description on the left, an optional link on the right. */
-export function SectionHeader({ title, titleId, eyebrow, tone = "primary", description, link, className }: SectionHeaderProps) {
+export function SectionHeader({ title, titleId, eyebrow, tone = "primary", description, link, action, className }: SectionHeaderProps) {
   return (
     <div className={cn("flex items-end justify-between gap-4", className)}>
       <div className="min-w-0 space-y-1">
         {eyebrow ? <p className="text-gradient-eyebrow w-max text-xs font-semibold uppercase tracking-[0.08em]">{eyebrow}</p> : null}
-        <h2 id={titleId} className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h2>
+        <h2 id={titleId} className="text-xl font-bold tracking-tight sm:text-2xl lg:text-[1.75rem]">{title}</h2>
         {description ? <p className="text-sm text-foreground-secondary sm:text-base">{description}</p> : null}
       </div>
+      {action}
       {link ? (
         <Link
           href={link.href}

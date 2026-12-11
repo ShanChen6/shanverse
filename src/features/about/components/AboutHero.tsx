@@ -21,7 +21,7 @@ export async function AboutHero() {
   ];
 
   return (
-    <section aria-labelledby="about-title" className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_24rem]">
+    <section aria-labelledby="about-title" className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="min-w-0 space-y-6">
         <div className="space-y-3">
           <p className="text-gradient-eyebrow w-max text-xs font-semibold uppercase tracking-[0.08em]">{t("about.heroEyebrow")}</p>

@@ -10,7 +10,8 @@ import { ROUTES } from "@/constants/routes";
 import { getTranslator } from "@/i18n/server";
 
 import { SectionHeader } from "@/components/layout/SectionHeader";
-import { CATEGORIES, GROUPS, mainGroupOf } from "../categories";
+import { AutoHideScrollArea } from "@/components/ui/AutoHideScrollArea";
+import { GROUPS, mainGroupOf } from "../categories";
 import { GAMES, relatedGames } from "../games.config";
 import { GameCard, GameControls, TianwuOpponent } from "./GameCard";
 import { GameRulesSheet } from "./GameRulesSheet";
@@ -68,7 +69,7 @@ export async function GamePageShell({ path, title, intro, description, genre, st
         <GameRulesSheet steps={steps} savedNote={savedNote} extra={rulesExtra} />
       </div>
 
-      <PageContainer rhythm="game" className="pt-6 sm:pt-12">
+      <PageContainer rhythm="game">
         <div className="hidden md:block">
           <Breadcrumb
             items={[
@@ -84,9 +85,9 @@ export async function GamePageShell({ path, title, intro, description, genre, st
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_22rem]">
           <section aria-labelledby="game-title" className="min-w-0 space-y-5 sm:space-y-6">
             <header className="space-y-3">
-              {game ? (
-                <span className="inline-block rounded-full border border-play/30 bg-play/10 px-3 py-1 text-xs font-semibold text-play">
-                  {t(CATEGORIES.find((entry) => entry.id === game.category)!.labelKey)}
+              {group ? (
+                <span className="inline-block rounded-full border border-border bg-surface-elevated px-3 py-1 text-xs font-semibold text-foreground-secondary">
+                  {t(group.labelKey)}
                 </span>
               ) : null}
               <h1 id="game-title" className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
@@ -98,12 +99,17 @@ export async function GamePageShell({ path, title, intro, description, genre, st
                 </div>
               ) : null}
             </header>
-            {children}
+            {/* The game sits in one fixed frame so switching phases (setup, play, result) doesn't move the page around. */}
+            <div className="flex min-w-0 flex-col rounded-panel border border-border bg-surface p-3 sm:p-5 lg:min-h-[46rem]">
+              {children}
+            </div>
           </section>
 
           <aside aria-labelledby="game-how-to-play" className="hidden gap-5 md:grid md:grid-cols-[minmax(0,1fr)_16rem] lg:sticky lg:top-24 lg:grid-cols-1">
-            <div className="@container rounded-card border border-border bg-surface p-5">
-              <h2 id="game-how-to-play" className="font-semibold">{t("games.howToPlay")}</h2>
+            <div className="@container flex min-h-0 flex-col overflow-hidden rounded-card border border-border bg-surface">
+              <h2 id="game-how-to-play" className="border-b border-border px-5 py-4 font-semibold">{t("games.howToPlay")}</h2>
+              {/* Long rules scroll inside the box instead of stretching the column. */}
+              <AutoHideScrollArea orientation="vertical" hideDelay={1600} viewportClassName="max-h-[28rem] px-5 pb-5 lg:max-h-[calc(100vh-15rem)]">
               <ol className="mt-4 space-y-3 text-sm leading-relaxed text-foreground-secondary">
                 {steps.map((step, index) => (
                   <li key={index} className="flex gap-3">
@@ -115,6 +121,7 @@ export async function GamePageShell({ path, title, intro, description, genre, st
                 ))}
               </ol>
               {rulesExtra}
+              </AutoHideScrollArea>
             </div>
             <p className="flex h-fit gap-2 rounded-card border border-border bg-surface p-4 text-xs leading-relaxed text-muted">
               <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
@@ -129,7 +136,7 @@ export async function GamePageShell({ path, title, intro, description, genre, st
               titleId="game-related"
               eyebrow={t("games.relatedEyebrow")}
               title={t(group.relatedKey)}
-              description={t("games.relatedDescription")}
+              description={related.every((game) => game.tianwu) ? t("games.relatedTianwuDescription") : t("games.relatedDescription")}
               tone="play"
               link={{ href: `${ROUTES.GAMES}?category=${group.id}`, label: t(group.allKey) }}
             />

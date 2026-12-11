@@ -8,7 +8,7 @@ import { SectionHeader } from "@/components/layout/SectionHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildAbsoluteUrl, buildPageMetadata } from "@/config/seo.config";
 import { ROUTES } from "@/constants/routes";
-import { CATEGORIES, GROUPS } from "@/features/games/categories";
+import { GROUPS, mainGroupOf } from "@/features/games/categories";
 import { GameCard, GameControls, TianwuOpponent } from "@/features/games/components/GameCard";
 import { GameThumbnail } from "@/features/games/components/GameThumbnail";
 import { PlayTracker } from "@/features/games/components/PlayTracker";
@@ -70,8 +70,8 @@ export default async function CoLauPage() {
         <section aria-labelledby="game-title" className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
           <div className="space-y-5">
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full border border-play/30 bg-play/10 px-3 py-1 text-xs font-semibold text-play">
-                {t(CATEGORIES.find((entry) => entry.id === game.category)!.labelKey)}
+              <span className="rounded-full border border-border bg-surface-elevated px-3 py-1 text-xs font-semibold text-foreground-secondary">
+                {t(GROUPS.find((entry) => entry.id === mainGroupOf(game))!.labelKey)}
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-foreground-secondary">
                 <ExternalLink aria-hidden="true" className="size-3" /> {t("games.ownSite")}
@@ -118,7 +118,7 @@ export default async function CoLauPage() {
       <section aria-labelledby="game-how-to-play" className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="rounded-card border border-border bg-surface p-5 sm:p-6">
           <h2 id="game-how-to-play" className="text-lg font-semibold">{t("games.howToPlay")}</h2>
-          <ol className="mt-4 grid gap-4 text-sm leading-relaxed text-foreground-secondary sm:grid-cols-2">
+          <ol className="mt-4 grid gap-3 text-sm leading-relaxed text-foreground-secondary">
             {steps.map((step, index) => (
               <li key={index} className="flex gap-3">
                 <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-play/15 text-xs font-bold text-play">{index + 1}</span>

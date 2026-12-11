@@ -46,9 +46,9 @@ export default async function GamesPage() {
           lead ? (
             <section aria-labelledby="games-featured" className="space-y-6">
               <SectionHeader titleId="games-featured" eyebrow={t("games.featuredEyebrow")} title={t("games.featuredTitle")} description={t("games.featuredDescription")} tone="play" />
-              <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+              <div className="grid gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
                 <GameCard game={lead} variant="lead" priority />
-                {sides.length ? <div className="grid gap-6">{sides.map((game) => <GameCard key={game.slug} game={game} variant="side" />)}</div> : null}
+                {sides.length ? <div className="grid gap-4 sm:grid-cols-2 lg:auto-rows-fr lg:grid-cols-1">{sides.map((game) => <GameCard key={game.slug} game={game} variant="side" />)}</div> : null}
               </div>
             </section>
           ) : null

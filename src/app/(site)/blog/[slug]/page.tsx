@@ -24,6 +24,7 @@ import {
 import { ArticleTableOfContents } from "@/features/blog/components/ArticleTableOfContents";
 import { createTableOfContents } from "@/components/common/notion/table-of-contents";
 import { SharePost } from "@/features/blog/components/SharePost";
+import { PostAdjacentNav } from "@/features/blog/components/PostAdjacentNav";
 import { BlogComments } from "@/features/comments/components/BlogComments";
 import { calculateReadingTime } from "@/features/blog/calculate-reading-time";
 import { NotionRenderer } from "@/components/common/notion/renderer";
@@ -184,7 +185,7 @@ export default async function BlogDetailPage({ params }: Props) {
               },
             ]}
           />
-          <header className="mx-auto max-w-reading space-y-6">
+          <header className="max-w-[860px] space-y-6">
             <Breadcrumb
               items={[
                 { label: t("common.home"), href: ROUTES.HOME },
@@ -192,14 +193,22 @@ export default async function BlogDetailPage({ params }: Props) {
                 { label: post.title },
               ]}
             />
-            <div className="space-y-5">
-              {post.category ? (
-                <p className="text-gradient-eyebrow w-max text-xs font-semibold uppercase tracking-[0.08em]">{post.category}</p>
-              ) : null}
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                {post.category ? (
+                  <Link href={`${ROUTES.BLOG}?category=${encodeURIComponent(fallbackSlug(post.category))}`} className="inline-flex min-h-7 items-center rounded-full border border-write/35 bg-write/10 px-3 text-xs font-semibold text-write transition-colors hover:bg-write/15 focus-visible:ring-2 focus-visible:ring-primary">{post.category}</Link>
+                ) : null}
+                {locale === "en" ? (
+                  <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full px-1 text-xs text-muted">
+                    <Languages aria-hidden="true" className="size-3.5" />
+                    {t("blog.writtenInVietnamese")}
+                  </span>
+                ) : null}
+              </div>
               <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                 {post.title}
               </h1>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-border py-4 text-sm text-foreground-secondary">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-foreground-secondary">
                 <span className="inline-flex items-center gap-2">
                   <Image src="/logo/logo_shanverse.png" alt="" width={24} height={24} className="size-6 rounded-full object-contain" />
                   <span className="font-medium text-foreground">{post.authorName ?? "Shanverse"}</span>
@@ -224,12 +233,6 @@ export default async function BlogDetailPage({ params }: Props) {
                   {t("blog.readingTime", { minutes: readingMinutes })}
                 </span>
                 <BlogViewCount />
-                {locale === "en" ? (
-                  <span className="inline-flex items-center gap-2">
-                    <Languages aria-hidden="true" className="size-4" />
-                    {t("blog.writtenInVietnamese")}
-                  </span>
-                ) : null}
               </div>
               {post.tags.length ? (
                 <ul aria-label={t("blog.articleTags")} className="flex flex-wrap gap-2">
@@ -244,23 +247,23 @@ export default async function BlogDetailPage({ params }: Props) {
           </header>
 
           {cover ? (
-            <figure className="relative mx-auto aspect-[2/1] max-w-reading overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[21/9]">
+            <figure className="relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1]">
               <Image
                 src={cover}
                 alt={`Cover image for ${post.title}`}
                 fill
                 priority
                 unoptimized
-                sizes="(min-width: 1024px) 1024px, 100vw"
+                sizes="(min-width: 1024px) 1600px, 100vw"
                 className="object-cover"
               />
             </figure>
           ) : (
-            <div className="mx-auto max-w-reading overflow-hidden rounded-panel border border-border">
-              <FallbackCover kind="write" title={post.title} label={post.category ?? undefined} meta={displayDate(publishedDate)} className="aspect-[2/1] lg:aspect-[21/9] [&>span:nth-of-type(2)]:sm:text-3xl" />
+            <div className="overflow-hidden rounded-panel border border-border">
+              <FallbackCover kind="write" title={post.title} label={post.category ?? undefined} meta={displayDate(publishedDate)} className="aspect-[2/1] lg:aspect-[3.2/1] [&>span:nth-of-type(2)]:sm:text-3xl" />
             </div>
           )}
-          <div className="mx-auto grid max-w-reading items-start gap-10 lg:grid-cols-[minmax(0,800px)_240px]">
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)]">
             <BlogViewContent>
               {summary || post.excerpt ? (
                 <aside aria-label={t("blog.summary")} className="relative mb-8 overflow-hidden rounded-card border border-border bg-surface py-4 pl-6 pr-5">
@@ -296,8 +299,8 @@ export default async function BlogDetailPage({ params }: Props) {
             ) : null}
           </div>
 
-          <footer className="mx-auto max-w-reading space-y-10 border-t border-border pt-10">
-            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+          <footer className="max-w-[720px] space-y-7">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-3">
               <SharePost
                 title={post.title}
                 description={post.excerpt}
@@ -306,33 +309,35 @@ export default async function BlogDetailPage({ params }: Props) {
               />
               <Link
                 href={ROUTES.BLOG}
-                className="tap-area inline-flex items-center gap-2 rounded-control font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary"
+                className="tap-area inline-flex items-center gap-1.5 rounded-control text-sm font-semibold text-write focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <ArrowLeft aria-hidden="true" className="size-4" />
-                {t("blog.back")}
+                {t("blog.allArticles")}
               </Link>
             </div>
             <section
               aria-labelledby="author-heading"
-              className="flex flex-col gap-4 rounded-card border border-border bg-surface-elevated p-6 shadow-card sm:flex-row sm:items-center"
+              className="grid gap-[1.125rem] rounded-panel border border-transparent p-[1.375rem] [background:linear-gradient(var(--surface),var(--surface))_padding-box,var(--gradient-deep)_border-box] sm:grid-cols-[72px_minmax(0,1fr)]"
             >
-              <Image src="/logo/logo_shanverse.png" alt="" width={64} height={64} className="size-16 shrink-0 rounded-full border border-border bg-background object-contain p-1.5" />
+              <Image src="/logo/logo_shanverse.png" alt="" width={72} height={72} className="size-[72px] shrink-0 rounded-full border border-border bg-surface-elevated object-contain p-2.5" />
               <div>
-                <p className="text-gradient-eyebrow w-max text-xs font-semibold uppercase tracking-[0.08em]">
-                  {t("blog.writtenBy")}
-                </p>
-                <h2 id="author-heading" className="text-xl font-semibold">
+                <p className="text-[0.8125rem] text-muted">{t("blog.writtenBy")}</p>
+                <h2 id="author-heading" className="mb-1.5 mt-0.5 text-xl font-semibold">
                   {post.authorName ?? "Shanverse"}
                 </h2>
-                <p className="mt-1 text-sm leading-6 text-foreground-secondary">
-                  Software engineer sharing practical notes about building
-                  products and systems.
-                </p>
+                <p className="text-[0.9375rem] leading-6 text-foreground-secondary">{t("blog.authorBio")}</p>
+                <div className="mt-3.5 flex flex-wrap items-center gap-3">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-3 py-1 text-xs font-medium text-foreground-secondary">
+                    <span aria-hidden="true" className="size-2 rounded-full bg-success" />
+                    {t("footer.availability")}
+                  </span>
+                  <Link href={ROUTES.CONTACT} className="bg-gradient-active inline-flex min-h-11 shrink-0 items-center justify-center rounded-control px-5 text-sm font-semibold text-white hover:opacity-95 focus-visible:ring-2 focus-visible:ring-primary">
+                    {t("blog.workWithMe")}
+                  </Link>
+                </div>
               </div>
-              <Link href={ROUTES.CONTACT} className="bg-gradient-active inline-flex min-h-11 shrink-0 items-center justify-center rounded-control px-5 text-sm font-semibold text-white hover:opacity-95 focus-visible:ring-2 focus-visible:ring-primary sm:ml-auto">
-                {t("blog.workWithMe")}
-              </Link>
             </section>
+            <PostAdjacentNav slug={post.slug} />
           </footer>
         </article>
         <RelatedPosts currentPost={post} />

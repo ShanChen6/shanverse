@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, BriefcaseBusiness, CalendarRange, ExternalLink, 
 
 import { createTableOfContents } from "@/components/common/notion/table-of-contents";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
+import { StatusPill } from "@/components/common/StatusPill";
 import { FallbackCover } from "@/components/common/FallbackCover";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { SocialIcon } from "@/components/common/icons/SocialIcon";
@@ -112,7 +113,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   return (
     <article className="mx-auto max-w-page space-y-10 px-page py-6 sm:py-8">
         <JsonLd data={[{ "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: project.title, description: project.description, image: safeMetadataImage(project.coverImage ?? project.thumbnailImage), dateCreated: project.createdAt, dateModified: project.updatedAt, author: { "@type": "Person", name: SEO_CONFIG.author }, url: canonical, codeRepository: githubUrl ?? undefined, runtimePlatform: project.techStack.join(", "), keywords: [...project.techStack, ...project.tags].join(", ") }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: buildAbsoluteUrl(`/${locale}`) }, { "@type": "ListItem", position: 2, name: "Projects", item: buildAbsoluteUrl(`/${locale}/projects`) }, { "@type": "ListItem", position: 3, name: project.title, item: canonical }] }]} />
-        <header className="mx-auto max-w-reading space-y-5">
+        <header className="max-w-[860px] space-y-5">
           <Breadcrumb
             items={[
               { label: t("common.home"), href: ROUTES.HOME },
@@ -120,7 +121,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               { label: project.title },
             ]}
           />
-          {project.status ? <span className="inline-block rounded-full border border-border bg-surface-elevated px-3 py-1 text-xs font-medium text-foreground-secondary">{project.status}</span> : null}
+          {project.status ? <StatusPill status={project.status} /> : null}
           <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{project.title}</h1>
           {project.description ? (
             <p lang="vi" className="max-w-3xl text-pretty text-lg leading-8 text-foreground-secondary">{project.description}</p>
@@ -148,7 +149,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 </a>
               ) : null}
               {project.company ? (
-                <p className="inline-flex items-center gap-2 text-sm text-foreground-secondary"><Lock aria-hidden="true" className="size-4 text-muted" />{t("projects.privateSource", { company: project.company })}</p>
+                <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-2 text-sm text-foreground-secondary"><Lock aria-hidden="true" className="size-[15px] text-work" />{t("projects.privateSource", { company: project.company })}</p>
               ) : null}
             </div>
           ) : null}
@@ -167,15 +168,15 @@ export default async function ProjectDetailPage({ params }: Props) {
           ) : null}
         </header>
 
-        <figure className="relative mx-auto aspect-[2/1] max-w-reading overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[21/9]">
+        <figure className="relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1]">
           {cover ? (
-            <Image src={cover} alt={t("projects.coverAlt", { title: project.title })} fill priority unoptimized={!cover.startsWith("/")} sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" />
+            <Image src={cover} alt={t("projects.coverAlt", { title: project.title })} fill priority unoptimized={!cover.startsWith("/")} sizes="(min-width: 1024px) 1600px, 100vw" className="object-cover" />
           ) : (
-            <FallbackCover kind="work" title={project.title} label={project.status ?? undefined} meta={project.techStack.slice(0, 4).join(", ")} className="absolute inset-0 aspect-auto p-6 sm:p-8" />
+            <FallbackCover kind="work" title={project.title} label={t("projects.coverLabel")} meta={project.techStack.slice(0, 4).join(", ")} className="absolute inset-0 aspect-auto p-6 sm:p-8" />
           )}
         </figure>
 
-        <div className="mx-auto grid max-w-reading items-start gap-10 lg:grid-cols-[minmax(0,800px)_240px]">
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)]">
           <main data-blog-content lang="vi" className="min-w-0">
             {blocks.length ? (
               <CaseStudyView study={caseStudy} headingIds={headingIds} title={project.title} locale={contentLocale} />

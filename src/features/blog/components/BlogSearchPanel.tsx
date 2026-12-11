@@ -49,7 +49,7 @@ export function BlogSearchPanel({ query, categories, documents, totalPosts }: Pr
         onValueChange={setInput}
         onSelect={(document) => router.push(localizeHref(document.href, locale))}
         onSubmit={(value) => navigate({ q: value })}
-        label={t("blog.searchPlaceholder")}
+        label={t("blog.searchLabel")}
         placeholder={t("blog.searchPlaceholder")}
         submitLabel={t("blog.searchButton")}
         suggestionsLabel={t("search.suggestions")}

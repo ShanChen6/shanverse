@@ -22,13 +22,15 @@ type Props = {
   className?: string;
   /** Small slots (e.g. a side card): glyph and pill only, the card itself shows the title. */
   compact?: boolean;
+  /** Smaller title (two lines) and no meta, for short covers such as Featured side cards. */
+  small?: boolean;
 };
 
 /**
  * Designed cover for items without a thumbnail: one gradient per content type, a large faint
  * glyph, the type pill, the title (up to 3 lines) and the Shanverse icon. Never a fake screenshot.
  */
-export function FallbackCover({ kind, title, label, meta, className, compact = false }: Props) {
+export function FallbackCover({ kind, title, label, meta, className, compact = false, small = false }: Props) {
   const { background, Glyph } = KINDS[kind];
   return (
     <div
@@ -44,10 +46,8 @@ export function FallbackCover({ kind, title, label, meta, className, compact = f
           {label}
         </span>
       ) : <span />}
-      {compact ? null : <span className="line-clamp-3 text-xl font-semibold leading-tight tracking-tight text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.25)] [text-wrap:balance] sm:text-2xl">
-        {title}
-      </span>}
-      {meta && !compact ? <span className="font-mono text-xs text-white/75">{meta}</span> : null}
+      {compact ? null : <span className={cn("font-semibold leading-tight tracking-tight text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.25)] [text-wrap:balance]", small ? "line-clamp-2 text-lg" : "line-clamp-3 text-xl sm:text-2xl")}>{title}</span>}
+      {meta && !compact && !small ? <span className="font-mono text-xs text-white/75">{meta}</span> : null}
     </div>
   );
 }
