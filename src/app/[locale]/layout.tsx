@@ -12,6 +12,8 @@ import CursorTrail from "@/components/ui/CursorTrail";
 import { buildAbsoluteUrl, SEO_CONFIG } from "@/config/seo.config";
 import { enabledLocales, isEnabledLocale } from "@/i18n/config";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/styles/globals.css";
 
 const geistSans = Geist({
@@ -130,6 +132,8 @@ export default async function RootLayout({
           </RuntimeConfigProvider>
         </ThemeProvider>
         <CursorTrail />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

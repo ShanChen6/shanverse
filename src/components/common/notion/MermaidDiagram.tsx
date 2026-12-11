@@ -26,11 +26,22 @@ export function MermaidDiagram({ code, caption, locale = "en" }: { code: string;
   const [loading, setLoading] = React.useState(true);
   const [failed, setFailed] = React.useState(false);
   const labels = notionMessages[locale];
+  // Mermaid is about 1.4 MB of JS, so it is only fetched once the diagram is close to the viewport.
+  const [near, setNear] = React.useState(false);
+  React.useEffect(() => {
+    const container = containerRef.current;
+    if (!container || near) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) setNear(true);
+    }, { rootMargin: "600px 0px" });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [near]);
 
   React.useEffect(() => {
     let active = true;
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || !near) return;
     setLoading(true); setFailed(false); container.removeAttribute("data-processed"); container.textContent = code;
     void import("mermaid").then(async ({ default: mermaid }) => {
       // Re-initialised on every theme change: updateSiteConfig alone did not switch the colours.
@@ -41,7 +52,7 @@ export function MermaidDiagram({ code, caption, locale = "en" }: { code: string;
       if (active) setLoading(false);
     }).catch(() => { if (active) { setFailed(true); setLoading(false); } });
     return () => { active = false; };
-  }, [code, resolvedTheme]);
+  }, [code, resolvedTheme, near]);
 
   if (failed) return <div className="space-y-3"><div role="alert" className="flex items-center gap-2 rounded-control border border-warning bg-warning/10 px-4 py-3 text-sm text-foreground"><AlertTriangle aria-hidden="true" className="size-4 text-warning" />{labels.diagramError}</div><CodeBlock code={code} language="mermaid" fileName={caption} copyLabel={labels.copyCode} copiedLabel={labels.copied} /></div>;
 

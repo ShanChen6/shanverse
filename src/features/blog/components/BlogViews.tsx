@@ -63,7 +63,7 @@ export function BlogViewCount({ compact = false }: { compact?: boolean } = {}) {
 
 export function BlogViewContent({ children }: { children: React.ReactNode }) {
   const session = useBlogViews();
-  const contentRef = React.useRef<HTMLElement>(null);
+  const contentRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     const content = contentRef.current;
@@ -73,5 +73,5 @@ export function BlogViewContent({ children }: { children: React.ReactNode }) {
 
   // This same main element contains the server-rendered content at every width.
   // Keep the attribute used by reading progress/TOC; tracking uses the ref itself.
-  return <main ref={contentRef} data-blog-content className="min-w-0">{children}</main>;
+  return <div ref={contentRef} data-blog-content className="min-w-0">{children}</div>;
 }

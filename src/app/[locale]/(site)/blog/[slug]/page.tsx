@@ -2,7 +2,7 @@ import * as React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
-import { notFound } from "next/navigation";
+import { notFound, unstable_rethrow } from "next/navigation";
 import {
   ArrowLeft,
   CalendarDays,
@@ -35,6 +35,7 @@ import { NotionRenderer } from "@/components/common/notion/renderer";
 import { formatDate } from "@/i18n/format";
 import { getTranslator } from "@/i18n/server";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ogImagePath } from "@/config/og";
 import {
   buildBlogPostCanonicalUrl,
   buildAbsoluteUrl,
@@ -75,13 +76,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { t } = await getTranslator();
   try {
     const post = await getBlogPost(slug);
-    if (!post)
-      return {
-        title: t("metadata.articleNotFound"),
-        robots: { index: false, follow: false },
-      };
+    // Throwing here gives search bots a real 404: they wait for metadata before the page streams.
+    if (!post) notFound();
     const canonical = articleUrl(post.slug);
-    const image = safeMetadataImage(post.coverImage ?? post.thumbnailImage);
+    const image = buildAbsoluteUrl(
+      ogImagePath({
+        kind: "post",
+        title: post.title,
+        label: post.category,
+        meta: post.readingTimeMinutes ? t("blog.readingTime", { minutes: post.readingTimeMinutes }) : null,
+      }),
+    );
     const description =
       post.excerpt.replace(/\s+/gu, " ").trim() ||
       t("metadata.articleReadOn", { title: post.title });
@@ -103,7 +108,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         locale: "vi_VN",
         title: post.title,
         description,
-        images: [{ url: image, alt: post.title }],
+        images: [{ url: image, width: 1200, height: 630, alt: post.title }],
         publishedTime: post.publishedAt ?? post.createdAt,
         modifiedTime: post.updatedAt,
         authors: [post.authorName ?? SEO_CONFIG.author],
@@ -116,9 +121,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         images: [image],
       },
     };
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return {
-      title: t("metadata.articleFallbackTitle"),
+      title: { absolute: t("metadata.articleFallbackTitle") },
       description: t("metadata.articleFallbackDescription"),
       robots: { index: false, follow: false },
     };

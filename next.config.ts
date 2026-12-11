@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
     // Lets server code read the [locale] segment without headers(), so pages stay static.
     rootParams: true,
   },
+  // The share-card route reads its fonts and logo from disk; make sure they ship with it.
+  outputFileTracingIncludes: { "/api/og": ["./src/assets/**"] },
   images: {
     // Next 16 only serves local images with a query string when allowed here.
     // /api/notion-media/... uses ?v= to bust caches when a Notion image changes.

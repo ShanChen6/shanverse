@@ -2,7 +2,7 @@ import * as React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
-import { notFound } from "next/navigation";
+import { notFound, unstable_rethrow } from "next/navigation";
 import { ArrowLeft, ArrowRight, BriefcaseBusiness, Building2, CalendarRange, CircleDot, ExternalLink, Lock } from "lucide-react";
 import { DetailFacts } from "@/components/layout/DetailFacts";
 
@@ -27,6 +27,7 @@ import {
 } from "@/features/projects/project-detail-data";
 import { ROUTES } from "@/constants/routes";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ogImagePath } from "@/config/og";
 import { buildAbsoluteUrl, localizedAlternates, safeMetadataImage, SEO_CONFIG } from "@/config/seo.config";
 import { getTranslator } from "@/i18n/server";
 
@@ -53,16 +54,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, t } = await getTranslator();
   try {
     const project = await getProjectDetail(slug);
-    if (!project) {
-      return {
-        title: t("metadata.projectNotFound"),
-        robots: { index: false, follow: false },
-      };
-    }
+    // Throwing here gives search bots a real 404: they wait for metadata before the page streams.
+    if (!project) notFound();
     const description =
       project.description || t("metadata.projectCaseStudy", { title: project.title });
     const canonical = buildAbsoluteUrl(`/${locale}/projects/${encodeURIComponent(project.slug)}`);
-    const image = safeMetadataImage(project.coverImage ?? project.thumbnailImage);
+    const image = buildAbsoluteUrl(
+      ogImagePath({
+        kind: "project",
+        title: project.title,
+        label: project.company ?? project.role,
+        meta: project.description,
+      }),
+    );
     return {
       title: { absolute: `${project.title} | Shanverse` },
       description,
@@ -73,7 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         url: canonical, siteName: SEO_CONFIG.siteName, locale: locale === "vi" ? "vi_VN" : "en_US",
         title: project.title,
         description,
-        images: [{ url: image, alt: project.title }],
+        images: [{ url: image, width: 1200, height: 630, alt: project.title }],
       },
       twitter: {
         card: "summary_large_image",
@@ -82,9 +86,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         images: [image],
       },
     };
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return {
-      title: t("metadata.projectFallbackTitle"),
+      title: { absolute: t("metadata.projectFallbackTitle") },
       description: t("metadata.projectFallbackDescription"),
       robots: { index: false, follow: false },
     };
@@ -236,7 +241,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               },
             ]}
           />
-          <main data-blog-content lang="vi" className="min-w-0">
+          <div data-blog-content lang="vi" className="min-w-0">
             {blocks.length ? (
               <>
                 <CaseStudyView study={caseStudy} headingIds={headingIds} title={project.title} locale={contentLocale} />
@@ -264,7 +269,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 ) : null}
               </nav>
             ) : null}
-          </main>
+          </div>
 
           {toc.length >= 2 ? (
             <ArticleTableOfContents items={toc} label={t("blog.onThisPage")} mobileLabel={t("blog.toc")} extra={tags} />

@@ -138,13 +138,13 @@ export default async function CoLauPage() {
           ]}
         />
 
-        <main data-blog-content lang={notion ? "vi" : undefined} className="min-w-0">
+        <div data-blog-content lang={notion ? "vi" : undefined} className="min-w-0">
           {caseStudy && notionToc ? (
             <CaseStudyView study={caseStudy} headingIds={notionToc.headingIds} title={title} locale={contentLocale} />
           ) : (
             <FallbackContent t={t} />
           )}
-        </main>
+        </div>
 
         {toc.length >= 2 ? <ArticleTableOfContents items={toc} label={t("blog.onThisPage")} mobileLabel={t("blog.toc")} /> : null}
       </div>
