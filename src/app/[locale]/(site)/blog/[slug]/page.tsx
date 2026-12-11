@@ -257,7 +257,7 @@ export default async function BlogDetailPage({ params }: Props) {
           </header>
 
           {cover ? (
-            <figure className="relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10]">
+            <figure className="media-depth relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10]">
               <Image
                 src={cover}
                 alt={`Cover image for ${post.title}`}
@@ -269,7 +269,7 @@ export default async function BlogDetailPage({ params }: Props) {
               />
             </figure>
           ) : (
-            <div className="overflow-hidden rounded-panel border border-border">
+            <div className="media-depth overflow-hidden rounded-panel border border-border">
               <FallbackCover kind="write" title={post.title} label={post.category ?? undefined} meta={displayDate(publishedDate)} className="aspect-[2/1] lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10] [&>span:nth-of-type(2)]:sm:text-3xl" />
             </div>
           )}

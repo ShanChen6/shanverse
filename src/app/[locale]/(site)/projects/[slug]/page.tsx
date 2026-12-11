@@ -178,7 +178,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           ) : null}
         </header>
 
-        <figure className="relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10]">
+        <figure className="media-depth relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10]">
           {cover ? (
             <Image src={cover} alt={t("projects.coverAlt", { title: project.title })} fill priority unoptimized={!cover.startsWith("/")} sizes="(min-width: 1024px) 1600px, 100vw" className="object-cover" />
           ) : (

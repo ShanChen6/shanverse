@@ -1,6 +1,6 @@
 import * as React from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Building2, CalendarRange } from "lucide-react";
 
 import { StatusPill } from "@/components/common/StatusPill";
 import { FallbackCover } from "@/components/common/FallbackCover";
@@ -36,7 +36,7 @@ export async function ProjectCaseStudyRows({ projects, className, textFirst = fa
                 href={href}
                 tabIndex={-1}
                 aria-hidden="true"
-                className={cn("group relative block aspect-video overflow-hidden rounded-card border border-border", imageRight && "md:order-2")}
+                className={cn("media-depth media-lift group relative block aspect-video overflow-hidden rounded-card border border-border", imageRight && "md:order-2")}
               >
                 {image ? (
                   <Image src={image} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover transition-transform duration-200 group-hover:scale-[1.03]" />
@@ -52,6 +52,20 @@ export async function ProjectCaseStudyRows({ projects, className, textFirst = fa
                   <Link href={href} className="rounded-sm hover:text-work focus-visible:ring-2 focus-visible:ring-primary">{project.title}</Link>
                 </h3>
                 <p className="mt-2 text-foreground-secondary">{project.summary?.trim() || project.description}</p>
+                {project.role || project.timeline || project.company ? (
+                  <dl className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-foreground-secondary">
+                    {[
+                      { icon: BriefcaseBusiness, label: t("projects.role"), value: project.role },
+                      { icon: CalendarRange, label: t("projects.timeline"), value: project.timeline },
+                      { icon: Building2, label: t("projects.company"), value: project.company },
+                    ].filter((fact) => fact.value).map(({ icon: Icon, label, value }) => (
+                      <div key={label} className="inline-flex items-center gap-2">
+                        <dt className="contents"><Icon aria-hidden="true" className="size-4 shrink-0 text-work" /><span className="sr-only">{label}</span></dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
                 {project.highlights.length ? (
                   <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-foreground-secondary marker:text-work">
                     {project.highlights.slice(0, 3).map((item) => (

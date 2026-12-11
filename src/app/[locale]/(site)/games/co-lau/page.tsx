@@ -113,7 +113,7 @@ export default async function CoLauPage() {
             <p className="text-xs text-muted">{t("games.ownSiteNote", { title })}</p>
           </div>
         </header>
-        <figure className="relative aspect-video overflow-hidden rounded-panel border border-border bg-surface">
+        <figure className="media-depth relative aspect-video overflow-hidden rounded-panel border border-border bg-surface">
           {notion?.coverImage ? (
             <Image src={notion.coverImage} alt={t("games.clCoverAlt")} fill priority unoptimized sizes="(min-width: 1440px) 760px, 100vw" className="object-cover" />
           ) : (

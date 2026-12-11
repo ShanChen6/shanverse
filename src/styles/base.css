@@ -382,7 +382,7 @@ html:not(.dark) img[src$="/tech/expo.svg"]:not(.dark *) {
   filter: invert(1);
 }
 
-/* Contact form: a short navy-to-gold light that travels around the card border (Shan asked, 2026-12-11). */
+/* Contact form and the search panels (Home, Blog): a short navy-to-gold light that travels around the card border (Shan asked, 2026-12-11). */
 @property --beam-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -434,4 +434,22 @@ html:not(.dark) img[src$="/tech/expo.svg"]:not(.dark *) {
 }
 @media (prefers-reduced-motion: reduce) {
   .theme-icon-turn, .pop-in { animation: none; }
+}
+
+/* Depth for large standalone images (Shan asked 2026-12-12): soft drop, lighter top edge; .media-lift also rises 2px on hover. */
+.media-depth {
+  box-shadow: var(--elevation-media);
+  border-top-color: var(--media-edge);
+}
+.media-lift {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.media-lift:hover,
+.media-lift:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-media-hover);
+}
+@media (prefers-reduced-motion: reduce) {
+  .media-lift { transition: none; }
+  .media-lift:hover, .media-lift:focus-visible { transform: none; }
 }
