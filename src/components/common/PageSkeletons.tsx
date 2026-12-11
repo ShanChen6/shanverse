@@ -1,6 +1,5 @@
 import * as React from "react";
 
-import { TianwuLoader } from "@/components/mascot/TianwuScenes";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
 
@@ -14,7 +13,6 @@ function Status({ label, className, children }: { label: string; className?: str
   return (
     <div role="status" aria-busy="true" className={className}>
       <span className="sr-only">{label}</span>
-      <TianwuLoader className="mx-auto max-w-xl" />
       <div aria-hidden="true">{children}</div>
     </div>
   );

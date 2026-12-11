@@ -234,7 +234,7 @@
 }
 
 .tech-ticker-track {
-  animation: tech-ticker 36s linear infinite;
+  animation: tech-ticker 72s linear infinite;
 }
 
 .tech-ticker-group {
@@ -266,7 +266,8 @@
     padding: 0 1rem;
   }
 
-  .tech-ticker-copy {
+  .tech-ticker-copy,
+  .tech-ticker-repeat {
     display: none;
   }
 }
@@ -379,4 +380,35 @@ html:not(.dark) img[src$="/tech/github.svg"]:not(.dark *),
 html:not(.dark) img[src$="/tech/vercel.svg"]:not(.dark *),
 html:not(.dark) img[src$="/tech/expo.svg"]:not(.dark *) {
   filter: invert(1);
+}
+
+/* Contact form: a short navy-to-gold light that travels around the card border (Shan asked, 2026-12-11). */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.contact-beam {
+  position: relative;
+  isolation: isolate;
+}
+.contact-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam-angle), transparent 0 68%, rgb(106 146 255 / 0.9) 80%, #f2b544 88%, transparent 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: contact-beam 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes contact-beam {
+  to { --beam-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-beam::before { display: none; }
 }
