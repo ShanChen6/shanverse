@@ -240,7 +240,7 @@
 .mem-stage {
   border-radius: 8px;
   padding: clamp(0.75rem, 3vw, 2rem);
-  background: #1b0b45 url("/games/memory/backdrop.webp") center / cover no-repeat;
+  background: #0b1020 url("/games/memory/backdrop.webp") center / cover no-repeat;
 }
 
 .mem-grid {
@@ -250,7 +250,7 @@
   gap: clamp(0.5rem, 2vw, 0.85rem);
   padding: clamp(0.6rem, 2.5vw, 1.25rem);
   border-radius: 8px;
-  background: #261e47 url("/games/memory/table.webp") center / cover no-repeat;
+  background: #0f2350 url("/games/memory/table.webp") center / 100% 100% no-repeat;
   grid-template-columns: repeat(var(--mem-mobile-cols), minmax(0, 1fr));
 }
 
@@ -269,7 +269,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.mem-card:focus-visible { outline: 2px solid #3ff5e4; outline-offset: 3px; }
+.mem-card:focus-visible { outline: 2px solid #f2b544; outline-offset: 3px; }
 .mem-card:disabled { cursor: default; }
 
 .mem-inner {
@@ -314,7 +314,7 @@
 
 .mem-grid[data-level="hard"] .mem-mark { font-size: clamp(1.1rem, 5vw, 1.6rem); }
 
-/* Glowing frames over the card: cyan for a pair, pink glitch for a miss. */
+/* Glowing frames over the card: gold for a pair, red glitch for a miss. */
 .mem-glow {
   position: absolute;
   inset: -4%;
