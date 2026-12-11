@@ -10,7 +10,7 @@ import type {
 import { notionDataSourceEnv, notionPropertyNames, notionWordHintNames } from "@/config/notion.config";
 import { getNotionEnv } from "@/lib/env";
 import { notionMediaUrl, type NotionMediaTarget, type NotionPageImageSlot } from "@/lib/notion-media";
-import type { NotionAuthor, NotionCategory, NotionContentBlock, NotionIcon, NotionRichText, NotionTag, NotionWordRow } from "@/types/notion";
+import type { NotionAuthor, NotionCategory, NotionContentBlock, NotionIcon, NotionRichText, NotionTag, NotionGamePage, NotionWordRow } from "@/types/notion";
 import type { Post } from "@/types/post";
 import { normalizeContent } from "@/features/notion/normalize-content";
 import { parseHighlights } from "@/features/projects/project-highlights";
@@ -482,6 +482,30 @@ export class NotionService {
 				published: propertyBoolean(firstProperty(properties, notionPropertyNames.published)),
 			};
 		});
+	}
+
+	/**
+	 * A published row of the Games database, with its page content. Returns null
+	 * when NOTION_GAMES_DATA_SOURCE_ID is not set (the lookup would otherwise
+	 * fall back to the blog database) or no published row has this slug.
+	 */
+	async getGameBySlug(slug: string): Promise<NotionGamePage | null> {
+		if (!this.configuredIds.has("games")) return null;
+		const page = (await this.queryPages("games")).find(
+			(item) => propertyText(firstProperty(item.properties, notionPropertyNames.slug)) === slug && propertyBoolean(firstProperty(item.properties, notionPropertyNames.published)),
+		);
+		if (!page) return null;
+		const { properties } = page;
+		const title = propertyText(firstProperty(properties, notionPropertyNames.title));
+		return {
+			title,
+			slug,
+			description: propertyText(firstProperty(properties, notionPropertyNames.description)),
+			playUrl: propertyUrl(firstProperty(properties, notionPropertyNames.playUrl)),
+			coverImage: pageImage(page, "coverImage") ?? pageImage(page, "cover"),
+			contentBlocks: normalizeContent(await this.getContent(page.id), title),
+			updatedAt: page.last_edited_time,
+		};
 	}
 
 	async getProjects(): Promise<Project[]> {

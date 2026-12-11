@@ -2,7 +2,6 @@ import * as React from "react";
 
 import { cn } from "@/lib/cn";
 import {
-  Bot,
   ChartLine,
   ChevronRight,
   Database,
@@ -18,7 +17,12 @@ import {
   Search,
   ShieldCheck,
   Smartphone,
-  Sparkles,
+  CircleDot,
+  Cpu,
+  Flame,
+  Landmark,
+  Repeat2,
+  Zap,
   Terminal,
   Users,
   Wallet,
@@ -34,6 +38,10 @@ import { normalizeHeading, splitFeatureGroups, splitFeatureList, type CaseStudy,
 
 // Picks a feature icon from words in its title (Vietnamese or English, accents removed).
 const FEATURE_ICONS: [RegExp, LucideIcon][] = [
+  [/nguyen to|element/, Flame],
+  [/\bluot\b|turn-based|turn based/, Repeat2],
+  [/ky nang|skill/, Zap],
+  [/lich su|su quan|history|warlord/, Landmark],
   [/dang nhap|xac thuc|auth|login|phien|session/, KeyRound],
   [/bao mat|security|phan quyen|permission|role/, ShieldCheck],
   [/bieu do|chart|thong ke|analytics|dashboard/, ChartLine],
@@ -44,7 +52,7 @@ const FEATURE_ICONS: [RegExp, LucideIcon][] = [
   [/cai dat|install|pwa|native|apk/, Download],
   [/mobile|di dong|app|ung dung da nen tang/, Smartphone],
   [/du lieu|database|data|cache|luu tru|storage/, Database],
-  [/ai|tri tue|bot|mcts|engine/, Bot],
+  [/\bai\b|tri tue|\bbot\b|mcts|engine/, Cpu],
   [/game|tro choi|choi/, Gamepad2],
   [/tim kiem|search/, Search],
   [/test|kiem thu|kiem tra/, FlaskConical],
@@ -53,9 +61,9 @@ const FEATURE_ICONS: [RegExp, LucideIcon][] = [
 ];
 
 function featureIcon(title: string | null): LucideIcon {
-  if (!title) return Sparkles;
+  if (!title) return CircleDot;
   const name = ` ${normalizeHeading(title)} `;
-  return FEATURE_ICONS.find(([pattern]) => pattern.test(name))?.[1] ?? Sparkles;
+  return FEATURE_ICONS.find(([pattern]) => pattern.test(name))?.[1] ?? CircleDot;
 }
 
 /**

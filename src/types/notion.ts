@@ -4,7 +4,19 @@ export type NotionCollection =
 	| "tags"
 	| "projects"
 	| "authors"
-	| "words";
+	| "words"
+	| "games";
+
+/** A landing page from the Notion "Games" database, for a game that runs on its own website. */
+export type NotionGamePage = {
+	title: string;
+	slug: string;
+	description: string;
+	playUrl: string | null;
+	coverImage: string | null;
+	contentBlocks: NotionContentBlock[];
+	updatedAt: string;
+};
 
 /** One row of the Notion "Word Guess" database, as read from its properties. */
 export type NotionWordRow = {

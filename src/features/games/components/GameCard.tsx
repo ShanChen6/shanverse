@@ -1,7 +1,8 @@
 import * as React from "react";
-import { ArrowRight, Bot, ExternalLink, Hand, Keyboard, MousePointer2, Play } from "lucide-react";
+import { ArrowRight, ExternalLink, Hand, Keyboard, MousePointer2, Play } from "lucide-react";
 
 import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
+import { TianwuBadge } from "@/components/mascot/Tianwu";
 import { cn } from "@/lib/cn";
 import { getTranslator } from "@/i18n/server";
 import { GROUPS, mainGroupOf } from "../categories";
@@ -33,7 +34,7 @@ export async function TianwuOpponent() {
   const { t } = await getTranslator();
   return (
     <span className="inline-flex items-center gap-1.5 text-[0.8125rem] text-foreground-secondary">
-      <Bot aria-hidden="true" className="size-[15px] text-play" /> {t("games.tianwuOpponent")}
+      <TianwuBadge className="size-[18px]" /> {t("games.tianwuOpponent")}
     </span>
   );
 }

@@ -15,7 +15,7 @@ export type CaseStudyKind =
 const KIND_NAMES: Record<CaseStudyKind, string[]> = {
   overview: ["tong quan", "overview", "gioi thieu", "introduction", "about"],
   features: [
-    "tinh nang kho da lam", "tinh nang", "tinh nang chinh", "san pham va chuc nang", "chuc nang", "chuc nang chinh",
+    "tinh nang kho da lam", "tinh nang", "diem noi bat", "highlights", "tinh nang chinh", "san pham va chuc nang", "chuc nang", "chuc nang chinh",
     "features", "key features", "hard features", "what i built",
   ],
   architecture: ["kien truc va cong nghe", "kien truc", "cong nghe", "architecture", "tech stack", "stack", "architecture and tech"],

@@ -13,7 +13,8 @@ const call = async (request: Request, secret: string | null = "s3cret") => {
 test("scopes map to the cache tags used by the Notion loaders", () => {
   assert.deepEqual(tagsForScope("projects"), ["notion-projects"]);
   assert.deepEqual(tagsForScope("posts"), ["notion-posts", "notion-categories", "notion-tags"]);
-  assert.equal(tagsForScope("all").length, 5);
+  assert.equal(tagsForScope("all").length, 6);
+  assert.deepEqual(tagsForScope("games"), ["notion-games"]);
   assert.equal(parseScope(undefined), "all");
   assert.equal(parseScope("Projects"), "projects");
   assert.equal(parseScope("nope"), null);
@@ -49,7 +50,7 @@ test("a GET link with ?secret= and ?scope= works, and the default scope is every
   assert.equal(linked.status, 200);
   assert.equal(linked.refreshed.length, 3);
   const all = await call(new Request("https://x.test/api/revalidate", { headers: { "x-revalidate-secret": "s3cret" } }));
-  assert.equal(all.refreshed.length, 5);
+  assert.equal(all.refreshed.length, 6);
 });
 
 test("an unknown scope is a client error and refreshes nothing", async () => {
