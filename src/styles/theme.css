@@ -50,10 +50,10 @@
   --surface-selected: #E5E7EB;
 
   /* Text and focus */
-  /* Headings #111827, body #1F2937, meta #6B7280; navy stays for links and brand marks. */
+  /* Headings #111827, body #1F2937, meta #646B78 (4.5:1 on grey blocks); navy stays for links and brand marks. */
   --foreground: #111827;
   --foreground-secondary: #1F2937;
-  --muted: #6B7280;
+  --muted: #646B78;
   --foreground-disabled: #626B7D;
   --ring: var(--color-brand-navy);
 
