@@ -3,7 +3,7 @@ export default {
   artStanding: "Tianwu, the Shanverse astronaut turtle",
   artWaving: "Tianwu waving hello",
   avatar: "Tianwu avatar",
-  lostEyebrow: "Error 404 · Lost in space",
+  lostEyebrow: "Error 404: Lost in space",
   lostTitle: "Tianwu has lost his way",
   lostLine: "I'm a little slow, but this page really doesn't exist.",
   lostHint: "The link may have changed, or this page was never built. Tianwu can take you somewhere familiar.",

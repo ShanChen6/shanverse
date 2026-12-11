@@ -1,9 +1,10 @@
 import * as React from "react";
 
-import { ListPageSkeleton } from "@/components/common/PageSkeletons";
+import { GamePageSkeleton } from "@/components/common/PageSkeletons";
 import { getTranslator } from "@/i18n/server";
 
-export default async function GamesLoading() {
+// Game pages; the /games list has its own loading shape in (list)/loading.tsx.
+export default async function GameLoading() {
   const { t } = await getTranslator();
-  return <ListPageSkeleton label={t("common.loadingGames")} />;
+  return <GamePageSkeleton label={t("common.loadingGames")} />;
 }

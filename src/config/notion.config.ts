@@ -25,6 +25,7 @@ export const notionPropertyNames = {
 	githubUrl: ["GitHub", "Github", "githubUrl", "GitHub URL"],
 	liveUrl: ["Live URL", "Website", "liveUrl", "Demo URL"],
 	role: ["Role", "role"],
+	company: ["Company", "Công ty", "Client", "company"],
 	timeline: ["Timeline", "timeline"],
 	status: ["Status", "status"],
 	// Project database extras, all optional: Date = when the project was made, Order = manual position
@@ -40,6 +41,8 @@ export const notionPropertyNames = {
 	wordQuestion: ["Question", "Câu hỏi"],
 	wordAccept: ["Accept", "Cách viết khác"],
 	wordTopic: ["Topic", "Chủ đề"],
+	// Games database (landing pages for games on their own website).
+	playUrl: ["Play URL", "Play", "Game URL"],
 } as const;
 
 /** Property names for hint number `n` (1 to 5) in the Word Guess database. */
@@ -52,4 +55,5 @@ export const notionDataSourceEnv: Record<NotionCollection, string | undefined> =
 	projects: process.env.NOTION_PROJECTS_DATA_SOURCE_ID,
 	authors: process.env.NOTION_AUTHORS_DATA_SOURCE_ID,
 	words: process.env.NOTION_WORDS_DATA_SOURCE_ID,
+	games: process.env.NOTION_GAMES_DATA_SOURCE_ID,
 };

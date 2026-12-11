@@ -15,6 +15,17 @@
   --brand-gradient-soft: linear-gradient(120deg, rgb(29 58 125 / 0.12) 0%, rgb(120 111 112 / 0.08) 52%, rgb(217 175 98 / 0.14) 100%);
   --brand-gradient-border: linear-gradient(120deg, rgb(29 58 125 / 0.7) 0%, rgb(120 111 112 / 0.5) 50%, rgb(217 175 98 / 0.75) 100%);
 
+  /* Redesign 2026-12 (light: warm paper, chosen 2026-12-11): one brand gradient (logo navy into gold) and one accent per content type. */
+  --gradient-deep: linear-gradient(120deg, #1D3A7D 0%, #2D4C9F 38%, #9C5A43 72%, #D9AF62 100%);
+  --gradient-active: linear-gradient(100deg, #2A4A9E 0%, #8E5446 62%, #B9803F 100%);
+  --gradient-text: linear-gradient(95deg, #2D4C9F 0%, #9C5A43 100%);
+  --gradient-eyebrow: linear-gradient(90deg, #2D4C9F 0%, #9C5A43 100%);
+  --accent-work: #8A6420;
+  --accent-write: #1D5F9E;
+  --accent-play: #A4521E;
+  /* Text on a solid play-accent button. */
+  --accent-play-foreground: #FFFFFF;
+
   /* Brand and semantic colors */
   --primary: var(--color-brand-navy);
   --primary-foreground: #FFFFFF;
@@ -31,21 +42,25 @@
   --accent-hover: #783718;
 
   /* Background and surfaces */
-  --background: var(--color-brand-cream);
-  --surface: #FFFDF8;
+  /* Shan's reading palette (2026-12-11): soft off-white page, light grey blocks, no heavy borders. */
+  --background: #F9F8F6;
+  --surface: #F3F4F6;
   --surface-elevated: #FFFFFF;
-  --surface-hover: #F0EBDF;
-  --surface-selected: #E8E1D3;
+  --surface-hover: #ECEDEF;
+  --surface-selected: #E5E7EB;
 
   /* Text and focus */
-  --foreground: var(--color-brand-deep);
-  --foreground-secondary: #2D426F;
-  --muted: #53617B;
+  /* Headings #111827, body #1F2937, meta #646B78 (4.5:1 on grey blocks); navy stays for links and brand marks. */
+  --foreground: #111827;
+  --foreground-secondary: #1F2937;
+  --muted: #646B78;
   --foreground-disabled: #626B7D;
   --ring: var(--color-brand-navy);
 
   /* Borders and disabled controls */
-  --border: #958A75;
+  /* Hairline for cards and dividers; form fields use the stronger --input-border (3:1). */
+  --border: #E5E7EB;
+  --input-border: #958A75;
   --disabled: #E8E3D9;
 
   /* Status colors stay distinct from the brand palette */
@@ -80,6 +95,16 @@
   --accent-foreground: var(--color-brand-deep);
   --accent-hover: #E49A69;
 
+  /* Redesign 2026-12: one brand gradient (logo navy into gold) and one accent per content type. */
+  --gradient-deep: linear-gradient(120deg, #1D3A7D 0%, #2D4C9F 38%, #9C5A43 72%, #D9AF62 100%);
+  --gradient-active: linear-gradient(100deg, #2A4A9E 0%, #8E5446 62%, #B9803F 100%);
+  --gradient-text: linear-gradient(95deg, #9DB8F7 0%, #E3BE76 100%);
+  --gradient-eyebrow: linear-gradient(90deg, #6A92FF 0%, #F2B544 100%);
+  --accent-work: #D9AF62;
+  --accent-write: #8FB0F5;
+  --accent-play: #F0A46B;
+  --accent-play-foreground: #1A1206;
+
   /* Deep Ink: a desaturated near-black navy, used across the whole site. */
   --background: #0B1020;
   --surface: #111829;
@@ -94,6 +119,7 @@
   --ring: var(--color-brand-gold);
 
   --border: #2C3A56;
+  --input-border: #3B4B6B;
   --disabled: #1A2236;
 
   --success: #56B986;
@@ -160,6 +186,7 @@
   --color-ring: var(--ring);
 
   --color-border: var(--border);
+  --color-input-border: var(--input-border);
   --color-disabled: var(--disabled);
 
   --color-success: var(--success);
@@ -172,4 +199,9 @@
   --color-destructive-foreground: var(--danger-foreground);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
+
+  --color-work: var(--accent-work);
+  --color-write: var(--accent-write);
+  --color-play: var(--accent-play);
+  --color-play-foreground: var(--accent-play-foreground);
 }

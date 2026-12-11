@@ -271,14 +271,21 @@
   }
 }
 
-/* Site content width: 1440px, then wider on large monitors so the side margins stay small. */
+/* Site content width: one cap (1600px including the side padding) so the margins never
+   shrink as the window gets wider. Pair it with px-page. */
 @utility max-w-page {
-  max-width: 90rem;
-  @media (min-width: 1680px) {
-    max-width: 100rem;
+  max-width: 100rem;
+}
+
+/* Side padding of the site container: 16px on phones, 24px on tablets, then it grows with
+   the screen (4% of the width, 40px to 96px) so laptops don't feel cramped. */
+@utility px-page {
+  padding-inline: 1rem;
+  @media (min-width: 40rem) {
+    padding-inline: 1.5rem;
   }
-  @media (min-width: 1880px) {
-    max-width: 110rem;
+  @media (min-width: 64rem) {
+    padding-inline: clamp(2.5rem, 4vw, 6rem);
   }
 }
 
@@ -328,4 +335,48 @@
       aspect-ratio: 21 / 9;
     }
   }
+}
+
+/* Redesign 2026-12 gradients (tokens in theme.css). */
+@utility text-gradient {
+  background-image: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-eyebrow {
+  background-image: var(--gradient-eyebrow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Selected chips, current page, primary buttons. */
+@utility bg-gradient-active {
+  background-image: var(--gradient-active);
+}
+
+/* Large brand surfaces: header line, CTA band, card borders. */
+@utility bg-gradient-deep {
+  background-image: var(--gradient-deep);
+}
+
+/* Motion stays small and purposeful, and stops entirely for people who ask for less. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Tech logos drawn in light ink for the dark theme get dark ink on the light theme. */
+html:not(.dark) img[src$="/tech/github.svg"]:not(.dark *),
+html:not(.dark) img[src$="/tech/vercel.svg"]:not(.dark *),
+html:not(.dark) img[src$="/tech/expo.svg"]:not(.dark *) {
+  filter: invert(1);
 }

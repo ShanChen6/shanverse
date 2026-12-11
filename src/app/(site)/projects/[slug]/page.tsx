@@ -3,20 +3,20 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
 import { notFound } from "next/navigation";
-import {
-  CalendarDays,
-  Code2,
-  ExternalLink,
-  Sparkles,
-  Tags,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, BriefcaseBusiness, CalendarRange, ExternalLink, Lock } from "lucide-react";
 
-import { NotionRenderer } from "@/components/common/notion/renderer";
 import { createTableOfContents } from "@/components/common/notion/table-of-contents";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
-import Badge from "@/components/ui/badge";
+import { StatusPill } from "@/components/common/StatusPill";
+import { FallbackCover } from "@/components/common/FallbackCover";
+import { SectionHeader } from "@/components/layout/SectionHeader";
+import { SocialIcon } from "@/components/common/icons/SocialIcon";
+import { ArticleTableOfContents } from "@/features/blog/components/ArticleTableOfContents";
+import { techLogo } from "@/lib/tech-logos";
 import { ProjectCard } from "@/features/home/common/ProjectCard";
-import { splitCaseStudy } from "@/features/projects/case-study";
+import { caseStudyTocBlocks, splitCaseStudy } from "@/features/projects/case-study";
+import { splitReferences } from "@/features/blog/post-sections";
+import { ReferenceList } from "@/features/blog/components/ReferenceList";
 import { ProjectActionBar } from "@/features/projects/components/ProjectActionBar";
 import { CaseStudyView } from "@/features/projects/components/CaseStudyView";
 import {
@@ -27,12 +27,9 @@ import {
 import { ROUTES } from "@/constants/routes";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildAbsoluteUrl, localizedAlternates, safeMetadataImage, SEO_CONFIG } from "@/config/seo.config";
-import { formatDate } from "@/i18n/format";
 import { getTranslator } from "@/i18n/server";
 
 type Props = { params: Promise<{ slug: string }> };
-
-const brandImage = "/logo/logo_shanverse.png";
 
 function safeExternalUrl(value: string | null) {
   if (!value) return null;
@@ -93,22 +90,34 @@ export default async function ProjectDetailPage({ params }: Props) {
   const project = await getProjectDetail(slug);
   if (!project) notFound();
 
-  const blocks = project.contentBlocks ?? [];
-  const { items: toc, headingIds } = createTableOfContents(blocks);
+  // A closing "Tài liệu tham khảo" section becomes a compact link list, as at the end of a post.
+  const { body: blocks, references } = splitReferences(project.contentBlocks ?? []);
   const caseStudy = splitCaseStudy(blocks);
+  const { items: toc, headingIds } = createTableOfContents(caseStudyTocBlocks(caseStudy));
   const relatedProjects = await getRelatedProjects(project).catch(() => []);
   const { previous, next } = await getAdjacentProjects(project).catch(() => ({ previous: null, next: null }));
-  const cover = project.coverImage ?? project.thumbnailImage ?? brandImage;
-  const githubUrl = safeExternalUrl(project.githubUrl);
+  const cover = project.coverImage ?? project.thumbnailImage;
+  // Work done at a company keeps its source private, even when Notion still has a repository link.
+  const githubUrl = project.company ? null : safeExternalUrl(project.githubUrl);
   const liveUrl = safeExternalUrl(project.liveUrl);
   const { locale, t } = await getTranslator();
-  const displayDate = (value: string) => formatDate(value, locale) || t("common.unknownDate");
   const canonical = buildAbsoluteUrl(`/${locale}/projects/${encodeURIComponent(project.slug)}`);
+  const contentLocale = locale === "en" ? "en" : "vi";
+
+  const tags = project.tags.length ? (
+    <div className="rounded-card border border-border bg-surface p-4">
+      <p className="mb-3 text-sm font-semibold">{t("projects.tagsLabel")}</p>
+      <ul className="flex flex-wrap gap-2">
+        {project.tags.map((tag) => <li key={tag} className="rounded-full border border-border bg-surface-elevated px-2.5 py-1 text-xs text-foreground-secondary">{tag}</li>)}
+      </ul>
+    </div>
+  ) : null;
 
   return (
-    <article className="mx-auto max-w-page space-y-8 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <article className="mx-auto max-w-page space-y-10 px-page py-6 sm:py-8">
         <JsonLd data={[{ "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: project.title, description: project.description, image: safeMetadataImage(project.coverImage ?? project.thumbnailImage), dateCreated: project.createdAt, dateModified: project.updatedAt, author: { "@type": "Person", name: SEO_CONFIG.author }, url: canonical, codeRepository: githubUrl ?? undefined, runtimePlatform: project.techStack.join(", "), keywords: [...project.techStack, ...project.tags].join(", ") }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: buildAbsoluteUrl(`/${locale}`) }, { "@type": "ListItem", position: 2, name: "Projects", item: buildAbsoluteUrl(`/${locale}/projects`) }, { "@type": "ListItem", position: 3, name: project.title, item: canonical }] }]} />
-        <header className="mx-auto max-w-reading space-y-6">
+        <div className="grid items-center gap-8 min-[90rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[90rem]:gap-12">
+        <header className="min-w-0 space-y-5">
           <Breadcrumb
             items={[
               { label: t("common.home"), href: ROUTES.HOME },
@@ -116,134 +125,121 @@ export default async function ProjectDetailPage({ params }: Props) {
               { label: project.title },
             ]}
           />
-          <div className="space-y-6">
-            {project.featured ? (
-              <Badge className="bg-primary/10 text-primary">
-                <Sparkles aria-hidden="true" className="mr-1 size-3.5" /> {t("projects.featured")}
-              </Badge>
-            ) : null}
-            <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              {project.title}
-            </h1>
-            {project.description ? (
-              <p className="max-w-3xl text-pretty text-lg leading-8 text-foreground-secondary">
-                {project.description}
-              </p>
-            ) : null}
-            {project.highlights.length ? (
-              <dl aria-label={t("projects.highlightsLabel")} className="flex flex-wrap gap-x-8 gap-y-3">
-                {project.highlights.map((highlight) => (
-                  <div key={highlight.label} className="flex flex-col-reverse">
-                    <dt className="text-sm text-foreground-secondary">{highlight.label}</dt>
-                    <dd className="text-2xl font-bold text-primary sm:text-3xl">{highlight.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
-            {(liveUrl || githubUrl) && (
-              <div id="project-actions" className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                {liveUrl ? (
-                  <a href={liveUrl} target="_blank" rel="noopener noreferrer" aria-label={t("projects.liveDemoOf", { title: project.title })} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
-                    <ExternalLink aria-hidden="true" className="size-4" /> {t("projects.viewLiveDemo")}
-                  </a>
-                ) : null}
-                {githubUrl ? (
-                  <a href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label={t("projects.sourceOnGitHub", { title: project.title })} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-border bg-surface px-5 py-3 text-sm font-semibold transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary">
-                    <Code2 aria-hidden="true" className="size-4" /> {t("projects.viewSource")}
-                  </a>
-                ) : null}
-              </div>
-            )}
-            {project.techStack.length ? (
-              <div aria-label={t("projects.techStack")} className="flex flex-wrap gap-2">
-                {project.techStack.map((technology) => (
-                  <Badge key={technology} variant="outline" className="bg-surface">
+          {project.status ? <StatusPill status={project.status} /> : null}
+          <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{project.title}</h1>
+          {project.description ? (
+            <p lang="vi" className="max-w-3xl text-pretty text-lg leading-8 text-foreground-secondary">{project.description}</p>
+          ) : null}
+          {project.role || project.timeline ? (
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-foreground-secondary">
+              {project.role ? (
+                <span className="inline-flex items-center gap-2"><BriefcaseBusiness aria-hidden="true" className="size-4 text-work" /><span className="sr-only">{t("projects.role")}:</span>{project.role}</span>
+              ) : null}
+              {project.timeline ? (
+                <span className="inline-flex items-center gap-2"><CalendarRange aria-hidden="true" className="size-4 text-work" /><span className="sr-only">{t("projects.timeline")}:</span>{project.timeline}</span>
+              ) : null}
+            </div>
+          ) : null}
+          {githubUrl || liveUrl || project.company ? (
+            <div id="project-actions" className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              {liveUrl ? (
+                <a href={liveUrl} target="_blank" rel="noopener noreferrer" aria-label={t("projects.liveDemoOf", { title: project.title })} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gradient-active px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                  {t("projects.viewLiveDemo")} <ExternalLink aria-hidden="true" className="size-4" />
+                </a>
+              ) : null}
+              {githubUrl ? (
+                <a href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label={t("projects.sourceOnGitHub", { title: project.title })} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold transition-colors hover:border-work/60 hover:text-work focus-visible:ring-2 focus-visible:ring-primary">
+                  <SocialIcon label="GitHub" className="size-4" /> {t("projects.viewSource")}
+                </a>
+              ) : null}
+              {project.company ? (
+                <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-2 text-sm text-foreground-secondary"><Lock aria-hidden="true" className="size-[15px] text-work" />{t("projects.privateSource", { company: project.company })}</p>
+              ) : null}
+            </div>
+          ) : null}
+          {project.techStack.length ? (
+            <ul aria-label={t("projects.techStack")} className="flex flex-wrap gap-2">
+              {project.techStack.map((technology) => {
+                const logo = techLogo(technology);
+                return (
+                  <li key={technology} className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-sm text-foreground-secondary">
+                    {logo ? <img src={logo} alt="" width={16} height={16} loading="lazy" className="size-4 object-contain" /> : null}
                     {technology}
-                  </Badge>
-                ))}
-              </div>
-            ) : null}
-            {project.date || project.role || project.timeline || project.status ? (
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-border py-4 text-sm text-foreground-secondary">
-                {project.date ? (
-                  <span className="inline-flex items-center gap-2">
-                    <CalendarDays aria-hidden="true" className="size-4" /> <span className="sr-only">{t("projects.projectDateLabel")}</span> <time dateTime={project.date}>{displayDate(project.date)}</time>
-                  </span>
-                ) : null}
-                {project.role ? <span><span className="font-medium text-foreground">{t("projects.role")}:</span> {project.role}</span> : null}
-                {project.timeline ? <span><span className="font-medium text-foreground">{t("projects.timeline")}:</span> {project.timeline}</span> : null}
-                {project.status ? <span><span className="font-medium text-foreground">{t("projects.status")}:</span> {project.status}</span> : null}
-              </div>
-            ) : null}
-          </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
         </header>
 
-        <figure className="relative mx-auto aspect-[2/1] max-w-reading lg:aspect-[21/9] overflow-hidden rounded-panel border border-border bg-surface">
-          <Image src={cover} alt={t("projects.coverAlt", { title: project.title })} fill priority unoptimized={!cover.startsWith("/")} sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" />
+        <figure className="relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10]">
+          {cover ? (
+            <Image src={cover} alt={t("projects.coverAlt", { title: project.title })} fill priority unoptimized={!cover.startsWith("/")} sizes="(min-width: 1024px) 1600px, 100vw" className="object-cover" />
+          ) : (
+            <FallbackCover kind="work" title={project.title} label={t("projects.coverLabel")} meta={project.techStack.slice(0, 4).join(", ")} className="absolute inset-0 aspect-auto p-6 sm:p-8" />
+          )}
         </figure>
+        </div>
 
-
-        {toc.length >= 2 ? (
-          <details className="mx-auto max-w-reading rounded-card border border-border bg-surface shadow-card p-5 lg:hidden">
-            <summary className="cursor-pointer font-semibold">{t("blog.toc")}</summary>
-            <nav aria-label={t("blog.toc")} className="mt-4"><TocList items={toc} /></nav>
-          </details>
-        ) : null}
-
-        <div className="mx-auto grid max-w-reading items-start gap-10 lg:grid-cols-[minmax(0,800px)_260px]">
-          <main className="min-w-0 space-y-8">
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)] min-[90rem]:grid-cols-[200px_minmax(0,720px)_280px]">
+          <aside aria-label={project.title} className="sticky top-24 hidden flex-col items-start gap-5 self-start text-sm min-[90rem]:flex">
+            <Link href={ROUTES.PROJECTS} className="tap-area inline-flex items-center gap-1.5 rounded-control font-semibold text-work focus-visible:ring-2 focus-visible:ring-primary">
+              <ArrowLeft aria-hidden="true" className="size-4" />
+              {t("projects.allProjects")}
+            </Link>
+            {githubUrl ? (
+              <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-surface px-4 font-semibold transition-colors hover:border-work/60 hover:text-work focus-visible:ring-2 focus-visible:ring-primary">
+                <SocialIcon label="GitHub" className="size-4" /> {t("projects.viewSource")}
+              </a>
+            ) : null}
+          </aside>
+          <main data-blog-content lang="vi" className="min-w-0">
             {blocks.length ? (
-              caseStudy ? (
-                <CaseStudyView study={caseStudy} headingIds={headingIds} title={project.title} locale={locale === "en" ? "en" : "vi"} />
-              ) : (
-                <NotionRenderer blocks={blocks} headingIds={headingIds} articleTitle={project.title} locale={locale === "en" ? "en" : "vi"} galleries />
-              )
+              <>
+                <CaseStudyView study={caseStudy} headingIds={headingIds} title={project.title} locale={contentLocale} />
+                {references.length ? <ReferenceList title={t("blog.references")} items={references} /> : null}
+              </>
             ) : (
               <section className="rounded-card border border-dashed border-border bg-surface p-6 text-foreground-secondary">
                 <h2 className="font-semibold text-foreground">{t("projects.caseStudyPendingTitle")}</h2>
                 <p className="mt-2">{t("projects.caseStudyPendingDescription")}</p>
               </section>
             )}
+            {previous || next ? (
+              <nav aria-label={t("projects.adjacentLabel")} className="mt-12 grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
+                {previous ? (
+                  <Link href={ROUTES.PROJECT_DETAIL(previous.slug)} rel="prev" className="group flex min-h-16 min-w-0 flex-col gap-1 rounded-card border border-border bg-surface p-4 transition-colors hover:border-work/50 focus-visible:ring-2 focus-visible:ring-primary">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted"><ArrowLeft aria-hidden="true" className="size-3.5 transition-transform group-hover:-translate-x-0.5" /> {t("projects.previousProject")}</span>
+                    <span className="line-clamp-2 font-semibold group-hover:text-work">{previous.title}</span>
+                  </Link>
+                ) : <span aria-hidden="true" className="hidden sm:block" />}
+                {next ? (
+                  <Link href={ROUTES.PROJECT_DETAIL(next.slug)} rel="next" className="group flex min-h-16 min-w-0 flex-col gap-1 rounded-card border border-border bg-surface p-4 transition-colors hover:border-work/50 focus-visible:ring-2 focus-visible:ring-primary sm:items-end sm:text-right">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">{t("projects.nextProject")} <ArrowRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-0.5" /></span>
+                    <span className="line-clamp-2 font-semibold group-hover:text-work">{next.title}</span>
+                  </Link>
+                ) : null}
+              </nav>
+            ) : null}
           </main>
 
-          <aside className="space-y-5 lg:sticky lg:top-24">
-            {toc.length >= 2 ? (
-              <div className="hidden rounded-card border border-border bg-surface shadow-card p-5 lg:block">
-                <p className="mb-4 font-semibold">{t("blog.onThisPage")}</p>
-                <nav aria-label={t("blog.toc")}><TocList items={toc} /></nav>
-              </div>
-            ) : null}
-            {project.tags.length ? (
-              <div className="rounded-card border border-border bg-surface shadow-card p-5">
-                <h2 className="flex items-center gap-2 font-semibold"><Tags aria-hidden="true" className="size-4 text-primary" /> {t("blog.tags")}</h2>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => <Badge key={tag} variant="outline">#{tag}</Badge>)}
-                </div>
-              </div>
-            ) : null}
-          </aside>
+          {toc.length >= 2 ? (
+            <ArticleTableOfContents items={toc} label={t("blog.onThisPage")} mobileLabel={t("blog.toc")} extra={tags} />
+          ) : tags ? (
+            <aside className="lg:sticky lg:top-24">{tags}</aside>
+          ) : null}
         </div>
 
-        {previous || next ? (
-          <nav aria-label={t("projects.adjacentLabel")} className="mx-auto grid max-w-reading gap-4 border-t border-border pt-8 sm:grid-cols-2">
-            {previous ? (
-              <Link href={ROUTES.PROJECT_DETAIL(previous.slug)} rel="prev" className="group flex min-h-16 min-w-0 flex-col gap-1 rounded-card border border-border bg-surface shadow-card p-4 transition-colors hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary">
-                <span className="text-xs font-medium text-muted">&larr; {t("projects.previousProject")}</span>
-                <span className="line-clamp-2 font-semibold group-hover:text-primary">{previous.title}</span>
-              </Link>
-            ) : <span aria-hidden="true" className="hidden sm:block" />}
-            {next ? (
-              <Link href={ROUTES.PROJECT_DETAIL(next.slug)} rel="next" className="group flex min-h-16 min-w-0 flex-col gap-1 rounded-card border border-border bg-surface shadow-card p-4 text-left transition-colors hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary sm:text-right">
-                <span className="text-xs font-medium text-muted">{t("projects.nextProject")} &rarr;</span>
-                <span className="line-clamp-2 font-semibold group-hover:text-primary">{next.title}</span>
-              </Link>
-            ) : null}
-          </nav>
-        ) : null}
-
         {relatedProjects.length ? (
-          <section aria-labelledby="related-projects-heading" className="mx-auto max-w-page space-y-6 border-t border-border pt-10">
-            <div><h2 id="related-projects-heading" className="text-2xl font-semibold tracking-tight">{t("projects.related")}</h2></div>
+          <section aria-labelledby="related-projects-heading" className="space-y-6 border-t border-border pt-10">
+            <SectionHeader
+              titleId="related-projects-heading"
+              eyebrow={t("projects.relatedEyebrow")}
+              title={t("projects.related")}
+              description={t("projects.relatedDescription")}
+              tone="work"
+              link={{ href: ROUTES.PROJECTS, label: t("projects.allProjects") }}
+            />
             <div className="grid grid-fill-last gap-6 sm:grid-cols-2 lg:grid-cols-3">{relatedProjects.map((related) => <ProjectCard key={related.id} project={related} />)}</div>
           </section>
         ) : null}
@@ -260,8 +256,4 @@ export default async function ProjectDetailPage({ params }: Props) {
         ) : null}
     </article>
   );
-}
-
-function TocList({ items }: { items: ReturnType<typeof createTableOfContents>["items"] }) {
-  return <ol className="space-y-2 text-sm">{items.map((item) => <li key={item.id} className={item.level === 3 ? "pl-4" : undefined}><a href={`#${item.id}`} className="block rounded-sm py-1 text-foreground-secondary transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-primary">{item.text}</a></li>)}</ol>;
 }

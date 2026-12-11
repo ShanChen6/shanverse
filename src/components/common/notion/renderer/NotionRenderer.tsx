@@ -41,7 +41,8 @@ export function NotionRenderer({ blocks, headingIds, articleTitle, locale = "en"
     return nodes;
   };
 
-  const className = "space-y-5 break-words text-base leading-8 text-foreground-secondary [overflow-wrap:anywhere]";
+  // A thin line above every H2 but the first, drawn here so posts never need --- in Notion.
+  const className = "space-y-5 break-words text-base leading-8 text-foreground-secondary [overflow-wrap:anywhere] [&>h2~h2]:!mt-12 [&>h2~h2]:border-t [&>h2~h2]:border-border [&>h2~h2]:pt-10";
   return lightbox
     ? <NotionLightbox labels={notionMessages[locale]} className={className}>{renderBlocks(blocks)}</NotionLightbox>
     : <div className={className}>{renderBlocks(blocks)}</div>;

@@ -18,7 +18,7 @@ export const inputVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-border",
+        default: "border-input-border",
         ghost: "border-transparent bg-surface",
       },
       inputSize: {

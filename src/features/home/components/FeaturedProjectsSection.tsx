@@ -1,36 +1,26 @@
 import * as React from "react";
-import { SectionHeader } from "@/components/layout/SectionHeader";
 
-import { ProjectCard } from "@/features/home/common/ProjectCard";
+import { SectionHeader } from "@/components/layout/SectionHeader";
 import { ROUTES } from "@/constants/routes";
+import { ProjectCaseStudyRows } from "@/features/projects/components/ProjectCaseStudyRows";
 import { getTranslator } from "@/i18n/server";
 import type { Project } from "@/types/project";
-
-interface FeaturedProjectsSectionProps {
-  projects: Project[];
-}
-
-export async function FeaturedProjectsSection({
-  projects,
-}: FeaturedProjectsSectionProps) {
+/** Home "Selected work": up to three projects as case-study rows, image and text alternating sides. */
+export async function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
   if (projects.length === 0) return null;
   const { t } = await getTranslator();
-  const [leadProject, ...supportingProjects] = projects;
 
   return (
-    <section aria-labelledby="home-projects-heading" className="space-y-6">
-      <SectionHeader titleId="home-projects-heading" title={t("home.featuredProjects")} description={t("home.featuredProjectsDescription")} link={{ href: ROUTES.PROJECTS, label: t("home.viewAllProjects") }} />
-
-      <div className="space-y-6">
-        <ProjectCard project={leadProject} variant="featured" />
-        {supportingProjects.length > 0 ? (
-          <div className="grid grid-fill-last gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {supportingProjects.slice(0, 3).map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
-        ) : null}
-      </div>
+    <section id="work" aria-labelledby="home-projects-heading" className="scroll-mt-24">
+      <SectionHeader
+        titleId="home-projects-heading"
+        eyebrow={t("home.workEyebrow")}
+        title={t("home.workTitle")}
+        description={t("home.workDescription")}
+        tone="work"
+        link={{ href: ROUTES.PROJECTS, label: t("home.allProjects") }}
+      />
+      <ProjectCaseStudyRows projects={projects} className="mt-6" textFirst />
     </section>
   );
 }

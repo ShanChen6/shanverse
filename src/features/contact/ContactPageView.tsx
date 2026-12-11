@@ -12,7 +12,7 @@ import { ContactTopics } from "./components/ContactTopics";
 export async function ContactPageView({ config, providerConfigured }: { config: ContactConfig; providerConfigured: boolean }) {
   const { t } = await getTranslator();
   return (
-    <PageContainer width="medium" rhythm="loose">
+    <PageContainer rhythm="loose">
         <Breadcrumb items={[{ label: t("common.home"), href: ROUTES.HOME }, { label: t("common.contact") }]} />
         <PageHeader title={t("contact.heroTitle")} description={t("contact.heroDescription")} />
         {/* The form on the left; how to reach me and what about in a column on the right from 1024px. */}

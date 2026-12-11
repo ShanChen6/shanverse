@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import type { NotionContentBlock } from "@/types/notion";
-import { caseStudyKind, splitCaseStudy } from "./case-study";
+import { caseStudyKind, caseStudyTocBlocks, parseFeature, splitCaseStudy, splitFeatureGroups, splitFeatureList } from "./case-study";
 import { parseHighlights } from "./project-highlights";
 import { compareProjects } from "./project-sort";
 import { filterProjects, parseProjectQuery, projectHref, showProjectTools } from "./project-query";
@@ -59,7 +59,9 @@ test("case-study headings match in Vietnamese and English, with or without accen
   assert.equal(caseStudyKind("Kết quả"), "result");
   assert.equal(caseStudyKind("Bài học"), "lessons");
   assert.equal(caseStudyKind("Results"), "result");
-  assert.equal(caseStudyKind("Tech stack"), null);
+  assert.equal(caseStudyKind("Tech stack"), "architecture");
+  assert.equal(caseStudyKind("Cấu hình chạy local"), "setup");
+  assert.equal(caseStudyKind("Ghi chú khác"), null);
 });
 
 const block = (id: string, type: string, text = ""): NotionContentBlock => ({
@@ -69,26 +71,46 @@ const block = (id: string, type: string, text = ""): NotionContentBlock => ({
   children: [],
 });
 
-test("a page with two known headings becomes a case study", () => {
+const bold = (text: string) => ({ plainText: text, href: null, annotations: { bold: true, italic: false, strikethrough: false, underline: false, code: false, color: "default" } });
+const plain = (text: string) => ({ ...bold(text), annotations: { ...bold(text).annotations, bold: false } });
+
+test("a project page splits into case-study sections, drops empty ones and pulls out local setup", () => {
   const blocks = [
     block("p0", "paragraph", "intro"),
-    block("h1", "heading_2", "Vấn đề"),
+    block("h1", "heading_2", "Tổng quan"),
     block("p1", "paragraph"),
-    block("h2", "heading_2", "Giải pháp"),
-    block("p2", "paragraph"),
-    block("h3", "heading_2", "Ghi chú khác"),
-    block("p3", "paragraph"),
+    block("h2", "heading_2", "Sản phẩm và chức năng"),
+    block("l1", "bulleted_list_item"),
+    block("h3", "heading_2", "Kết quả và bài học"),
+    block("h4", "heading_2", "Cấu hình chạy local"),
+    block("p4", "paragraph"),
+    block("h5", "heading_2", "Ghi chú khác"),
+    block("p5", "paragraph"),
   ];
   const study = splitCaseStudy(blocks);
-  assert.ok(study);
   assert.deepEqual(study.intro.map((item) => item.id), ["p0"]);
-  assert.deepEqual(study.sections.map((section) => section.kind), ["problem", "solution", null]);
-  assert.deepEqual(study.sections[2].blocks.map((item) => item.id), ["p3"]);
+  assert.deepEqual(study.sections.map((section) => section.kind), ["overview", "features", null]);
+  assert.equal(study.setup?.heading.id, "h4");
+  assert.deepEqual(caseStudyTocBlocks(study).map((item) => item.id), ["p0", "h1", "p1", "h2", "l1", "h5", "p5"]);
 });
 
-test("a page with fewer than two known headings stays as it is", () => {
-  assert.equal(splitCaseStudy([block("h1", "heading_2", "Kết quả"), block("p1", "paragraph")]), null);
-  assert.equal(splitCaseStudy([block("p1", "paragraph")]), null);
+test("a feature item reads its bold lead as the title", () => {
+  const item = { ...block("f1", "bulleted_list_item"), richText: [bold("Đăng nhập và phiên:"), plain(" NextAuth, Google OAuth.")] };
+  const feature = parseFeature(item);
+  assert.equal(feature.title, "Đăng nhập và phiên");
+  assert.equal(feature.description.map((text) => text.plainText).join(""), "NextAuth, Google OAuth.");
+  const untitled = parseFeature({ ...block("f2", "bulleted_list_item"), richText: [plain("Just text")] });
+  assert.equal(untitled.title, null);
+  const split = splitFeatureList([block("a", "paragraph"), item, item, block("b", "paragraph")]);
+  assert.deepEqual([split.before.length, split.features.length, split.after.length], [1, 2, 1]);
+});
+
+test("a features section written as H3 groups is split into one group per H3", () => {
+  const item = block("i", "bulleted_list_item");
+  assert.equal(splitFeatureGroups([block("a", "paragraph"), item]), null);
+  const grouped = splitFeatureGroups([block("a", "paragraph"), block("h1", "heading_3"), item, item, block("h2", "heading_3"), item]);
+  assert.equal(grouped?.before.length, 1);
+  assert.deepEqual(grouped?.groups.map((group) => [group.heading.id, group.blocks.length]), [["h1", 2], ["h2", 1]]);
 });
 
 const filterable = (title: string, status: string | null, tech: string[] = []) =>

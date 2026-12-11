@@ -43,7 +43,7 @@ export function MonsterInfo({ unit, monsterId, mine, showToken = true }: { unit?
           <p className="font-semibold leading-tight">{m.name[lang]}</p>
           <p className={showToken ? "flex items-center gap-1.5 text-xs text-foreground-secondary" : "flex items-center justify-center gap-1.5 text-xs text-foreground-secondary"}>
             <ElementDot element={m.element} lang={lang} />
-            {ELEMENT_NAME[m.element][lang]} · {t("games.blkLevel", { n: level })}
+            {ELEMENT_NAME[m.element][lang]}, {t("games.blkLevel", { n: level })}
           </p>
           <p className="text-xs italic text-muted">{m.lore[lang]}</p>
         </div>
@@ -74,9 +74,9 @@ export function MonsterInfo({ unit, monsterId, mine, showToken = true }: { unit?
       ))}
       {partners.length || rivals.length ? (
         <p className="text-xs text-foreground-secondary">
-          {partners.map((name) => t("games.blkPartner", { name })).join(" · ")}
-          {partners.length && rivals.length ? " · " : ""}
-          {rivals.map((name) => t("games.blkRival", { name })).join(" · ")}
+          {partners.map((name) => t("games.blkPartner", { name })).join(", ")}
+          {partners.length && rivals.length ? ", " : ""}
+          {rivals.map((name) => t("games.blkRival", { name })).join(", ")}
         </p>
       ) : null}
       <Status unit={unit} mine={mine} />

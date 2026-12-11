@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/cn";
 
-/** `default` is the 1440px site width; `medium` (1152px) suits a form page; `narrow` is for long-form reading. */
+/** `default` is the site width (max-w-page); `medium` (1152px) suits a form page; `narrow` is for long-form reading. */
 const WIDTH = {
   default: "max-w-page",
   medium: "max-w-6xl",
@@ -24,5 +24,5 @@ type PageContainerProps = React.HTMLAttributes<HTMLElement> & {
 
 /** Page wrapper: one width, side padding and vertical rhythm for every screen. */
 export function PageContainer({ as: Tag = "div", width = "default", rhythm = "default", className, ...props }: PageContainerProps) {
-  return <Tag className={cn("mx-auto px-4 py-6 sm:px-6 sm:py-8 lg:px-8", WIDTH[width], RHYTHM[rhythm], className)} {...props} />;
+  return <Tag className={cn("mx-auto px-page py-6 sm:py-8", WIDTH[width], RHYTHM[rhythm], className)} {...props} />;
 }

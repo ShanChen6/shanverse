@@ -13,12 +13,15 @@ type ArticleTableOfContentsProps = {
   items: TableOfContentsItem[];
   label: string;
   mobileLabel: string;
+  /** Shown under the ToC inside the same sticky column on desktop, e.g. a tag list. */
+  extra?: React.ReactNode;
 };
 
 export function ArticleTableOfContents({
   items,
   label,
   mobileLabel,
+  extra,
 }: ArticleTableOfContentsProps) {
   const [activeId, setActiveId] = React.useState<string | null>(null);
   const desktopNavRef = React.useRef<HTMLDivElement>(null);
@@ -118,28 +121,30 @@ export function ArticleTableOfContents({
     [],
   );
 
+  // Prototype style: muted links, the active one in full colour on a soft background,
+  // marked by a short navy-to-gold bar on the left. Sub-headings are indented, not boxed.
   const list = () => (
-    <ol className="relative border-l border-border py-1 text-sm">
+    <ol className="grid gap-px py-1">
       {items.map((item) => {
         const active = item.id === activeId;
         return (
-          <li key={item.id} className={item.level === 3 ? "ml-3" : undefined}>
+          <li key={item.id}>
             <a
               href={`#${item.id}`}
               data-toc-id={item.id}
               aria-current={active ? "location" : undefined}
               onClick={(event) => handleItemClick(event, item.id)}
-              className={`relative flex min-h-11 items-center py-2 pl-4 pr-2 leading-5 transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${
-                item.level === 3 ? "text-[0.8125rem]" : "text-sm"
+              className={`relative block rounded-r-control py-[7px] pr-2.5 leading-snug transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${
+                item.level === 3 ? "pl-[1.625rem] text-[0.8125rem]" : "pl-3.5 text-[0.84375rem]"
               } ${
                 active
-                  ? "font-medium text-primary"
-                  : "text-foreground-secondary hover:text-foreground"
+                  ? "bg-surface-elevated text-foreground"
+                  : "text-muted hover:text-foreground"
               }`}
             >
               <span
                 aria-hidden="true"
-                className={`absolute -left-px top-2 bottom-2 w-0.5 rounded-full bg-primary transition-opacity motion-reduce:transition-none ${
+                className={`absolute inset-y-0 left-0 w-0.5 rounded-full bg-[linear-gradient(#6A92FF,#F2B544)] transition-opacity motion-reduce:transition-none ${
                   active ? "opacity-100" : "opacity-0"
                 }`}
               />
@@ -158,7 +163,7 @@ export function ArticleTableOfContents({
         className="group order-first min-w-0 rounded-card border border-border bg-surface lg:hidden"
       >
         <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 py-3 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
-          <ListTree aria-hidden="true" className="size-4 text-primary" />
+          <ListTree aria-hidden="true" className="size-4 text-muted" />
           <span>{mobileLabel}</span>
           <span className="text-sm font-normal text-foreground-secondary">
             ({items.length})
@@ -179,21 +184,24 @@ export function ArticleTableOfContents({
         </nav>
       </details>
 
-      <aside className="sticky top-24 hidden min-w-0 self-start overflow-hidden rounded-card border border-border bg-surface/95 shadow-sm backdrop-blur lg:block">
-        <header className="flex items-center gap-2 border-b border-border px-4 py-3">
-          <ListTree aria-hidden="true" className="size-4 text-primary" />
-          <p className="text-sm font-semibold">{label}</p>
-        </header>
-        <nav aria-label={label}>
-          <AutoHideScrollArea
-            ref={desktopNavRef}
-            orientation="vertical"
-            hideDelay={1600}
-            viewportClassName="max-h-[calc(100vh-8rem)] px-4 py-3"
-          >
-            {list()}
-          </AutoHideScrollArea>
-        </nav>
+      <aside className="sticky top-24 hidden min-w-0 space-y-4 self-start lg:block">
+        <div className="overflow-hidden rounded-[10px] border border-border bg-surface py-1.5">
+          <header className="flex items-center gap-2 px-4 py-2.5">
+            <ListTree aria-hidden="true" className="size-4 text-muted" />
+            <p className="text-sm font-semibold">{label}</p>
+          </header>
+          <nav aria-label={label}>
+            <AutoHideScrollArea
+              ref={desktopNavRef}
+              orientation="vertical"
+              hideDelay={1600}
+              viewportClassName={`${extra ? "max-h-[calc(100vh-20rem)]" : "max-h-[calc(100vh-8rem)]"} px-2 pb-2.5 pt-1`}
+            >
+              {list()}
+            </AutoHideScrollArea>
+          </nav>
+        </div>
+        {extra}
       </aside>
     </>
   );

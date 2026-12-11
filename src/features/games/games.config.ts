@@ -1,7 +1,7 @@
 import { ROUTES } from "@/constants/routes";
 import type { TranslationKey } from "@/i18n/messages";
 
-import type { CategoryId } from "./categories";
+import { groupsOf, mainGroupOf, type CategoryId } from "./categories";
 
 // Games are code, not Notion content, so they are listed here.
 // To add one: create src/features/games/<slug>/, a page under
@@ -17,8 +17,12 @@ export type GameEntry = {
   extraCategories?: CategoryId[];
   /** How it is played: keyboard, mouse, touch. */
   controlKeys: TranslationKey[];
-  /** Shown in the mini game section on the home page (up to three). */
+  /** One of "the big ones": shown in the Featured section of /games and on the home page (up to three). */
   featured?: boolean;
+  /** Has Tianwu, the site's AI, as the opponent. */
+  tianwu?: boolean;
+  /** Played on its own website: Shanverse only has a landing page that links out. */
+  ownSite?: boolean;
 };
 
 export const GAMES: GameEntry[] = [
@@ -75,6 +79,7 @@ export const GAMES: GameEntry[] = [
   },
   {
     slug: "bach-linh-ky",
+    tianwu: true,
     href: ROUTES.GAME_DETAIL("bach-linh-ky"),
     titleKey: "games.bachLinhKyTitle",
     descriptionKey: "games.bachLinhKyDescription",
@@ -84,6 +89,8 @@ export const GAMES: GameEntry[] = [
   },
   {
     slug: "co-lau",
+    tianwu: true,
+    ownSite: true,
     href: ROUTES.GAME_DETAIL("co-lau"),
     titleKey: "games.coLauTitle",
     descriptionKey: "games.coLauDescription",
@@ -94,20 +101,13 @@ export const GAMES: GameEntry[] = [
   },
   {
     slug: "go",
+    tianwu: true,
     href: ROUTES.GAME_DETAIL("go"),
     titleKey: "games.goTitle",
     descriptionKey: "games.goDescription",
     category: "strategy-board",
     controlKeys: ["games.tagMouse", "games.tagTouch"],
     featured: true,
-  },
-  {
-    slug: "co-viet-nam",
-    href: ROUTES.GAME_DETAIL("co-viet-nam"),
-    titleKey: "games.cvnTitle",
-    descriptionKey: "games.cvnDescription",
-    category: "strategy-board",
-    controlKeys: ["games.tagMouse", "games.tagKeyboard", "games.tagTouch"],
   },
   {
     slug: "snake",
@@ -146,6 +146,17 @@ export const GAMES: GameEntry[] = [
     controlKeys: ["games.tagKeyboard"],
   },
 ];
+
+/** Games in the same main group, for the "more games" row on a game page. */
+export function relatedGames(slug: string, limit = 3): GameEntry[] {
+  const game = GAMES.find((entry) => entry.slug === slug);
+  if (!game) return [];
+  const group = mainGroupOf(game);
+  const others = GAMES.filter((entry) => entry.slug !== slug);
+  // Same main group first, then games that only list the group as an extra, then the rest.
+  const rank = (entry: GameEntry) => (mainGroupOf(entry) === group ? 0 : groupsOf(entry).includes(group) ? 1 : 2);
+  return [...others].sort((a, b) => rank(a) - rank(b)).slice(0, limit);
+}
 
 /** Games for the home page: the featured ones, topped up from the list. */
 export function homeGames(limit = 3): GameEntry[] {

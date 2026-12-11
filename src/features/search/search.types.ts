@@ -1,4 +1,4 @@
-export type SearchDocumentType = "post" | "project" | "category" | "tag";
+export type SearchDocumentType = "post" | "project" | "game" | "category" | "tag";
 
 export type SearchDocument = {
   id: string;

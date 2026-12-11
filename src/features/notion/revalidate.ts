@@ -1,14 +1,15 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 
-export type RevalidateScope = "projects" | "posts" | "words" | "all";
+export type RevalidateScope = "projects" | "posts" | "words" | "games" | "all";
 
 const SCOPE_TAGS: Record<Exclude<RevalidateScope, "all">, string[]> = {
   projects: ["notion-projects"],
   posts: ["notion-posts", "notion-categories", "notion-tags"],
   words: ["notion-words"],
+  games: ["notion-games"],
 };
 
-export const REVALIDATE_SCOPES = ["projects", "posts", "words", "all"] as const;
+export const REVALIDATE_SCOPES = ["projects", "posts", "words", "games", "all"] as const;
 
 export function parseScope(value: string | null | undefined): RevalidateScope | null {
   if (!value) return "all";

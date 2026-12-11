@@ -3,7 +3,7 @@ export default {
   artStanding: "Tianwu, chú rùa phi hành gia của Shanverse",
   artWaving: "Tianwu vẫy tay chào",
   avatar: "Avatar Tianwu",
-  lostEyebrow: "Lỗi 404 · Lạc giữa vũ trụ",
+  lostEyebrow: "Lỗi 404: Lạc giữa vũ trụ",
   lostTitle: "Tianwu lạc đường rồi",
   lostLine: "Chậm chút thôi, nhưng trang này thì không có thật.",
   lostHint: "Có thể đường dẫn đã đổi, hoặc trang này chưa từng được xây. Tianwu sẽ đưa bạn về chỗ quen thuộc.",

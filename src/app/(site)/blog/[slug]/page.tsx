@@ -7,12 +7,11 @@ import {
   ArrowLeft,
   CalendarDays,
   Clock,
+  Languages,
   RefreshCw,
-  Tag,
 } from "lucide-react";
 
 import { Breadcrumb } from "@/components/layout/breadcrumb";
-import Badge from "@/components/ui/badge";
 import { ROUTES } from "@/constants/routes";
 import { getBlogPost } from "@/features/blog/blog-detail-data";
 import { RelatedPosts } from "@/features/blog/components/RelatedPosts";
@@ -25,6 +24,7 @@ import {
 import { ArticleTableOfContents } from "@/features/blog/components/ArticleTableOfContents";
 import { createTableOfContents } from "@/components/common/notion/table-of-contents";
 import { SharePost } from "@/features/blog/components/SharePost";
+import { PostAdjacentNav } from "@/features/blog/components/PostAdjacentNav";
 import { BlogComments } from "@/features/comments/components/BlogComments";
 import { calculateReadingTime } from "@/features/blog/calculate-reading-time";
 import { NotionRenderer } from "@/components/common/notion/renderer";
@@ -39,7 +39,10 @@ import {
   SEO_CONFIG,
 } from "@/config/seo.config";
 import { defaultLocale } from "@/i18n/config";
-import { TianwuBadge } from "@/components/mascot/Tianwu";
+import { FallbackCover } from "@/components/common/FallbackCover";
+import { fallbackSlug } from "@/features/blog/blog-search";
+import { splitReferences, splitSummary } from "@/features/blog/post-sections";
+import { ReferenceList } from "@/features/blog/components/ReferenceList";
 
 type Props = { params: Promise<{ slug: string }> };
 function articleUrl(slug: string): string {
@@ -122,7 +125,8 @@ export default async function BlogDetailPage({ params }: Props) {
   const post = await getBlogPost(slug);
   if (!post) notFound();
 
-  const blocks = post.contentBlocks ?? [];
+  const { summary, body } = splitSummary(post.contentBlocks ?? []);
+  const { body: blocks, references } = splitReferences(body);
   const { items: toc, headingIds } = createTableOfContents(blocks);
   const publishedDate = post.publishedAt ?? post.createdAt;
   const readingMinutes = calculateReadingTime(post.content);
@@ -131,7 +135,7 @@ export default async function BlogDetailPage({ params }: Props) {
 
   return (
     <BlogViewProvider slug={post.slug}>
-      <div className="mx-auto max-w-page space-y-8 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <div className="mx-auto max-w-page space-y-8 px-page py-6 sm:py-8">
         <ReadingProgress key={`reading-progress-${post.slug}`} />
         <article lang="vi" className="space-y-10">
           <JsonLd
@@ -181,7 +185,8 @@ export default async function BlogDetailPage({ params }: Props) {
               },
             ]}
           />
-          <header className="mx-auto max-w-reading space-y-6">
+          <div className="grid items-center gap-8 min-[90rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[90rem]:gap-12">
+          <header className="min-w-0 space-y-6">
             <Breadcrumb
               items={[
                 { label: t("common.home"), href: ROUTES.HOME },
@@ -189,50 +194,25 @@ export default async function BlogDetailPage({ params }: Props) {
                 { label: post.title },
               ]}
             />
-            {locale === "en" ? (
-              <p
-                role="note"
-                className="rounded-card border border-border bg-surface px-4 py-3 text-sm text-foreground-secondary"
-              >
-                This article is available in Vietnamese only.
-              </p>
-            ) : null}
-            <div className="space-y-5">
-              {post.category ? (
-                <Badge
-                  variant="outline"
-                  className="border-primary/30 bg-primary/5 text-primary"
-                >
-                  {post.category}
-                </Badge>
-              ) : null}
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                {post.category ? (
+                  <Link href={`${ROUTES.BLOG}?category=${encodeURIComponent(fallbackSlug(post.category))}`} className="inline-flex min-h-7 items-center rounded-full border border-write/35 bg-write/10 px-3 text-xs font-semibold text-write transition-colors hover:bg-write/15 focus-visible:ring-2 focus-visible:ring-primary">{post.category}</Link>
+                ) : null}
+                {locale === "en" ? (
+                  <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full px-1 text-xs text-muted">
+                    <Languages aria-hidden="true" className="size-3.5" />
+                    {t("blog.writtenInVietnamese")}
+                  </span>
+                ) : null}
+              </div>
               <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                 {post.title}
               </h1>
-              {post.excerpt ? (
-                <p className="max-w-3xl text-pretty text-lg leading-8 text-foreground-secondary">
-                  {post.excerpt}
-                </p>
-              ) : null}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-border py-4 text-sm text-foreground-secondary">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-foreground-secondary">
                 <span className="inline-flex items-center gap-2">
-                  {post.authorAvatar?.startsWith("http") ? (
-                    <img
-                      src={post.authorAvatar}
-                      alt=""
-                      className="size-6 rounded-full object-cover"
-                    />
-                  ) : post.authorAvatar ? (
-                    <span
-                      aria-hidden="true"
-                      className="flex size-6 items-center justify-center rounded-full bg-primary/10 text-xs text-primary"
-                    >
-                      {post.authorAvatar}
-                    </span>
-                  ) : (
-                    <TianwuBadge className="size-6 shrink-0" />
-                  )}
-                  {post.authorName ?? "Shanverse"}
+                  <Image src="/logo/logo_shanverse.png" alt="" width={24} height={24} className="size-6 rounded-full object-contain" />
+                  <span className="font-medium text-foreground">{post.authorName ?? "Shanverse"}</span>
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <CalendarDays aria-hidden="true" className="size-4" />
@@ -256,33 +236,62 @@ export default async function BlogDetailPage({ params }: Props) {
                 <BlogViewCount />
               </div>
               {post.tags.length ? (
-                <div aria-label={t("blog.articleTags")} className="flex flex-wrap gap-2">
+                <ul aria-label={t("blog.articleTags")} className="flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
-                    <Badge key={tag} variant="outline" className="bg-surface">
-                      <Tag aria-hidden="true" className="mr-1 size-3" />
-                      {tag}
-                    </Badge>
+                    <li key={tag}>
+                      <Link href={ROUTES.BLOG_TAG(fallbackSlug(tag))} className="inline-flex min-h-8 items-center rounded-full border border-border bg-surface px-3 text-xs text-foreground-secondary transition-colors hover:border-write/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary">{tag}</Link>
+                    </li>
                   ))}
-                </div>
+                </ul>
               ) : null}
             </div>
           </header>
 
           {cover ? (
-            <figure className="relative mx-auto aspect-[2/1] max-w-reading lg:aspect-[21/9] overflow-hidden rounded-panel border border-border bg-surface">
+            <figure className="relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10]">
               <Image
                 src={cover}
                 alt={`Cover image for ${post.title}`}
                 fill
                 priority
                 unoptimized
-                sizes="(min-width: 1024px) 1024px, 100vw"
+                sizes="(min-width: 1024px) 1600px, 100vw"
                 className="object-cover"
               />
             </figure>
-          ) : null}
-          <div className="mx-auto grid max-w-reading items-start gap-10 lg:grid-cols-[minmax(0,800px)_240px]">
+          ) : (
+            <div className="overflow-hidden rounded-panel border border-border">
+              <FallbackCover kind="write" title={post.title} label={post.category ?? undefined} meta={displayDate(publishedDate)} className="aspect-[2/1] lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10] [&>span:nth-of-type(2)]:sm:text-3xl" />
+            </div>
+          )}
+          </div>
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)] min-[90rem]:grid-cols-[200px_minmax(0,720px)_280px]">
+            <aside aria-label={t("blog.share")} className="sticky top-24 hidden flex-col items-start gap-4 self-start min-[90rem]:flex">
+              <Link href={ROUTES.BLOG} className="tap-area inline-flex items-center gap-1.5 rounded-control text-sm font-semibold text-write focus-visible:ring-2 focus-visible:ring-primary">
+                <ArrowLeft aria-hidden="true" className="size-4" />
+                {t("blog.allArticles")}
+              </Link>
+              <p className="inline-flex items-center gap-2 text-sm text-foreground-secondary">
+                <Clock aria-hidden="true" className="size-4" />
+                {t("blog.readingTime", { minutes: readingMinutes })}
+              </p>
+              <div className="w-full border-t border-border pt-4 [&>div>span:first-child]:w-full [&>div>span:first-child]:pb-1">
+                <SharePost title={post.title} description={post.excerpt} canonicalUrl={canonical} slug={post.slug} />
+              </div>
+            </aside>
+            <div className="min-w-0 space-y-10">
             <BlogViewContent>
+              {summary || post.excerpt ? (
+                <aside aria-label={t("blog.summary")} className="relative mb-8 overflow-hidden rounded-card border border-border bg-surface py-4 pl-6 pr-5">
+                  <span aria-hidden="true" className="bg-gradient-deep absolute inset-y-0 left-0 w-1" />
+                  <p className="text-gradient-eyebrow mb-1 w-max text-xs font-semibold uppercase tracking-[0.08em]">{t("blog.summary")}</p>
+                  {summary ? (
+                    <NotionRenderer blocks={[{ ...summary, type: "paragraph", children: [] }, ...summary.children]} headingIds={headingIds} articleTitle={post.title} locale={locale === "en" ? "en" : "vi"} lightbox={false} />
+                  ) : (
+                    <p className="leading-8 text-foreground-secondary">{post.excerpt}</p>
+                  )}
+                </aside>
+              ) : null}
               {blocks.length ? (
                 <NotionRenderer
                   blocks={blocks}
@@ -295,7 +304,49 @@ export default async function BlogDetailPage({ params }: Props) {
                   This article does not have any content yet.
                 </p>
               )}
+              {references.length ? <ReferenceList title={t("blog.references")} items={references} /> : null}
             </BlogViewContent>
+          <footer className="space-y-7">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-3 min-[90rem]:hidden">
+              <SharePost
+                title={post.title}
+                description={post.excerpt}
+                canonicalUrl={canonical}
+                slug={post.slug}
+              />
+              <Link
+                href={ROUTES.BLOG}
+                className="tap-area inline-flex items-center gap-1.5 rounded-control text-sm font-semibold text-write focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <ArrowLeft aria-hidden="true" className="size-4" />
+                {t("blog.allArticles")}
+              </Link>
+            </div>
+            <section
+              aria-labelledby="author-heading"
+              className="grid gap-[1.125rem] rounded-panel border border-transparent p-[1.375rem] [background:linear-gradient(var(--surface),var(--surface))_padding-box,var(--gradient-deep)_border-box] sm:grid-cols-[72px_minmax(0,1fr)]"
+            >
+              <Image src="/logo/logo_shanverse.png" alt="" width={72} height={72} className="size-[72px] shrink-0 rounded-full border border-border bg-surface-elevated object-contain p-2.5" />
+              <div>
+                <p className="text-[0.8125rem] text-muted">{t("blog.writtenBy")}</p>
+                <h2 id="author-heading" className="mb-1.5 mt-0.5 text-xl font-semibold">
+                  {post.authorName ?? "Shanverse"}
+                </h2>
+                <p className="text-[0.9375rem] leading-6 text-foreground-secondary">{t("blog.authorBio")}</p>
+                <div className="mt-3.5 flex flex-wrap items-center gap-3">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-3 py-1 text-xs font-medium text-foreground-secondary">
+                    <span aria-hidden="true" className="size-2 rounded-full bg-success" />
+                    {t("footer.availability")}
+                  </span>
+                  <Link href={ROUTES.CONTACT} className="bg-gradient-active inline-flex min-h-11 shrink-0 items-center justify-center rounded-control px-5 text-sm font-semibold text-white hover:opacity-95 focus-visible:ring-2 focus-visible:ring-primary">
+                    {t("blog.workWithMe")}
+                  </Link>
+                </div>
+              </div>
+            </section>
+            <PostAdjacentNav slug={post.slug} />
+          </footer>
+            </div>
             {toc.length >= 2 ? (
               <ArticleTableOfContents
                 items={toc}
@@ -305,56 +356,6 @@ export default async function BlogDetailPage({ params }: Props) {
             ) : null}
           </div>
 
-          <footer className="mx-auto max-w-reading space-y-10 border-t border-border pt-10">
-            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-              <SharePost
-                title={post.title}
-                description={post.excerpt}
-                canonicalUrl={canonical}
-                slug={post.slug}
-              />
-              <Link
-                href={ROUTES.BLOG}
-                className="tap-area inline-flex items-center gap-2 rounded-control font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                <ArrowLeft aria-hidden="true" className="size-4" />
-                {t("blog.back")}
-              </Link>
-            </div>
-            <section
-              aria-labelledby="author-heading"
-              className="flex flex-col gap-4 rounded-card border border-border bg-surface-elevated p-6 shadow-card sm:flex-row sm:items-center"
-            >
-              {post.authorAvatar?.startsWith("http") ? (
-                <img
-                  src={post.authorAvatar}
-                  alt={`${post.authorName ?? "Author"}'s avatar`}
-                  className="size-16 shrink-0 rounded-full object-cover"
-                />
-              ) : post.authorAvatar ? (
-                <div
-                  aria-hidden="true"
-                  className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary/10 text-2xl"
-                >
-                  {post.authorAvatar}
-                </div>
-              ) : (
-                <TianwuBadge className="size-16 shrink-0" />
-              )}
-              <div>
-                <p className="text-sm font-medium text-primary">
-                  {t("blog.writtenBy")}
-                </p>
-                <h2 id="author-heading" className="text-xl font-semibold">
-                  {post.authorName ?? "Shanverse"}
-                </h2>
-                <p className="mt-1 text-sm leading-6 text-foreground-secondary">
-                  Software engineer sharing practical notes about building
-                  products and systems.
-                </p>
-              </div>
-            </section>
-          </footer>
         </article>
         <RelatedPosts currentPost={post} />
         <BlogComments key={`comments-${post.slug}`} />
