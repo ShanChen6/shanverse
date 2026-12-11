@@ -42,24 +42,24 @@
   --accent-hover: #783718;
 
   /* Background and surfaces */
-  /* Paper white with only a hint of warmth: the full cream tired the eyes on long posts. */
-  --background: #FCFBF8;
-  --surface: #FFFFFF;
+  /* Shan's reading palette (2026-12-11): soft off-white page, light grey blocks, no heavy borders. */
+  --background: #F9F8F6;
+  --surface: #F3F4F6;
   --surface-elevated: #FFFFFF;
-  --surface-hover: #F3EEE3;
-  --surface-selected: #E8E1D3;
+  --surface-hover: #ECEDEF;
+  --surface-selected: #E5E7EB;
 
   /* Text and focus */
-  /* Body text is a neutral ink; navy stays for headings, links and brand marks. */
-  --foreground: #101828;
-  --foreground-secondary: #2E3442;
-  --muted: #5B6271;
+  /* Headings #111827, body #1F2937, meta #6B7280; navy stays for links and brand marks. */
+  --foreground: #111827;
+  --foreground-secondary: #1F2937;
+  --muted: #6B7280;
   --foreground-disabled: #626B7D;
   --ring: var(--color-brand-navy);
 
   /* Borders and disabled controls */
   /* Hairline for cards and dividers; form fields use the stronger --input-border (3:1). */
-  --border: #E2D9C7;
+  --border: #E5E7EB;
   --input-border: #958A75;
   --disabled: #E8E3D9;
 
