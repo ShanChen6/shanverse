@@ -306,7 +306,7 @@ export function RedCliffs() {
             onClick={() => updatePrefs({ speed: id })}
             className={cn(
               "min-h-7 rounded-full px-2.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary",
-              prefs.speed === id ? "bg-primary text-primary-foreground" : "text-foreground-secondary hover:text-foreground",
+              prefs.speed === id ? "bg-gradient-active text-white" : "text-foreground-secondary hover:text-foreground",
             )}
           >
             {t(`games.rcSpeed${id[0].toUpperCase()}${id.slice(1)}` as "games.rcSpeedSlow")}

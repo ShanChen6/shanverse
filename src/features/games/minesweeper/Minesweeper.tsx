@@ -242,7 +242,7 @@ export function Minesweeper() {
               onClick={() => setMode(value)}
               className={cn(
                 "inline-flex h-full items-center gap-1.5 rounded-control px-3 text-sm font-semibold text-foreground-secondary transition-colors focus-visible:ring-2 focus-visible:ring-primary",
-                mode === value && "bg-primary text-primary-foreground",
+                mode === value && "bg-gradient-active text-white",
               )}
             >
               {value === "reveal" ? <PickIcon className="size-4" /> : <FlagIcon className="size-4" />}

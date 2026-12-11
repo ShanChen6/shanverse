@@ -566,7 +566,7 @@ function Board({ open, saved, commit, lang, onBack }: { open: Open; saved: Saved
               onClick={() => setTool(value)}
               className={cn(
                 "inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary",
-                tool === value ? "bg-primary text-primary-foreground" : "text-foreground-secondary hover:text-foreground",
+                tool === value ? "bg-gradient-active text-white" : "text-foreground-secondary hover:text-foreground",
               )}
             >
               <span aria-hidden="true" className={cn("inline-block size-3.5", value === FILLED ? "rounded-sm bg-current" : "")}>

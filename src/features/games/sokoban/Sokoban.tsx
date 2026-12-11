@@ -318,7 +318,7 @@ export function Sokoban() {
               onClick={() => openLevel(i, progress)}
               className={cn(
                 "relative flex size-11 items-center justify-center rounded-card border text-sm font-bold transition-colors focus-visible:ring-2 focus-visible:ring-primary",
-                i === index ? "border-primary bg-primary text-primary-foreground" : "border-border bg-surface text-foreground-secondary hover:border-primary/50",
+                i === index ? "border-transparent bg-gradient-active text-white" : "border-border bg-surface text-foreground-secondary hover:border-primary/50",
                 !open && "cursor-not-allowed opacity-50 hover:border-border",
               )}
             >

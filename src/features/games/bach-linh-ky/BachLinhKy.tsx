@@ -434,7 +434,7 @@ export function BachLinhKy() {
                 onClick={() => updatePrefs({ difficulty: d })}
                 className={cn(
                   "min-h-8 rounded-full px-3 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary",
-                  prefs.difficulty === d ? "bg-primary text-primary-foreground" : "text-foreground-secondary hover:text-foreground",
+                  prefs.difficulty === d ? "bg-gradient-active text-white" : "text-foreground-secondary hover:text-foreground",
                 )}
               >
                 {t(DIFFICULTY_KEY[d])}

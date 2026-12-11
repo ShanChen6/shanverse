@@ -634,7 +634,7 @@ function Segmented<T extends string | number>({
             key={String(option.value)}
             className={cn(
               "flex min-h-11 cursor-pointer flex-col justify-center rounded-card border px-4 py-2 text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
-              value === option.value ? "border-primary bg-primary text-primary-foreground" : "border-border bg-surface hover:border-primary/50",
+              value === option.value ? "border-transparent bg-gradient-active text-white" : "border-border bg-surface hover:border-primary/50",
               option.disabled && "cursor-not-allowed opacity-45 hover:border-border",
             )}
           >
@@ -647,7 +647,7 @@ function Segmented<T extends string | number>({
               onChange={() => onChange(option.value)}
             />
             <span className="font-semibold">{option.label}</span>
-            {option.hint ? <span className={cn("text-xs", value === option.value ? "text-primary-foreground/80" : "text-foreground-secondary")}>{option.hint}</span> : null}
+            {option.hint ? <span className={cn("text-xs", value === option.value ? "text-white/85" : "text-foreground-secondary")}>{option.hint}</span> : null}
           </label>
         ))}
       </div>
