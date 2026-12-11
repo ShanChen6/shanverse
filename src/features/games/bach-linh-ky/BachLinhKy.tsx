@@ -347,7 +347,7 @@ export function BachLinhKy() {
             <div>
               <h2 id="blk-team" className="text-xl font-bold">{t("games.blkTeam")}</h2>
               <p className="text-sm text-foreground-secondary">
-                {t("games.blkTeamHint")} {t("games.blkOwned", { n: owned.length, total: MONSTERS.length })} · {t("games.blkRecord", { w: collection.wins, l: collection.losses })}
+                {t("games.blkTeamHint")} {t("games.blkOwned", { n: owned.length, total: MONSTERS.length })}. {t("games.blkRecord", { w: collection.wins, l: collection.losses })}
               </p>
             </div>
             <Button type="button" variant="outline" size="sm" onClick={pickRandomTeam} className="gap-1.5">

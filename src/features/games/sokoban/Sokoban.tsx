@@ -425,7 +425,7 @@ export function Sokoban() {
             variant="inline"
             media={<Tianwu pose="wave" className="h-24 w-22" />}
             title={allDone ? t("games.skAllDoneTitle") : t("games.skWinTitle")}
-            description={`${t("games.skWinMoves", { moves: game.moves, par: level.par })} · ${attempts > 1 ? t("games.skWinPersist", { n: attempts }) : t("games.skWinFirst")}`}
+            description={`${t("games.skWinMoves", { moves: game.moves, par: level.par })}, ${attempts > 1 ? t("games.skWinPersist", { n: attempts }) : t("games.skWinFirst")}`}
             record={record ? t("games.newRecord") : undefined}
             actions={
               !allDone ? (

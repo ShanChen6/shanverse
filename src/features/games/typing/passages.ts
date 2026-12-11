@@ -65,7 +65,7 @@ export const TEXT_PASSAGES: Record<"vi" | "en", Passage[]> = {
 export const CODE_PASSAGES: Passage[] = [
   {
     id: "ts-debounce",
-    label: "TypeScript · debounce",
+    label: "TypeScript: debounce",
     text: `function debounce<T extends unknown[]>(fn: (...args: T) => void, ms: number) {
   let timer: ReturnType<typeof setTimeout> | undefined;
   return (...args: T) => {
@@ -76,7 +76,7 @@ export const CODE_PASSAGES: Passage[] = [
   },
   {
     id: "react-hook",
-    label: "React · useToggle",
+    label: "React: useToggle",
     text: `export function useToggle(initial = false) {
   const [on, setOn] = useState(initial);
   const toggle = useCallback(() => setOn((value) => !value), []);
@@ -85,7 +85,7 @@ export const CODE_PASSAGES: Passage[] = [
   },
   {
     id: "css-grid",
-    label: "CSS · grid",
+    label: "CSS: grid",
     text: `.cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
@@ -94,7 +94,7 @@ export const CODE_PASSAGES: Passage[] = [
   },
   {
     id: "sql-top",
-    label: "SQL · top posts",
+    label: "SQL: top posts",
     text: `SELECT title, views
 FROM posts
 WHERE published = true
@@ -103,7 +103,7 @@ LIMIT 5;`,
   },
   {
     id: "ts-fetch",
-    label: "TypeScript · fetch",
+    label: "TypeScript: fetch",
     text: `async function getJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
   if (!response.ok) throw new Error(\`Request failed: \${response.status}\`);

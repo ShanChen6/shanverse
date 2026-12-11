@@ -426,7 +426,7 @@ export function Go() {
                   />
                 </div>
                 <p className="text-xs text-foreground-secondary">
-                  {(net.loaded / 1048576).toFixed(1)} / {net.total ? (net.total / 1048576).toFixed(1) : NET_SIZE_MB} MB · {t("games.goBrainCached")}
+                  {(net.loaded / 1048576).toFixed(1)} / {net.total ? (net.total / 1048576).toFixed(1) : NET_SIZE_MB} MB, {t("games.goBrainCached")}
                 </p>
               </div>
             ) : null}

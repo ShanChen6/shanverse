@@ -198,7 +198,7 @@ export function Nonogram() {
                 className={chipClassName(saved.size === size, "disabled:cursor-not-allowed disabled:opacity-50")}
               >
                 {locked ? <Lock aria-hidden="true" className="size-3.5" /> : null}
-                {label} · {size}×{size}
+                {label}, {size}×{size}
               </button>
             );
           })}
