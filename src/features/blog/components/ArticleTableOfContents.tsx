@@ -26,6 +26,7 @@ export function ArticleTableOfContents({
   const [activeId, setActiveId] = React.useState<string | null>(null);
   const desktopNavRef = React.useRef<HTMLDivElement>(null);
   const mobileDetailsRef = React.useRef<HTMLDetailsElement>(null);
+  const markerRef = React.useRef<HTMLSpanElement>(null);
   const itemIds = React.useMemo(() => items.map((item) => item.id), [items]);
 
   React.useEffect(() => {
@@ -77,6 +78,16 @@ export function ArticleTableOfContents({
       nav.querySelectorAll<HTMLAnchorElement>("[data-toc-id]"),
     ).find((link) => link.dataset.tocId === activeId);
 
+    const marker = markerRef.current;
+    if (marker) {
+      // One bar slides to the active link instead of bars fading in and out per link.
+      marker.style.opacity = activeLink ? "1" : "0";
+      if (activeLink) {
+        marker.style.transform = `translateY(${activeLink.offsetTop}px)`;
+        marker.style.height = `${activeLink.offsetHeight}px`;
+      }
+    }
+
     if (!activeLink) return;
 
     const navRect = nav.getBoundingClientRect();
@@ -123,8 +134,16 @@ export function ArticleTableOfContents({
 
   // Prototype style: muted links, the active one in full colour on a soft background,
   // marked by a short navy-to-gold bar on the left. Sub-headings are indented, not boxed.
-  const list = () => (
-    <ol className="grid gap-px py-1">
+  // Desktop draws one sliding bar (markerRef); the mobile list keeps a bar on each link.
+  const list = (sliding = false) => (
+    <ol className={`grid gap-px py-1 ${sliding ? "relative" : ""}`}>
+      {sliding ? (
+        <span
+          ref={markerRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 z-10 w-0.5 rounded-full bg-[linear-gradient(#6A92FF,#F2B544)] opacity-0 transition-[transform,height,opacity] duration-200 ease-out motion-reduce:transition-none"
+        />
+      ) : null}
       {items.map((item) => {
         const active = item.id === activeId;
         return (
@@ -142,12 +161,14 @@ export function ArticleTableOfContents({
                   : "text-muted hover:text-foreground"
               }`}
             >
-              <span
-                aria-hidden="true"
-                className={`absolute inset-y-0 left-0 w-0.5 rounded-full bg-[linear-gradient(#6A92FF,#F2B544)] transition-opacity motion-reduce:transition-none ${
-                  active ? "opacity-100" : "opacity-0"
-                }`}
-              />
+              {sliding ? null : (
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-y-0 left-0 w-0.5 rounded-full bg-[linear-gradient(#6A92FF,#F2B544)] transition-opacity motion-reduce:transition-none ${
+                    active ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              )}
               <span className="line-clamp-2">{item.text}</span>
             </a>
           </li>
@@ -197,7 +218,7 @@ export function ArticleTableOfContents({
               hideDelay={1600}
               viewportClassName={`${extra ? "max-h-[calc(100vh-20rem)]" : "max-h-[calc(100vh-8rem)]"} px-2 pb-2.5 pt-1`}
             >
-              {list()}
+              {list(true)}
             </AutoHideScrollArea>
           </nav>
         </div>

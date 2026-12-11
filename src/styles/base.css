@@ -412,3 +412,26 @@ html:not(.dark) img[src$="/tech/expo.svg"]:not(.dark *) {
 @media (prefers-reduced-motion: reduce) {
   .contact-beam::before { display: none; }
 }
+
+/* Small motion set (Shan agreed 2026-12-10, added 2026-12-11): short, once, off under reduced motion.
+   Section fade-up lives in RevealOnScroll.tsx. */
+/* Theme button: the new icon turns in. */
+.theme-icon-turn {
+  animation: theme-icon-turn 250ms ease-out;
+}
+@keyframes theme-icon-turn {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.7); }
+  to { opacity: 1; transform: none; }
+}
+/* Contact success tick pops in once. */
+.pop-in {
+  animation: pop-in 250ms ease-out both;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.6); }
+  70% { transform: scale(1.1); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon-turn, .pop-in { animation: none; }
+}

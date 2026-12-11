@@ -116,7 +116,7 @@ export function ContactForm() {
           <div className="flex flex-col items-center gap-4 rounded-card border border-success/30 bg-success/10 p-6 text-center sm:p-8">
             <div className="tw-sky w-32 rounded-panel p-4"><Tianwu pose="wave" className="tw-sway h-auto w-full" title={t("mascot.artWaving")} /></div>
             <div role="status" className="space-y-2">
-              <p className="flex items-center justify-center gap-2 text-xl font-semibold"><CheckCircle2 aria-hidden="true" className="size-5 text-success" /> {t("contact.successTitle")}</p>
+              <p className="flex items-center justify-center gap-2 text-xl font-semibold"><CheckCircle2 aria-hidden="true" className="pop-in size-5 text-success" /> {t("contact.successTitle")}</p>
               <p className="text-sm leading-6 text-foreground-secondary">{t("contact.status.success")}</p>
             </div>
             <Button type="button" variant="outline" onClick={() => setShowSuccess(false)}>{t("contact.sendAnother")}</Button>
@@ -147,7 +147,7 @@ export function ContactForm() {
           {CONTACT_TYPES.map((value) => (
             <label key={value} className="relative">
               <input type="radio" name="contactType" value={value} required disabled={pending} aria-invalid={Boolean(fieldErrors?.contactType)} className="peer sr-only" />
-              <span className={chipClassName(false, cn("cursor-pointer peer-checked:border-transparent peer-checked:bg-gradient-active peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background peer-disabled:opacity-60", fieldErrors?.contactType && "border-danger"))}>{t(`contact.types.${value}`)}</span>
+              <span className={chipClassName(false, cn("cursor-pointer peer-checked:border-transparent peer-checked:text-white peer-checked:before:opacity-100 peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background peer-disabled:opacity-60", fieldErrors?.contactType && "border-danger"))}>{t(`contact.types.${value}`)}</span>
             </label>
           ))}
         </div>
