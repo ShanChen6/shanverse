@@ -27,6 +27,7 @@ import {
 } from "@/features/projects/project-detail-data";
 import { ROUTES } from "@/constants/routes";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ogImagePath } from "@/config/og";
 import { buildAbsoluteUrl, localizedAlternates, safeMetadataImage, SEO_CONFIG } from "@/config/seo.config";
 import { getTranslator } from "@/i18n/server";
 
@@ -62,7 +63,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description =
       project.description || t("metadata.projectCaseStudy", { title: project.title });
     const canonical = buildAbsoluteUrl(`/${locale}/projects/${encodeURIComponent(project.slug)}`);
-    const image = safeMetadataImage(project.coverImage ?? project.thumbnailImage);
+    const image = buildAbsoluteUrl(
+      ogImagePath({
+        kind: "project",
+        title: project.title,
+        label: project.company ?? project.role,
+        meta: project.description,
+      }),
+    );
     return {
       title: { absolute: `${project.title} | Shanverse` },
       description,
@@ -73,7 +81,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         url: canonical, siteName: SEO_CONFIG.siteName, locale: locale === "vi" ? "vi_VN" : "en_US",
         title: project.title,
         description,
-        images: [{ url: image, alt: project.title }],
+        images: [{ url: image, width: 1200, height: 630, alt: project.title }],
       },
       twitter: {
         card: "summary_large_image",

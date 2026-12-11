@@ -35,6 +35,7 @@ import { NotionRenderer } from "@/components/common/notion/renderer";
 import { formatDate } from "@/i18n/format";
 import { getTranslator } from "@/i18n/server";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ogImagePath } from "@/config/og";
 import {
   buildBlogPostCanonicalUrl,
   buildAbsoluteUrl,
@@ -81,7 +82,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         robots: { index: false, follow: false },
       };
     const canonical = articleUrl(post.slug);
-    const image = safeMetadataImage(post.coverImage ?? post.thumbnailImage);
+    const image = buildAbsoluteUrl(
+      ogImagePath({
+        kind: "post",
+        title: post.title,
+        label: post.category,
+        meta: post.readingTimeMinutes ? t("blog.readingTime", { minutes: post.readingTimeMinutes }) : null,
+      }),
+    );
     const description =
       post.excerpt.replace(/\s+/gu, " ").trim() ||
       t("metadata.articleReadOn", { title: post.title });
@@ -103,7 +111,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         locale: "vi_VN",
         title: post.title,
         description,
-        images: [{ url: image, alt: post.title }],
+        images: [{ url: image, width: 1200, height: 630, alt: post.title }],
         publishedTime: post.publishedAt ?? post.createdAt,
         modifiedTime: post.updatedAt,
         authors: [post.authorName ?? SEO_CONFIG.author],
