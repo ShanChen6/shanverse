@@ -20,7 +20,7 @@ export async function HomeCtaSection() {
           <p className="mt-2.5 text-[#E7E3DA]">{t("home.ctaDescription")}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button asChild size="lg" className="border-0 bg-[#0B1020] text-white hover:bg-[#0B1020]/85">
+          <Button asChild size="lg" className="border-0 bg-none bg-[#0B1020] text-white hover:bg-[#0B1020]/85 hover:opacity-100">
             <Link href={ROUTES.CONTACT}>{t("home.ctaContact")}</Link>
           </Button>
           {profiles.map(({ label, href }) => (

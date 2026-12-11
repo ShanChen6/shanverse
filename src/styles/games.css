@@ -380,11 +380,11 @@
 
 .sk-board {
   --sk-cell: min(3.5rem, calc((100vw - 2.5rem) / var(--sk-cols)));
-  --sk-floor: #0e1f4d;
-  --sk-floor-line: #18306a;
-  --sk-wall: #3a4a6e;
-  --sk-wall-light: #52648e;
-  --sk-wall-dark: #2c3a5a;
+  --sk-floor: #111829;
+  --sk-floor-line: #1f2a42;
+  --sk-wall: #2c3a56;
+  --sk-wall-light: #3e4e70;
+  --sk-wall-dark: #1f2a42;
   width: calc(var(--sk-cell) * var(--sk-cols));
   height: calc(var(--sk-cell) * var(--sk-rows));
   border-radius: 0.75rem;
@@ -405,7 +405,7 @@
   box-shadow: inset 0 0 0 1px var(--sk-floor-line);
 }
 
-.sk-tile[data-kind="wall"] { background: #22315a; }
+.sk-tile[data-kind="wall"] { background: #172034; }
 
 .sk-layer { position: absolute; inset: 0; }
 
