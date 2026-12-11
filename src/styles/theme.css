@@ -42,16 +42,18 @@
   --accent-hover: #783718;
 
   /* Background and surfaces */
-  --background: var(--color-brand-cream);
+  /* Paper white with only a hint of warmth: the full cream tired the eyes on long posts. */
+  --background: #FCFBF8;
   --surface: #FFFFFF;
   --surface-elevated: #FFFFFF;
   --surface-hover: #F3EEE3;
   --surface-selected: #E8E1D3;
 
   /* Text and focus */
-  --foreground: var(--color-brand-deep);
-  --foreground-secondary: #2D426F;
-  --muted: #53617B;
+  /* Body text is a neutral ink; navy stays for headings, links and brand marks. */
+  --foreground: #101828;
+  --foreground-secondary: #2E3442;
+  --muted: #5B6271;
   --foreground-disabled: #626B7D;
   --ring: var(--color-brand-navy);
 
