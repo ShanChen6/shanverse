@@ -64,16 +64,12 @@ export default async function CoLauPage() {
   ];
   const toc = notionToc?.items ?? fallbackToc;
 
-  const playButton = (size: "lg" | "sm") => (
+  const playButton = (
     <a
       href={playUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={
-        size === "lg"
-          ? "inline-flex min-h-12 items-center gap-2 rounded-full bg-play px-6 text-base font-semibold text-play-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-play focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          : "inline-flex min-h-10 items-center gap-2 rounded-full bg-play px-4 text-sm font-semibold text-play-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-play"
-      }
+      className="inline-flex min-h-12 items-center gap-2 rounded-full bg-play px-6 text-base font-semibold text-play-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-play focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       {t("games.play")} <ExternalLink aria-hidden="true" className="size-4" />
     </a>
@@ -113,7 +109,7 @@ export default async function CoLauPage() {
           <p lang={notion ? "vi" : undefined} className="max-w-2xl text-pretty text-lg leading-8 text-foreground-secondary">{description}</p>
           <GameControls game={game} />
           <div className="space-y-2 pt-1">
-            {playButton("lg")}
+            {playButton}
             <p className="text-xs text-muted">{t("games.ownSiteNote", { title })}</p>
           </div>
         </header>
@@ -135,7 +131,6 @@ export default async function CoLauPage() {
             <ArrowLeft aria-hidden="true" className="size-4" />
             {t("games.back")}
           </Link>
-          <div className="w-full border-t border-border pt-5">{playButton("sm")}</div>
         </aside>
 
         <main data-blog-content lang={notion ? "vi" : undefined} className="min-w-0">
