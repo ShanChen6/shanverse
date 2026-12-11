@@ -15,6 +15,8 @@ import { ArticleTableOfContents } from "@/features/blog/components/ArticleTableO
 import { techLogo } from "@/lib/tech-logos";
 import { ProjectCard } from "@/features/home/common/ProjectCard";
 import { caseStudyTocBlocks, splitCaseStudy } from "@/features/projects/case-study";
+import { splitReferences } from "@/features/blog/post-sections";
+import { ReferenceList } from "@/features/blog/components/ReferenceList";
 import { ProjectActionBar } from "@/features/projects/components/ProjectActionBar";
 import { CaseStudyView } from "@/features/projects/components/CaseStudyView";
 import {
@@ -88,7 +90,8 @@ export default async function ProjectDetailPage({ params }: Props) {
   const project = await getProjectDetail(slug);
   if (!project) notFound();
 
-  const blocks = project.contentBlocks ?? [];
+  // A closing "Tài liệu tham khảo" section becomes a compact link list, as at the end of a post.
+  const { body: blocks, references } = splitReferences(project.contentBlocks ?? []);
   const caseStudy = splitCaseStudy(blocks);
   const { items: toc, headingIds } = createTableOfContents(caseStudyTocBlocks(caseStudy));
   const relatedProjects = await getRelatedProjects(project).catch(() => []);
@@ -179,7 +182,10 @@ export default async function ProjectDetailPage({ params }: Props) {
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)]">
           <main data-blog-content lang="vi" className="min-w-0">
             {blocks.length ? (
-              <CaseStudyView study={caseStudy} headingIds={headingIds} title={project.title} locale={contentLocale} />
+              <>
+                <CaseStudyView study={caseStudy} headingIds={headingIds} title={project.title} locale={contentLocale} />
+                {references.length ? <ReferenceList title={t("blog.references")} items={references} /> : null}
+              </>
             ) : (
               <section className="rounded-card border border-dashed border-border bg-surface p-6 text-foreground-secondary">
                 <h2 className="font-semibold text-foreground">{t("projects.caseStudyPendingTitle")}</h2>
