@@ -114,9 +114,10 @@ export default async function ProjectDetailPage({ params }: Props) {
   ) : null;
 
   return (
-    <article className="mx-auto max-w-article space-y-10 px-page py-6 sm:py-8">
+    <article className="mx-auto max-w-page space-y-10 px-page py-6 sm:py-8">
         <JsonLd data={[{ "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: project.title, description: project.description, image: safeMetadataImage(project.coverImage ?? project.thumbnailImage), dateCreated: project.createdAt, dateModified: project.updatedAt, author: { "@type": "Person", name: SEO_CONFIG.author }, url: canonical, codeRepository: githubUrl ?? undefined, runtimePlatform: project.techStack.join(", "), keywords: [...project.techStack, ...project.tags].join(", ") }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: buildAbsoluteUrl(`/${locale}`) }, { "@type": "ListItem", position: 2, name: "Projects", item: buildAbsoluteUrl(`/${locale}/projects`) }, { "@type": "ListItem", position: 3, name: project.title, item: canonical }] }]} />
-        <header className="max-w-[860px] space-y-5">
+        <div className="grid items-center gap-8 min-[90rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[90rem]:gap-12">
+        <header className="min-w-0 space-y-5">
           <Breadcrumb
             items={[
               { label: t("common.home"), href: ROUTES.HOME },
@@ -171,15 +172,27 @@ export default async function ProjectDetailPage({ params }: Props) {
           ) : null}
         </header>
 
-        <figure className="relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1]">
+        <figure className="relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10]">
           {cover ? (
             <Image src={cover} alt={t("projects.coverAlt", { title: project.title })} fill priority unoptimized={!cover.startsWith("/")} sizes="(min-width: 1024px) 1600px, 100vw" className="object-cover" />
           ) : (
             <FallbackCover kind="work" title={project.title} label={t("projects.coverLabel")} meta={project.techStack.slice(0, 4).join(", ")} className="absolute inset-0 aspect-auto p-6 sm:p-8" />
           )}
         </figure>
+        </div>
 
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)]">
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)] min-[90rem]:grid-cols-[200px_minmax(0,720px)_280px]">
+          <aside aria-label={project.title} className="sticky top-24 hidden flex-col items-start gap-5 self-start text-sm min-[90rem]:flex">
+            <Link href={ROUTES.PROJECTS} className="tap-area inline-flex items-center gap-1.5 rounded-control font-semibold text-work focus-visible:ring-2 focus-visible:ring-primary">
+              <ArrowLeft aria-hidden="true" className="size-4" />
+              {t("projects.allProjects")}
+            </Link>
+            {githubUrl ? (
+              <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-surface px-4 font-semibold transition-colors hover:border-work/60 hover:text-work focus-visible:ring-2 focus-visible:ring-primary">
+                <SocialIcon label="GitHub" className="size-4" /> {t("projects.viewSource")}
+              </a>
+            ) : null}
+          </aside>
           <main data-blog-content lang="vi" className="min-w-0">
             {blocks.length ? (
               <>

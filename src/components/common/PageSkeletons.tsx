@@ -34,13 +34,13 @@ export function ListPageSkeleton({ label }: { label: string }) {
 
 export function DetailPageSkeleton({ label }: { label: string }) {
   return (
-    <div role="status" aria-busy="true" className="mx-auto w-full max-w-article space-y-8 px-page py-6 sm:py-8">
+    <div role="status" aria-busy="true" className="mx-auto w-full max-w-page space-y-8 px-page py-6 sm:py-8">
       <span className="sr-only">{label}</span>
       <TianwuLoader className="mx-auto max-w-xl" />
       <div aria-hidden="true" className="space-y-10">
-        <header className="max-w-[860px] space-y-5"><Skeleton className="h-5 w-64 max-w-full" /><Skeleton className="h-8 w-28 rounded-full" /><Skeleton className="h-14 w-4/5" /><Skeleton className="h-6 w-full max-w-3xl" /><Skeleton className="h-12 w-full" /></header>
-        <Skeleton className="aspect-[2/1] w-full rounded-panel lg:aspect-[3.2/1]" />
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between"><div className="min-w-0 space-y-5"><Skeleton className="h-8 w-2/3" /><Skeleton className="h-28 w-full" /><Skeleton className="h-8 w-1/2" /><Skeleton className="h-40 w-full" /></div><Skeleton className="hidden h-72 rounded-card lg:block" /></div>
+        <div className="grid items-center gap-8 min-[90rem]:grid-cols-2 min-[90rem]:gap-12"><header className="min-w-0 space-y-5"><Skeleton className="h-5 w-64 max-w-full" /><Skeleton className="h-8 w-28 rounded-full" /><Skeleton className="h-14 w-4/5" /><Skeleton className="h-6 w-full max-w-3xl" /><Skeleton className="h-12 w-full" /></header>
+        <Skeleton className="aspect-[2/1] w-full rounded-panel lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10]" /></div>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between min-[90rem]:grid-cols-[200px_minmax(0,720px)_280px]"><Skeleton className="hidden h-40 rounded-card min-[90rem]:block" /><div className="min-w-0 space-y-5"><Skeleton className="h-8 w-2/3" /><Skeleton className="h-28 w-full" /><Skeleton className="h-8 w-1/2" /><Skeleton className="h-40 w-full" /></div><Skeleton className="hidden h-72 rounded-card lg:block" /></div>
       </div>
     </div>
   );

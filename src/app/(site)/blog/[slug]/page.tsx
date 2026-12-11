@@ -135,7 +135,7 @@ export default async function BlogDetailPage({ params }: Props) {
 
   return (
     <BlogViewProvider slug={post.slug}>
-      <div className="mx-auto max-w-article space-y-8 px-page py-6 sm:py-8">
+      <div className="mx-auto max-w-page space-y-8 px-page py-6 sm:py-8">
         <ReadingProgress key={`reading-progress-${post.slug}`} />
         <article lang="vi" className="space-y-10">
           <JsonLd
@@ -185,7 +185,8 @@ export default async function BlogDetailPage({ params }: Props) {
               },
             ]}
           />
-          <header className="max-w-[860px] space-y-6">
+          <div className="grid items-center gap-8 min-[90rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[90rem]:gap-12">
+          <header className="min-w-0 space-y-6">
             <Breadcrumb
               items={[
                 { label: t("common.home"), href: ROUTES.HOME },
@@ -247,7 +248,7 @@ export default async function BlogDetailPage({ params }: Props) {
           </header>
 
           {cover ? (
-            <figure className="relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1]">
+            <figure className="relative aspect-[2/1] overflow-hidden rounded-panel border border-border bg-surface lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10]">
               <Image
                 src={cover}
                 alt={`Cover image for ${post.title}`}
@@ -260,10 +261,25 @@ export default async function BlogDetailPage({ params }: Props) {
             </figure>
           ) : (
             <div className="overflow-hidden rounded-panel border border-border">
-              <FallbackCover kind="write" title={post.title} label={post.category ?? undefined} meta={displayDate(publishedDate)} className="aspect-[2/1] lg:aspect-[3.2/1] [&>span:nth-of-type(2)]:sm:text-3xl" />
+              <FallbackCover kind="write" title={post.title} label={post.category ?? undefined} meta={displayDate(publishedDate)} className="aspect-[2/1] lg:aspect-[3.2/1] min-[90rem]:aspect-[16/10] [&>span:nth-of-type(2)]:sm:text-3xl" />
             </div>
           )}
-          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)]">
+          </div>
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-[clamp(2rem,5vw,4.5rem)] min-[90rem]:grid-cols-[200px_minmax(0,720px)_280px]">
+            <aside aria-label={t("blog.share")} className="sticky top-24 hidden flex-col items-start gap-4 self-start min-[90rem]:flex">
+              <Link href={ROUTES.BLOG} className="tap-area inline-flex items-center gap-1.5 rounded-control text-sm font-semibold text-write focus-visible:ring-2 focus-visible:ring-primary">
+                <ArrowLeft aria-hidden="true" className="size-4" />
+                {t("blog.allArticles")}
+              </Link>
+              <p className="inline-flex items-center gap-2 text-sm text-foreground-secondary">
+                <Clock aria-hidden="true" className="size-4" />
+                {t("blog.readingTime", { minutes: readingMinutes })}
+              </p>
+              <div className="w-full border-t border-border pt-4 [&>div>span:first-child]:w-full [&>div>span:first-child]:pb-1">
+                <SharePost title={post.title} description={post.excerpt} canonicalUrl={canonical} slug={post.slug} />
+              </div>
+            </aside>
+            <div className="min-w-0 space-y-10">
             <BlogViewContent>
               {summary || post.excerpt ? (
                 <aside aria-label={t("blog.summary")} className="relative mb-8 overflow-hidden rounded-card border border-border bg-surface py-4 pl-6 pr-5">
@@ -290,17 +306,8 @@ export default async function BlogDetailPage({ params }: Props) {
               )}
               {references.length ? <ReferenceList title={t("blog.references")} items={references} /> : null}
             </BlogViewContent>
-            {toc.length >= 2 ? (
-              <ArticleTableOfContents
-                items={toc}
-                label={t("blog.onThisPage")}
-                mobileLabel={t("blog.toc")}
-              />
-            ) : null}
-          </div>
-
-          <footer className="max-w-[720px] space-y-7">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-3">
+          <footer className="space-y-7">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-3 min-[90rem]:hidden">
               <SharePost
                 title={post.title}
                 description={post.excerpt}
@@ -339,6 +346,16 @@ export default async function BlogDetailPage({ params }: Props) {
             </section>
             <PostAdjacentNav slug={post.slug} />
           </footer>
+            </div>
+            {toc.length >= 2 ? (
+              <ArticleTableOfContents
+                items={toc}
+                label={t("blog.onThisPage")}
+                mobileLabel={t("blog.toc")}
+              />
+            ) : null}
+          </div>
+
         </article>
         <RelatedPosts currentPost={post} />
         <BlogComments key={`comments-${post.slug}`} />
