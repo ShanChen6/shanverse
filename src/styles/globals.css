@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: follows the .dark class (theme toggle, and the always-dark hero and footer islands). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities"; */

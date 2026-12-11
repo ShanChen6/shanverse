@@ -64,7 +64,7 @@ export async function HomePageView() {
   return <>
     <section
       data-home-hero
-      className="relative overflow-hidden border-b border-border bg-surface/30"
+      className="dark relative overflow-hidden border-b border-border bg-background text-foreground"
     >
       <HeroSpaceBackdrop />
       <div aria-hidden="true" className="brand-gradient-soft pointer-events-none absolute -right-32 -top-40 hidden size-96 rounded-full blur-3xl sm:block" />

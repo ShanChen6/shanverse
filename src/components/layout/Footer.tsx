@@ -50,7 +50,7 @@ export function Footer({ categories = [] }: { categories?: string[] }) {
   const { socialLinks, currentYear } = useRuntimeConfig();
 
   return (
-    <footer className="relative bg-surface">
+    <footer className="dark relative bg-surface text-foreground">
       <span aria-hidden="true" className="bg-gradient-deep absolute inset-x-0 top-0 h-px" />
       <div className="mx-auto max-w-page px-page py-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.5fr]">

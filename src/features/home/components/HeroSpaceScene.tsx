@@ -157,7 +157,8 @@ export function HeroSpaceScene() {
       HERO_SPACE_CONFIG.shootingStars.intervalMax,
     );
 
-    const isDark = () => document.documentElement.classList.contains("dark");
+    // The hero is a Deep Ink island in both themes, so the sky always uses the dark palette.
+    const isDark = () => true;
 
     const applyTheme = () => {
       const dark = isDark();
