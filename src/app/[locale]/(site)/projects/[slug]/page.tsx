@@ -241,7 +241,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               },
             ]}
           />
-          <main data-blog-content lang="vi" className="min-w-0">
+          <div data-blog-content lang="vi" className="min-w-0">
             {blocks.length ? (
               <>
                 <CaseStudyView study={caseStudy} headingIds={headingIds} title={project.title} locale={contentLocale} />
@@ -269,7 +269,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 ) : null}
               </nav>
             ) : null}
-          </main>
+          </div>
 
           {toc.length >= 2 ? (
             <ArticleTableOfContents items={toc} label={t("blog.onThisPage")} mobileLabel={t("blog.toc")} extra={tags} />
