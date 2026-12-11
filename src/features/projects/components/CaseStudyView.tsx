@@ -30,7 +30,7 @@ import { richTextValue } from "@/components/common/notion/table-of-contents";
 import { NotionLightbox } from "@/components/common/notion/NotionLightbox";
 import { notionMessages, type NotionLocale } from "@/components/common/notion/notion-messages";
 import type { NotionContentBlock } from "@/types/notion";
-import { normalizeHeading, splitFeatureList, type CaseStudy, type ProjectFeature } from "../case-study";
+import { normalizeHeading, splitFeatureGroups, splitFeatureList, type CaseStudy, type ProjectFeature } from "../case-study";
 
 // Picks a feature icon from words in its title (Vietnamese or English, accents removed).
 const FEATURE_ICONS: [RegExp, LucideIcon][] = [
@@ -73,6 +73,28 @@ export function CaseStudyView({ study, headingIds, title, locale }: { study: Cas
         // A hairline between sections, as in posts (none above the first heading).
         const divider = sectionIndex > 0 ? "border-t border-border pt-10" : undefined;
         if (section.kind !== "features") return <section key={section.heading.id} className={divider}>{render([section.heading, ...section.blocks])}</section>;
+        const grouped = splitFeatureGroups(section.blocks);
+        if (grouped) {
+          return (
+            <section key={section.heading.id} className={cn("space-y-5", divider)}>
+              {render([section.heading, ...grouped.before])}
+              {grouped.groups.map((group) => {
+                const Icon = featureIcon(richTextValue(group.heading));
+                return (
+                  <div key={group.heading.id} className="rounded-card border border-border bg-surface px-5 py-4">
+                    <div className="flex items-center gap-3 [&_h3]:pt-0 [&_h3]:text-lg">
+                      <span aria-hidden="true" className="grid size-[34px] shrink-0 place-items-center rounded-control bg-surface-elevated text-work">
+                        <Icon className="size-[18px]" />
+                      </span>
+                      {render([group.heading])}
+                    </div>
+                    <div className="mt-3 text-[0.9375rem]">{render(group.blocks)}</div>
+                  </div>
+                );
+              })}
+            </section>
+          );
+        }
         const { before, features, after } = splitFeatureList(section.blocks);
         return (
           <section key={section.heading.id} className={cn("space-y-5", divider)}>

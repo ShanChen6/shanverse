@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import type { NotionContentBlock } from "@/types/notion";
-import { caseStudyKind, caseStudyTocBlocks, parseFeature, splitCaseStudy, splitFeatureList } from "./case-study";
+import { caseStudyKind, caseStudyTocBlocks, parseFeature, splitCaseStudy, splitFeatureGroups, splitFeatureList } from "./case-study";
 import { parseHighlights } from "./project-highlights";
 import { compareProjects } from "./project-sort";
 import { filterProjects, parseProjectQuery, projectHref, showProjectTools } from "./project-query";
@@ -103,6 +103,14 @@ test("a feature item reads its bold lead as the title", () => {
   assert.equal(untitled.title, null);
   const split = splitFeatureList([block("a", "paragraph"), item, item, block("b", "paragraph")]);
   assert.deepEqual([split.before.length, split.features.length, split.after.length], [1, 2, 1]);
+});
+
+test("a features section written as H3 groups is split into one group per H3", () => {
+  const item = block("i", "bulleted_list_item");
+  assert.equal(splitFeatureGroups([block("a", "paragraph"), item]), null);
+  const grouped = splitFeatureGroups([block("a", "paragraph"), block("h1", "heading_3"), item, item, block("h2", "heading_3"), item]);
+  assert.equal(grouped?.before.length, 1);
+  assert.deepEqual(grouped?.groups.map((group) => [group.heading.id, group.blocks.length]), [["h1", 2], ["h2", 1]]);
 });
 
 const filterable = (title: string, status: string | null, tech: string[] = []) =>

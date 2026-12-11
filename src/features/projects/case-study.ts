@@ -117,3 +117,21 @@ export function splitFeatureList(blocks: NotionContentBlock[]) {
   while (end < blocks.length && isItem(blocks[end])) end += 1;
   return { before: blocks.slice(0, start), features: blocks.slice(start, end).map(parseFeature), after: blocks.slice(end) };
 }
+
+export type FeatureGroup = { heading: NotionContentBlock; blocks: NotionContentBlock[] };
+
+/**
+ * Splits a features section that is written as H3 groups (e.g. "App" and "Admin",
+ * each with its own list) into those groups. Returns null when there is no H3,
+ * so the section is shown as a single grid of feature cards instead.
+ */
+export function splitFeatureGroups(blocks: NotionContentBlock[]): { before: NotionContentBlock[]; groups: FeatureGroup[] } | null {
+  const first = blocks.findIndex((block) => block.type === "heading_3");
+  if (first < 0) return null;
+  const groups: FeatureGroup[] = [];
+  for (const block of blocks.slice(first)) {
+    if (block.type === "heading_3") groups.push({ heading: block, blocks: [] });
+    else groups[groups.length - 1].blocks.push(block);
+  }
+  return { before: blocks.slice(0, first), groups };
+}
