@@ -23,7 +23,7 @@ export function TagIndex({ groups }: { groups: Group[] }) {
   return (
     <div className="space-y-8">
       <div className="grid gap-3.5">
-        <label className="flex min-h-11 w-full items-center gap-2 rounded-control border border-border bg-surface px-3 focus-within:ring-2 focus-within:ring-primary sm:max-w-[420px]">
+        <label className="flex min-h-11 w-full items-center gap-2 rounded-control border border-input-border bg-surface px-3 focus-within:ring-2 focus-within:ring-primary sm:max-w-[420px]">
           <Search aria-hidden="true" className="size-4 text-muted" />
           <span className="sr-only">{t("blog.tagsFilter")}</span>
           <input value={query} onChange={(event) => setQuery(event.target.value)} type="search" placeholder={t("blog.tagsFilter")} className="h-full w-full bg-transparent text-sm outline-none placeholder:text-muted" />

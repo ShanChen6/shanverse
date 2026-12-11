@@ -373,3 +373,10 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Tech logos drawn in light ink for the dark theme get dark ink on the light theme. */
+html:not(.dark) img[src$="/tech/github.svg"],
+html:not(.dark) img[src$="/tech/vercel.svg"],
+html:not(.dark) img[src$="/tech/expo.svg"] {
+  filter: invert(1);
+}
