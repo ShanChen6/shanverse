@@ -93,14 +93,24 @@ function draw(canvas: HTMLCanvasElement, state: SnakeState, palette: Palette) {
     ctx.shadowColor = palette.food;
     ctx.shadowBlur = cell * 0.6;
     ctx.fillStyle = palette.food;
-    // A four-point star, echoing the sparkles in the Shanverse emblem.
-    const r = cell * 0.42;
+    // An apple: a round body with a small dip at the top, a stem and a leaf.
+    const r = cell * 0.36;
+    const by = cy + cell * 0.05;
     ctx.beginPath();
-    ctx.moveTo(cx, cy - r);
-    ctx.quadraticCurveTo(cx + r * 0.18, cy - r * 0.18, cx + r, cy);
-    ctx.quadraticCurveTo(cx + r * 0.18, cy + r * 0.18, cx, cy + r);
-    ctx.quadraticCurveTo(cx - r * 0.18, cy + r * 0.18, cx - r, cy);
-    ctx.quadraticCurveTo(cx - r * 0.18, cy - r * 0.18, cx, cy - r);
+    ctx.arc(cx - r * 0.42, by, r * 0.78, 0, Math.PI * 2);
+    ctx.arc(cx + r * 0.42, by, r * 0.78, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = "#6b4423";
+    ctx.lineWidth = Math.max(1.5, cell * 0.07);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx, by - r * 0.55);
+    ctx.quadraticCurveTo(cx + r * 0.05, by - r * 1.05, cx + r * 0.25, by - r * 1.25);
+    ctx.stroke();
+    ctx.fillStyle = "#4f9d4a";
+    ctx.beginPath();
+    ctx.ellipse(cx + r * 0.62, by - r * 1.08, r * 0.42, r * 0.2, -0.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }

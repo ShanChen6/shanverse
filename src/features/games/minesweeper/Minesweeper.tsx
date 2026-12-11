@@ -270,7 +270,7 @@ export function Minesweeper() {
         ) : null}
       </div>
 
-      <div className="-mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+      <div className="-mx-4 overflow-x-auto px-4 pb-2 [container-type:inline-size] sm:mx-0 sm:px-0">
         <div
           ref={gridRef}
           role="grid"

@@ -455,12 +455,10 @@ export function BachLinhKy() {
   if (phase === "place") {
     const homes = new Set(homeRows(0).flatMap((y) => Array.from({ length: SIZE }, (_, x) => y * SIZE + x)).filter((c) => canPlaceOn(board.terrain[c])));
     return (
-      <div className="space-y-4">
-        <div className="text-center">
-          <h2 className="text-xl font-bold">{t("games.blkPlaceTitle")}</h2>
-          <p className="mx-auto max-w-lg text-sm text-foreground-secondary">{t("games.blkPlaceHint")}</p>
-        </div>
-        <div className="mx-auto w-fit max-w-full">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+        <div className="min-w-0 [container-type:inline-size]">
+        <div className="mx-auto w-fit max-w-full space-y-2">
+        <h2 className="flex min-h-9 items-center text-sm font-semibold">{t("games.blkPlaceTitle")}</h2>
         <Board
           mapId={mapId}
           terrain={board.terrain}
@@ -476,7 +474,10 @@ export function BachLinhKy() {
           }}
         />
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        </div>
+        <aside className="space-y-4 lg:pt-1">
+        <p className="text-sm text-foreground-secondary">{t("games.blkPlaceHint")}</p>
+        <div className="flex flex-wrap items-center gap-2">
           {(team as string[]).map((id) => {
             const placed = placement.some((p) => p.monster === id);
             return (
@@ -497,7 +498,7 @@ export function BachLinhKy() {
             );
           })}
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button type="button" variant="outline" size="sm" onClick={() => setPhase("setup")}>
             {t("games.blkChangeTeam")}
           </Button>
@@ -508,6 +509,7 @@ export function BachLinhKy() {
             <Swords aria-hidden="true" className="size-4" /> {unplaced.length ? t("games.blkUnplaced", { n: unplaced.length }) : t("games.blkStart")}
           </Button>
         </div>
+        </aside>
       </div>
     );
   }
@@ -520,15 +522,18 @@ export function BachLinhKy() {
   const lossesToSummon = LOSSES_PER_SUMMON - collection.lossStreak;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[auto_1fr] lg:items-start">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+      <div className="min-w-0 [container-type:inline-size]">
       <div className="mx-auto w-fit max-w-full space-y-2">
         <div className="flex min-h-9 flex-wrap items-center justify-between gap-2">
           <p aria-live="polite" className={cn("flex items-center gap-2 text-sm font-semibold", thinking && "text-primary")}>
             {thinking ? <TianwuBadge className="size-6 animate-pulse" title={MASCOT_NAME} /> : null}
             {over ? null : thinking || state.toMove === 1 ? t("games.blkThinking") : t("games.blkYourTurn")}
           </p>
-          <p className="text-xs text-muted">
-            {MAP_BY_ID.get(state.mapId)?.name[lang]} · {t(DIFFICULTY_KEY[game.difficulty])} · {t("games.blkTurn", { n: turnShown, max: MAX_TURNS })}
+          <p className="flex flex-wrap gap-x-3 text-xs text-muted">
+            <span>{MAP_BY_ID.get(state.mapId)?.name[lang]}</span>
+            <span>{t(DIFFICULTY_KEY[game.difficulty])}</span>
+            <span>{t("games.blkTurn", { n: turnShown, max: MAX_TURNS })}</span>
           </p>
         </div>
 
@@ -629,6 +634,7 @@ export function BachLinhKy() {
             </Button>
           </div>
         ) : null}
+      </div>
       </div>
 
       <aside className="space-y-4">
