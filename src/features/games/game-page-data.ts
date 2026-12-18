@@ -3,11 +3,12 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 
+import { NOTION_REVALIDATE_SECONDS } from "@/features/notion/cache";
 import { notionService } from "@/services/notion.service";
 import type { NotionGamePage } from "@/types/notion";
 
 const loadGamePage = unstable_cache((slug: string) => notionService.getGameBySlug(slug), ["notion-game-page"], {
-  revalidate: 300,
+  revalidate: NOTION_REVALIDATE_SECONDS,
   tags: ["notion-games"],
 });
 

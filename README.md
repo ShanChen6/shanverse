@@ -200,7 +200,7 @@ Start the app and open `/blog` and `/projects`. If posts or projects are missing
 
 The blog listing is a Server Component.
 
-- **Caching**: `src/features/blog/blog-data.ts` caches `getPosts()`, `getCategories()`, and `getTags()` independently for **300 seconds**. Failed requests are handled outside the cache so an initial failure can be retried.
+- **Caching**: `src/features/blog/blog-data.ts` caches `getPosts()`, `getCategories()`, and `getTags()` independently for **one day** (`NOTION_REVALIDATE_SECONDS` in `src/features/notion/cache.ts`). Failed requests are handled outside the cache so an initial failure can be retried.
 - **Filtering**: done on the server via the `q`, `category`, `tag`, and `page` query parameters. No public API route is needed.
 - **Visibility**: only published posts with a non-blank title and slug are listed.
 - **Sorting**: by `Published Date`, falling back to Notion's creation timestamp.
@@ -227,7 +227,7 @@ The blog listing is a Server Component.
 
 3. Visit `http://localhost:3000/blog`, then try `?q=nextjs`, `?category=Frontend`, `?tag=React`, and `?page=2`. Results depend on the posts published in your Notion workspace.
 4. Combine filters, change pages, and clear filters one by one (or use **Clear filters**). Check keyboard navigation with Tab, and test light/dark mode on mobile, tablet, and desktop.
-5. After editing content in Notion, wait about 5 minutes and reload. The first request after the cache expires may still show stale data while the server refreshes in the background.
+5. After editing content in Notion, call `/api/revalidate` (see `docs/notion-projects.md`) and reload. Without it the site picks up the change within a day; the first request after the cache expires may still show stale data while the server refreshes in the background.
 
 ---
 

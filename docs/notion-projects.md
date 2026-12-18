@@ -39,7 +39,7 @@ Write the page with **Heading 2** blocks named like this (Vietnamese or English,
 - Other Heading 2 sections (for example "Tech notes") are shown as normal text.
 - With fewer than two matching headings the page is shown as plain Notion content, as before.
 
-Content refreshes about every 5 minutes.
+Content refreshes about once a day, or at once after a call to `/api/revalidate`.
 
 ## What the list and page do with this
 
@@ -50,7 +50,7 @@ Content refreshes about every 5 minutes.
 
 ## Refresh content right away
 
-By default the site re-reads Notion every 5 minutes. To refresh sooner, set `REVALIDATE_SECRET` (a long random value) in the host's environment variables, then call `/api/revalidate`:
+By default the site re-reads Notion once a day (a short window made every crawler visit re-render pages on Vercel Functions). To refresh sooner, set `REVALIDATE_SECRET` (a long random value) in the host's environment variables, then call `/api/revalidate`:
 
 ```bash
 curl -X POST https://YOUR-SITE/api/revalidate \
@@ -73,7 +73,7 @@ curl -X POST https://YOUR-SITE/api/revalidate \
 
 ## Projects and posts that do not show up
 
-The server logs a warning when the cache refreshes (at most every 5 minutes), once per kind of problem, for **both projects and blog posts**:
+The server logs a warning when the cache refreshes (at most once a day, or after `/api/revalidate`), once per kind of problem, for **both projects and blog posts**:
 
 - `Published projects hidden because a required property is empty` (or `posts`): a published page has an empty `Title` or `Slug`. The line lists the page id, title and the missing property.
 - `Published projects share a slug, so only one can be opened` (or `posts`): two published pages use the same `Slug` (case ignored). Only one is reachable at that address, so give each a unique slug.
