@@ -31,7 +31,7 @@ the service would otherwise fall back to `NOTION_DATABASE_ID`, the blog.)
 ## Adding a word
 
 1. Add a row, fill in all five hints, pick a topic and tick **Published**.
-2. Wait up to five minutes (the cache window), then reload the game.
+2. Call `/api/revalidate?scope=words` (see `docs/notion-projects.md`) or wait up to a day (the cache window), then reload the game.
 
 A row is skipped, with a `[word-guess] skipped Notion word` line in the server
 log, when it is missing a hint or the question, or when the question or a hint

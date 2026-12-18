@@ -2,15 +2,16 @@ import "server-only";
 
 import { unstable_cache } from "next/cache";
 
+import { NOTION_REVALIDATE_SECONDS } from "@/features/notion/cache";
 import { notionService } from "@/services/notion.service";
 
 import { mergeWords, type MergeResult } from "./notion-words";
 import { TOPICS, WORDS } from "./words";
 
 // Same cache window as the other Notion content: a new or edited word shows
-// up within five minutes.
+// up within a day, or at once after /api/revalidate.
 const loadNotionWords = unstable_cache(() => notionService.getWords(), ["notion-word-list"], {
-  revalidate: 300,
+  revalidate: NOTION_REVALIDATE_SECONDS,
   tags: ["notion-words"],
 });
 

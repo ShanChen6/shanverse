@@ -2,6 +2,7 @@ import "server-only";
 
 import { unstable_cache } from "next/cache";
 
+import { NOTION_REVALIDATE_SECONDS } from "@/features/notion/cache";
 import { reportContentProblems } from "@/features/notion/skipped-content";
 import { logger } from "@/lib/logger";
 import { notionService } from "@/services/notion.service";
@@ -16,7 +17,7 @@ const loadProjects = unstable_cache(
     return projects;
   },
   ["notion-project-list"],
-  { revalidate: 300, tags: ["notion-projects"] },
+  { revalidate: NOTION_REVALIDATE_SECONDS, tags: ["notion-projects"] },
 );
 
 export async function getProjectData(): Promise<{

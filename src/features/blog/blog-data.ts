@@ -1,6 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 
+import { NOTION_REVALIDATE_SECONDS } from "@/features/notion/cache";
 import { reportContentProblems } from "@/features/notion/skipped-content";
 import { logger } from "@/lib/logger";
 import { notionService } from "@/services/notion.service";
@@ -14,10 +15,10 @@ export const getCachedBlogPosts = unstable_cache(
     return posts;
   },
   ["blog-posts"],
-  { revalidate: 300, tags: ["notion-posts"] },
+  { revalidate: NOTION_REVALIDATE_SECONDS, tags: ["notion-posts"] },
 );
-export const getCachedCategories = unstable_cache(() => notionService.getCategories(), ["blog-categories"], { revalidate: 300, tags: ["notion-categories"] });
-export const getCachedTags = unstable_cache(() => notionService.getTags(), ["blog-tags"], { revalidate: 300, tags: ["notion-tags"] });
+export const getCachedCategories = unstable_cache(() => notionService.getCategories(), ["blog-categories"], { revalidate: NOTION_REVALIDATE_SECONDS, tags: ["notion-categories"] });
+export const getCachedTags = unstable_cache(() => notionService.getTags(), ["blog-tags"], { revalidate: NOTION_REVALIDATE_SECONDS, tags: ["notion-tags"] });
 
 export async function getBlogData() {
   // Catch outside the cache so a temporary failure is retried on the next visit.

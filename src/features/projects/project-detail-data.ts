@@ -3,6 +3,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 
+import { NOTION_REVALIDATE_SECONDS } from "@/features/notion/cache";
 import { notionService } from "@/services/notion.service";
 import type { Project } from "@/types/project";
 import { getProjectData } from "./project-data";
@@ -11,7 +12,7 @@ import { compareProjects } from "./project-sort";
 const loadProject = unstable_cache(
   (slug: string) => notionService.getProjectBySlug(slug),
   ["notion-project-detail"],
-  { revalidate: 300, tags: ["notion-projects"] },
+  { revalidate: NOTION_REVALIDATE_SECONDS, tags: ["notion-projects"] },
 );
 
 export const getProjectDetail = cache(
