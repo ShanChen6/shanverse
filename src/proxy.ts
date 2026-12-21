@@ -38,6 +38,12 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(redirectUrl);
 }
 
+// Pages under an enabled locale skip the proxy, because each run (prefetches included) adds Vercel
+// transfer. Next needs literals here: when enabledLocales changes, update both entries to match
+// (proxy.test.ts fails otherwise).
 export const config = {
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
+  matcher: [
+    "/((?!en(?:/|$)|api|_next|_vercel|.*\\..*).*)",
+    { source: "/en/blog", has: [{ type: "query", key: "tag" }] },
+  ],
 };

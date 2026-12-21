@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 import { ElementDot, Token } from "./art";
 import { LOSSES_PER_SUMMON, type Collection as CollectionData } from "./collection";
@@ -15,7 +15,7 @@ import { ELEMENTS, ELEMENT_NAME, LEVELS, MONSTERS, monster } from "./monsters";
  * only their level.
  */
 export function CollectionGrid({ collection }: { collection: CollectionData }) {
-  const { t, locale } = useI18n();
+  const { t, locale } = useGameI18n();
   const lang = locale === "en" ? "en" : "vi";
   const [picked, setPicked] = React.useState<string | null>(null);
   const owned = new Set(collection.owned);

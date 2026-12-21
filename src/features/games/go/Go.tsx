@@ -5,7 +5,7 @@ import { Flag, RotateCcw, SkipForward } from "lucide-react";
 
 import { MASCOT_NAME, Tianwu, TianwuBadge } from "@/components/mascot/Tianwu";
 import { Button } from "@/components/ui/button";
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 import { NET_STYLES, type Brain, type Level } from "./engine";
 import {
@@ -107,7 +107,7 @@ const rankLabel = (rank: string) => rank.replace(/(\d+)k$/, "$1 kyu").replace(/(
 
 export function Go() {
   const netAvailable = useCanUseNet();
-  const { t } = useI18n();
+  const { t } = useGameI18n();
   const engine = useGoEngine();
   const [settings, setSettings] = React.useState<Settings>(DEFAULT_SETTINGS);
   const [phase, setPhase] = React.useState<Phase>("setup");
@@ -554,7 +554,7 @@ function PlayerCard(props: { name: string; color: Color; captured: number; activ
   );
 }
 
-function ScoreLines({ score, t }: { score: ReturnType<typeof scoreArea>; t: ReturnType<typeof useI18n>["t"] }) {
+function ScoreLines({ score, t }: { score: ReturnType<typeof scoreArea>; t: ReturnType<typeof useGameI18n>["t"] }) {
   return (
     <div className="space-y-1 text-sm tabular-nums">
       <p>{t("games.goScoreLine", { color: t("games.goBlack"), stones: score.blackStones, area: score.blackArea, komi: "", total: score.black })}</p>
@@ -572,7 +572,7 @@ function ScoreLines({ score, t }: { score: ReturnType<typeof scoreArea>; t: Retu
 }
 
 /** End-of-game score as a small table: one row per player, the winner's row highlighted. */
-function ScoreTable({ score, human, winner, t }: { score: ReturnType<typeof scoreArea>; human: Color; winner: number; t: ReturnType<typeof useI18n>["t"] }) {
+function ScoreTable({ score, human, winner, t }: { score: ReturnType<typeof scoreArea>; human: Color; winner: number; t: ReturnType<typeof useGameI18n>["t"] }) {
   const rows = ([human, opponent(human)] as Color[]).map((color) => ({
     color,
     name: color === human ? t("games.goYou") : MASCOT_NAME,
@@ -657,7 +657,7 @@ function Segmented<T extends string | number>({
 
 function SetupPanel({ initial, maxSize, onStart, record }: { initial: Settings; maxSize: BoardSize; onStart: (s: Settings) => void; record: Stats }) {
   const netAvailable = useCanUseNet();
-  const { t } = useI18n();
+  const { t } = useGameI18n();
   const [draft, setDraft] = React.useState<Settings>({ ...initial, size: initial.size > maxSize ? maxSize : initial.size });
   React.useEffect(() => {
     setDraft((current) => (current.size > maxSize ? { ...current, size: maxSize } : current));

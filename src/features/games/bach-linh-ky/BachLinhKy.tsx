@@ -6,7 +6,7 @@ import { Flag, Shuffle, Sparkles, Swords, Target, Wand2, X } from "lucide-react"
 import { MASCOT_NAME, TianwuBadge } from "@/components/mascot/Tianwu";
 import { Button } from "@/components/ui/button";
 import { GameResultDialog } from "@/features/games/components/GameResultDialog";
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 import { tianwuTeam, type Difficulty } from "./ai";
 import { ElementDot, Token } from "./art";
@@ -61,7 +61,7 @@ const abilityName = (id: string, lang: "vi" | "en") => {
 };
 
 export function BachLinhKy() {
-  const { t, locale } = useI18n();
+  const { t, locale } = useGameI18n();
   const lang = locale === "en" ? "en" : "vi";
   const think = useBachLinhKyEngine();
 
@@ -684,7 +684,7 @@ type BoardProps = {
 
 /** The 8×8 board: terrain cells you can press, and a layer of pieces that slide between them. */
 function Board({ mapId, terrain, templeOwner, units, marks, selectedCell, flash, onCell, cellLabel }: BoardProps) {
-  const { locale } = useI18n();
+  const { locale } = useGameI18n();
   const lang = locale === "en" ? "en" : "vi";
   // Temples drawn on the map that have since been used up show as spent.
   const drawn = React.useMemo(() => buildBoard(MAP_BY_ID.get(mapId) ?? MAPS[0]).terrain, [mapId]);
@@ -756,7 +756,7 @@ function MiniMap({ mapId }: { mapId: string }) {
 type ResultProps = { game: SavedGame; you: number; them: number; lossesToSummon: number; complete: boolean; onNew: () => void; onRematch: () => void; onSummon: () => void };
 
 function Result({ game, you, them, lossesToSummon, complete, onNew, onRematch, onSummon }: ResultProps) {
-  const { t, locale } = useI18n();
+  const { t, locale } = useGameI18n();
   const lang = locale === "en" ? "en" : "vi";
   const winner = game.state.winner;
   const title = winner === 0 ? t("games.blkWon") : winner === 1 ? t("games.blkLost") : t("games.blkDraw");

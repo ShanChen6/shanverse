@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { GameStatBar } from "@/features/games/components/GameStatBar";
 import { GameResultDialog } from "@/features/games/components/GameResultDialog";
 import { GameToolbar } from "@/features/games/components/GameToolbar";
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 import { randomSeed } from "./generator";
 import { CELLS, SIZE, TORCHES, fire, isCleared, shipsLeft, type Frame } from "./logic";
@@ -122,7 +122,7 @@ type Anim = { frames: Frame[]; step: number; before: number[]; cell: number; aft
 type HintNote = null | "shown" | "none" | "lost";
 
 export function RedCliffs() {
-  const { t, locale } = useI18n();
+  const { t, locale } = useGameI18n();
   const lang = locale === "en" ? "en" : "vi";
   const call = useRedCliffsEngine();
   const [saved, setSaved] = React.useState<Saved | null>(null);

@@ -12,7 +12,7 @@ import { ROUTES } from "@/constants/routes";
 import type { SocialLabel } from "@/constants/social";
 import { BrandLogo } from "./BrandLogo";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
-import type { TranslationKey } from "@/i18n/messages";
+import type { ClientTranslationKey } from "@/i18n/client-messages";
 import { useI18n } from "@/i18n/client";
 import { useRuntimeConfig } from "@/providers/RuntimeConfigProvider";
 
@@ -30,7 +30,7 @@ const CIRCLE_MARKS: Partial<Record<SocialLabel, string>> = {
   Twitter: "x",
 };
 
-const PLAY_LINKS: Array<{ slug: string; titleKey: TranslationKey }> = [
+const PLAY_LINKS: Array<{ slug: string; titleKey: ClientTranslationKey }> = [
   { slug: "bach-linh-ky", titleKey: "games.bachLinhKyTitle" },
   { slug: "co-lau", titleKey: "games.coLauTitle" },
   { slug: "go", titleKey: "games.goTitle" },

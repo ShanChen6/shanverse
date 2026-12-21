@@ -28,6 +28,18 @@ test.describe("main pages", () => {
     await clickUntilUrl(page, page.locator("header nav").first().getByRole("link", { name: "Blog", exact: true }), /\/en\/blog$/);
     expect(await page.evaluate(() => (window as Window & { __kept?: boolean }).__kept)).toBe(true);
   });
+
+  test("links prefetch when pointed at, not when they scroll into view", async ({ page }) => {
+    const prefetched: string[] = [];
+    page.on("request", (request) => {
+      if (request.headers()["next-router-prefetch"]) prefetched.push(new URL(request.url()).pathname);
+    });
+    await page.goto("/en", { waitUntil: "networkidle" });
+    expect(prefetched).toEqual([]);
+    await page.locator("header nav").first().getByRole("link", { name: "Blog", exact: true }).hover();
+    await expect.poll(() => prefetched).toContain("/en/blog");
+    expect(new Set(prefetched)).toEqual(new Set(["/en/blog"]));
+  });
 });
 
 test.describe("routing", () => {

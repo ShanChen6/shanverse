@@ -7,7 +7,7 @@ import { MASCOT_NAME, TianwuBadge } from "@/components/mascot/Tianwu";
 import { Button } from "@/components/ui/button";
 import { GameStatBar } from "@/features/games/components/GameStatBar";
 import { GameResultDialog } from "@/features/games/components/GameResultDialog";
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 import {
   CROSSED,
@@ -125,7 +125,7 @@ export const formatTime = (ms: number) => {
 type Open = { kind: "picture"; id: string } | { kind: "random"; size: Size };
 
 export function Nonogram() {
-  const { t, locale } = useI18n();
+  const { t, locale } = useGameI18n();
   const lang = locale === "en" ? "en" : "vi";
   const wide = useWide();
   const [saved, setSaved] = React.useState<Saved | null>(null);
@@ -215,7 +215,7 @@ export function Nonogram() {
 }
 
 function Gallery({ saved, wide, lang, onOpen }: { saved: Saved; wide: boolean; lang: "vi" | "en"; onOpen: (id: string) => void }) {
-  const { t } = useI18n();
+  const { t } = useGameI18n();
   const solvedCount = PICTURES.filter((entry) => saved.pictures[entry.id]?.solved).length;
   return (
     <section aria-labelledby="ng-gallery" className="space-y-4">
@@ -280,7 +280,7 @@ function Thumbnail({ picture }: { picture: Picture }) {
 type Stroke = { tool: Tool; set: boolean; start: number; axis: "row" | "col" | null; base: Mark[] };
 
 function Board({ open, saved, commit, lang, onBack }: { open: Open; saved: Saved; commit: (next: Saved) => void; lang: "vi" | "en"; onBack: () => void }) {
-  const { t } = useI18n();
+  const { t } = useGameI18n();
 
   // The puzzle: a picture from the set, or the random puzzle of this size
   // from its saved seed (the parent saves one before mounting the board).

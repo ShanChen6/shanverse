@@ -4,11 +4,11 @@ import * as React from "react";
 import { CircleHelp, Info } from "lucide-react";
 
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 
 /** "Rules" button that opens how to play, extra rules and the saved-progress note in a bottom sheet (mobile). */
 export function GameRulesSheet({ steps, savedNote, extra, className }: { steps: string[]; savedNote: string; extra?: React.ReactNode; className?: string }) {
-  const { t } = useI18n();
+  const { t } = useGameI18n();
   return (
     <Sheet>
       <SheetTrigger asChild>

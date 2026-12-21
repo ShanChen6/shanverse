@@ -8,7 +8,7 @@ import { GameDifficultyPicker } from "@/features/games/components/GameDifficulty
 import { GameResultDialog } from "@/features/games/components/GameResultDialog";
 import { GameStatBar } from "@/features/games/components/GameStatBar";
 import { GameToolbar } from "@/features/games/components/GameToolbar";
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import type { TranslationKey } from "@/i18n/messages";
 import { TECH_CARDS, TECH_CARD_BY_ID } from "./cards";
 import { MEMORY_LEVELS, createDeck, flip, hideMismatch, rating, type MemoryLevelId, type MemoryState } from "./logic";
@@ -58,7 +58,7 @@ function readBest(): Best {
 const isLevel = (value: string | null): value is MemoryLevelId => value === "easy" || value === "medium" || value === "hard";
 
 export function MemoryMatch() {
-  const { t } = useI18n();
+  const { t } = useGameI18n();
   const [level, setLevel] = React.useState<MemoryLevelId>("medium");
   const [game, setGame] = React.useState<MemoryState | null>(null);
   const [startedAt, setStartedAt] = React.useState<number | null>(null);

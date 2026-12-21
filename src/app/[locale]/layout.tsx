@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { I18nProvider } from "@/i18n/client";
 import { getLocale, getTranslator } from "@/i18n/server";
+import { pickClientMessages } from "@/i18n/client-messages";
 import { getMessages } from "@/i18n/messages";
 import { getSocialLinks } from "@/config/social.config";
 import { RuntimeConfigProvider } from "@/providers/RuntimeConfigProvider";
@@ -107,7 +108,7 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <RuntimeConfigProvider value={{ socialLinks, currentYear }}>
-            <I18nProvider locale={locale} messages={getMessages(locale)}>
+            <I18nProvider locale={locale} messages={pickClientMessages(getMessages(locale))}>
               <JsonLd
                 data={[
                   {
