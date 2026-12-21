@@ -29,13 +29,15 @@ import { ROUTES } from "@/constants/routes";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ogImagePath } from "@/config/og";
 import { buildAbsoluteUrl, localizedAlternates, safeMetadataImage, SEO_CONFIG } from "@/config/seo.config";
+import { getProjectData } from "@/features/projects/project-data";
 import { getTranslator } from "@/i18n/server";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Each projects page is rendered on its first visit, then served from the cache and refreshed with the Notion data.
-export function generateStaticParams(): Array<{ slug: string }> {
-  return [];
+// Published projects are built ahead of time; a project added later renders on its first visit.
+export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
+  const { projects } = await getProjectData();
+  return projects.map(({ slug }) => ({ slug }));
 }
 
 function safeExternalUrl(value: string | null) {

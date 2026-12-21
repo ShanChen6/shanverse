@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import { Piece } from "./pieces";
 import { DEFAULT_THEME, THEMES, THEME_EVENT, isThemeId, readStoredTheme, type ThemeId } from "./themes";
 
@@ -12,7 +12,7 @@ import { DEFAULT_THEME, THEMES, THEME_EVENT, isThemeId, readStoredTheme, type Th
  * it listens for the game's theme event.
  */
 export function StateLegend() {
-  const { t, locale } = useI18n();
+  const { t, locale } = useGameI18n();
   const lang = locale === "en" ? "en" : "vi";
   const [theme, setTheme] = React.useState<ThemeId>(DEFAULT_THEME);
 

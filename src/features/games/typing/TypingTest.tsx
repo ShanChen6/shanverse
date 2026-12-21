@@ -8,7 +8,7 @@ import { GameResultDialog } from "@/features/games/components/GameResultDialog";
 import { GameStatBar } from "@/features/games/components/GameStatBar";
 import { GameToolbar } from "@/features/games/components/GameToolbar";
 import { GameDifficultyPicker } from "@/features/games/components/GameDifficultyPicker";
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 import {
   applyInput,
@@ -45,7 +45,7 @@ function writeBest(best: Best) {
 }
 
 export function TypingTest() {
-  const { t, locale } = useI18n();
+  const { t, locale } = useGameI18n();
   const [mode, setMode] = React.useState<TypingMode>("text");
   const passages = mode === "code" ? CODE_PASSAGES : TEXT_PASSAGES[locale === "en" ? "en" : "vi"];
   const [index, setIndex] = React.useState(0);

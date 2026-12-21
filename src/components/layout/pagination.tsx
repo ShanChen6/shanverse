@@ -2,7 +2,7 @@ import * as React from "react";
 import { ArrowLeft, ArrowRight, Ellipsis } from "lucide-react";
 import { LocalizedLink as Link } from "@/components/i18n/LocalizedLink";
 
-import type { Translate } from "@/i18n/messages";
+import type { ClientTranslate } from "@/i18n/client-messages";
 import { cn } from "@/lib/cn";
 
 export interface PaginationLabels {
@@ -12,7 +12,7 @@ export interface PaginationLabels {
   page: (page: number) => string;
 }
 
-export function paginationLabels(t: Translate): PaginationLabels {
+export function paginationLabels(t: ClientTranslate): PaginationLabels {
   return {
     navigation: t("common.pagination"),
     previous: t("common.previous"),

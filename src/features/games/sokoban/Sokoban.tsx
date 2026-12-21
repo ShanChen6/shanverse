@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { GameStatBar } from "@/features/games/components/GameStatBar";
 import { GameResultDialog } from "@/features/games/components/GameResultDialog";
 import { GameToolbar } from "@/features/games/components/GameToolbar";
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 import { LEVELS } from "./levels";
 import {
@@ -104,7 +104,7 @@ const isUnlocked = (index: number, progress: Progress) =>
   index === 0 || LEVELS.slice(0, index).every((level) => progress.best[level.id] !== undefined);
 
 export function Sokoban() {
-  const { t, locale } = useI18n();
+  const { t, locale } = useGameI18n();
   const [index, setIndex] = React.useState(0);
   const [game, setGame] = React.useState<SokobanState>(() => parseLevel(LEVELS[0].map));
   const [attempt, setAttempt] = React.useState<Attempt>(freshAttempt);

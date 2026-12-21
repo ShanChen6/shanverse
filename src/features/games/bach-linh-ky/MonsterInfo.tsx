@@ -1,6 +1,6 @@
 "use client";
 
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 import { ElementDot, Token } from "./art";
 import { abilityFx, fxSrc, pairSrc } from "./assets";
@@ -11,7 +11,7 @@ const PATH_KEY = { land: "games.blkPathLand", water: "games.blkPathWater", air: 
 
 /** Name and stats of a monster, as the player may see them. */
 export function MonsterInfo({ unit, monsterId, mine, showToken = true }: { unit?: UnitView; monsterId?: string; mine?: boolean; showToken?: boolean }) {
-  const { t, locale } = useI18n();
+  const { t, locale } = useGameI18n();
   const lang = locale === "en" ? "en" : "vi";
   const id = unit ? unit.monster : (monsterId ?? null);
 
@@ -91,7 +91,7 @@ function AbilityFx({ ability }: { ability: Ability | undefined }) {
 }
 
 function Status({ unit, mine }: { unit?: UnitView; mine?: boolean }) {
-  const { t } = useI18n();
+  const { t } = useGameI18n();
   if (!unit) return null;
   const notes: string[] = [];
   if (mine) notes.push(unit.revealed ? t("games.blkKnownToEnemy") : t("games.blkFaceDownToEnemy"));

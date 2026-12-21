@@ -1,13 +1,13 @@
 "use client";
 
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import { ElementDot } from "./art";
 import { CYCLE_SRC, fxSrc, pairSrc } from "./assets";
 import { ELEMENTS, ELEMENT_NAME, PARTNERS, RIVALS, monster } from "./monsters";
 
 /** The rules reference under "how to play": elements, terrain and bonuses. */
 export function Legend() {
-  const { t, locale } = useI18n();
+  const { t, locale } = useGameI18n();
   const lang = locale === "en" ? "en" : "vi";
   return (
     <div className="mt-4 grid gap-4 text-sm @2xl:grid-cols-3">

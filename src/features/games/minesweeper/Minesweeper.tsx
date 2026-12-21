@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { GameDifficultyPicker } from "@/features/games/components/GameDifficultyPicker";
 import { GameStatBar } from "@/features/games/components/GameStatBar";
 import { GameToolbar } from "@/features/games/components/GameToolbar";
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import type { TranslationKey } from "@/i18n/messages";
 import { cn } from "@/lib/cn";
 import {
@@ -67,7 +67,7 @@ function readBest(): BestTimes {
 const isDifficulty = (value: string | null): value is DifficultyId => value === "easy" || value === "medium" || value === "hard";
 
 export function Minesweeper() {
-  const { t } = useI18n();
+  const { t } = useGameI18n();
   const [difficulty, setDifficulty] = React.useState<DifficultyId>("easy");
   const [game, setGame] = React.useState<GameState>(() => createGame(DIFFICULTIES.easy));
   const [mode, setMode] = React.useState<Mode>("reveal");
@@ -331,7 +331,7 @@ type CellProps = {
 };
 
 function MineCell({ index, row, col, cell, exploded, wrongFlag, finished, focusable, onFocus, onClick, onContextMenu, onKeyDown, onPointerDown, onPointerEnd }: CellProps) {
-  const { t } = useI18n();
+  const { t } = useGameI18n();
   const position = { row: row + 1, col: col + 1 };
   let label: string;
   let content: React.ReactNode = null;

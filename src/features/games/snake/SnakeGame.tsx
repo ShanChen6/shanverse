@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { GameResultDialog } from "@/features/games/components/GameResultDialog";
 import { GameStatBar } from "@/features/games/components/GameStatBar";
 import { GameToolbar } from "@/features/games/components/GameToolbar";
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import { createSnake, step, tickMs, turn, type Direction, type SnakeState } from "./logic";
 
 const BEST_KEY = "shanverse:snake:best";
@@ -140,7 +140,7 @@ function draw(canvas: HTMLCanvasElement, state: SnakeState, palette: Palette) {
 }
 
 export function SnakeGame() {
-  const { t } = useI18n();
+  const { t } = useGameI18n();
   const wrapRef = React.useRef<HTMLDivElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
   const stateRef = React.useRef<SnakeState | null>(null);

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { GameResultDialog } from "@/features/games/components/GameResultDialog";
 import { GameStatBar } from "@/features/games/components/GameStatBar";
 import { GameToolbar } from "@/features/games/components/GameToolbar";
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import {
   BOARD_SIZE,
   createGame,
@@ -93,7 +93,7 @@ function renderedTiles(state: GameState, previous: GameState | null, animate: bo
 }
 
 export function Game2048() {
-  const { t } = useI18n();
+  const { t } = useGameI18n();
   const [game, setGame] = React.useState<GameState | null>(null);
   const [previous, setPrevious] = React.useState<GameState | null>(null);
   const [animate, setAnimate] = React.useState(false);

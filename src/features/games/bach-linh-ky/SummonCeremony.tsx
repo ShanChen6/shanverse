@@ -4,7 +4,7 @@ import * as React from "react";
 import { FastForward, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import { ELEMENT_COLOR, MonsterFigure } from "./art";
 import { SUMMON } from "./assets";
 import { MonsterInfo } from "./MonsterInfo";
@@ -32,7 +32,7 @@ type Stage = "loading" | "playing" | "revealed";
  * the card.
  */
 export function SummonCeremony({ monsterId, onClose }: { monsterId: string; onClose: () => void }) {
-  const { t, locale } = useI18n();
+  const { t, locale } = useGameI18n();
   const lang = locale === "en" ? "en" : "vi";
   const m = monster(monsterId);
   const stage3d = React.useRef<HTMLDivElement>(null);

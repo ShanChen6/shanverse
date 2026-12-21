@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GameResultDialog } from "@/features/games/components/GameResultDialog";
 import { GameStatBar } from "@/features/games/components/GameStatBar";
-import { useI18n } from "@/i18n/client";
+import { useGameI18n } from "@/i18n/client";
 import { cn } from "@/lib/cn";
 import {
   MAX_HINTS,
@@ -114,7 +114,7 @@ function withNextWord(lib: Library, saved: Saved): Saved {
 }
 
 export function WordGuess({ words, topics }: { words: WordEntry[]; topics: TopicLabels }) {
-  const { t, locale } = useI18n();
+  const { t, locale } = useGameI18n();
   const lang = locale === "en" ? "en" : "vi";
   const lib = React.useMemo(() => makeLibrary(words), [words]);
   const [saved, setSaved] = React.useState<Saved | null>(null);
