@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Converts a KataGo .bin(.gz) network to Shanverse's compact .svgo file.
 
-Usage: python3 scripts/go/convert-katago-net.py model.bin.gz public/go/tianwu-human-b18c384.svgo [i8|f16|f32]
+Usage: python3 scripts/go/convert-katago-net.py model.bin.gz models/go/tianwu-human-b18c384.svgo [i8|f16|f32]
 
 Needs numpy. The parser follows KataGo's cpp/neuralnet/desc.cpp (model version <= 15).
 """

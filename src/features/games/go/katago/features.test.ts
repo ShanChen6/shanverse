@@ -78,7 +78,7 @@ test("human profile metadata", () => {
 });
 
 // The full network check needs the converted network, which is a large file.
-const NET = path.join(process.cwd(), "public/go/tianwu-human-b18c384.svgo");
+const NET = path.join(process.cwd(), "models/go/tianwu-human-b18c384.svgo");
 
 test("network: matches KataGo's own output on reference positions", { skip: !fs.existsSync(NET) }, async () => {
   const buffer = fs.readFileSync(NET);

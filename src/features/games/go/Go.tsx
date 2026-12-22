@@ -33,8 +33,9 @@ import { useGoEngine } from "./use-engine";
 
 const GAME_KEY = "shanverse:go:game";
 const STATS_KEY = "shanverse:go:stats";
-/** Where the KataGo network is served from (see public/go/README.md). */
-const NET_URL = process.env.NEXT_PUBLIC_GO_NET_URL || "/go/tianwu-human-b18c384.svgo";
+/** Where the KataGo network is served from: Vercel Blob, so deployments stay small (see models/go/README.md). */
+const NET_URL =
+  process.env.NEXT_PUBLIC_GO_NET_URL || "https://aj3nvpctwkqv4czz.public.blob.vercel-storage.com/tianwu-human-b18c384.svgo";
 const NET_SIZE_MB = 27;
 /** Smallest comfortable distance between two intersections, in CSS pixels. */
 const MIN_POINT_PX = 28;

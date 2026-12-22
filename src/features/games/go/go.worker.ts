@@ -42,6 +42,9 @@ async function download(url: string, id: number): Promise<ArrayBuffer> {
   if (cache) {
     try {
       await cache.put(url, new Response(bytes.slice().buffer, { headers: { "content-type": "application/octet-stream" } }));
+      // Drop copies saved under an older address, so they stop taking up the player's disk.
+      const current = new URL(url, self.location.href).href;
+      for (const saved of await cache.keys()) if (saved.url !== current) await cache.delete(saved);
     } catch {
       // Not cached; it will be downloaded again next visit.
     }
